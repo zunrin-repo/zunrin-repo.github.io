@@ -10,9 +10,9 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://cananicc.github.io/icon.png
+Icon: https://zunrin-repo.github.io/icon.png
 Filename: ./debs/com.zunrin.spamguard_1.2.0_iphoneos-arm64.deb
-Size: 50372
-MD5sum: 4e9ce27cdbca5697867bb85752907566
-SHA256: b4cac3b95c8b76bc509885dae3e8e1e51fc7f3aa528916a74dff39c787e3409e
+Size: 50252
+MD5sum: b2bb81ebfa5648ec0af259fdfcdcf319
+SHA256: 04d65d773936ce6209048ffac2a3491e6306dc6f9b998bfde513e715cd60ec03
 
