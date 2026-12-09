@@ -1,18 +1,17 @@
 Package: com.zunrin.spamguard
 Name: SpamGuard
-Version: 1.2.1
+Version: 1.2.2
 Architecture: iphoneos-arm64
 Replaces: com.velzard.spamguard
 Conflicts: com.velzard.spamguard
-Provides: com.velzard.spamguard
 Description: Chan cuoc goi theo dau so va hien nhan Spam trong Gan day.
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
 Icon: https://zunrin-repo.github.io/icon.png
-Filename: ./debs/com.zunrin.spamguard_1.2.1_iphoneos-arm64.deb
+Filename: ./debs/com.zunrin.spamguard_1.2.2_iphoneos-arm64.deb
 Size: 50280
-MD5sum: 5476c75899ae0a67fc3a5c15048b16e6
-SHA256: fe08aaa34364dde0baf5808775a78df9bfab79f3bffd8d8142a5d14226234697
+MD5sum: 8fb7e094ca972408406a716d33579eb8
+SHA256: e91fa577b52c85756d0375697d278463011551f45e306a5cbe55e966f02ec57d
 
