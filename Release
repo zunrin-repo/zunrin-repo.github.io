@@ -1,0 +1,15 @@
+Origin: 0-Zunrin Repo
+Label: 0-Zunrin Repo
+Suite: stable
+Codename: stable
+Architectures: iphoneos-arm64
+Components: main
+Description: Zunrin personal tweaks for Dopamine rootless
+Icon: https://cananicc.github.io/CydiaIcon@3x.png
+Date: Wed, 09 Dec 2026 14:13:22 GMT
+MD5Sum:
+ d50874d9fc5bf1dc23e3c50e0b13e7ad 616 Packages
+ 978184b3083115ee1eae3228ea0aaa4a 412 Packages.gz
+SHA256:
+ 6452d324d72df8ba383ae10058e7416ff17d5fbd9ad18c693789609cdc04a532 616 Packages
+ d54265201b018b10b67ba741812a204ec7cdbb974a80ddfc75909ff8c3d71799 412 Packages.gz
