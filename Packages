@@ -51,7 +51,7 @@ SHA256: bbe0d2311d4d423d39a714edcbc232d79552007701d26332af60a0ea7a82db78
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.51
+Version: 1.2.52
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -61,8 +61,8 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.51_iphoneos-arm64.deb
-Size: 460388
-MD5sum: 48d1901c31317aa8df96931b61667cec
-SHA256: 3fd80fb234aceae7bd2212368c9e121606deb2b13cb8ab57bbd45e1af7d105d5
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.52_iphoneos-arm64.deb
+Size: 460484
+MD5sum: 540ea0674cb387489b75980b40827c41
+SHA256: ca6f2ec36601ade0c4250fa3368349b39f9116a820479a651b3283a7b14c3b6a
 
