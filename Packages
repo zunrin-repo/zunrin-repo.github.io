@@ -6,7 +6,7 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
 Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
@@ -26,7 +26,7 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.spamguard_1.3.0_iphoneos-arm64.deb
 Size: 55960
 MD5sum: 3bcd22940d2d6b7ef02f8e754049dc60
@@ -34,7 +34,7 @@ SHA256: 82cf704cb51d1401997c7675a4d94afa3d1ed6cf197eee02a6a585841dee27a8
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++
-Version: 1.2.56
+Version: 1.2.63
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus
@@ -43,11 +43,11 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.56_iphoneos-arm64.deb
-Size: 568636
-MD5sum: 3e58c2f7df2dffe1fa161a2b686d9895
-SHA256: 5e56ad963b1a1de3e452f4d70b6975329775177c7b7d1272dbe2292fe1ab2c6b
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.63_iphoneos-arm64.deb
+Size: 479404
+MD5sum: 1b875b56b4780feb00d3e0c98aba2afe
+SHA256: f7d28cde902040ca8f86b67bd3423ab542547723b7c549dd895e552b9b26e46b
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
@@ -60,7 +60,7 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus_1.2.63_iphoneos-arm64.deb
 Size: 479948
 MD5sum: c4c21b729afb664e90e90d32b7e69c24
