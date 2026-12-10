@@ -6,10 +6,10 @@ Architectures: iphoneos-arm64
 Components: main
 Description: Zunrin personal tweaks for Dopamine rootless
 Icon: https://zunrin-repo.github.io/CydiaIcon@3x.png
-Date: Thu, 10 Dec 2026 07:51:42 GMT
+Date: Thu, 10 Dec 2026 08:10:08 GMT
 MD5Sum:
- 3f88348752ca5212123172b86871e52a 1968 Packages
- dce7249833cfbd69df163850744e7115 796 Packages.gz
+ c96cf4eebdd36023bea1e8c4d41565ff 2745 Packages
+ 9b4185bc4f02ed8a24ecaec6c5433663 896 Packages.gz
 SHA256:
- 0d9d77e595538d2b22dfe03f75c2222a46d3b3b67058082465d81096ccdad688 1968 Packages
- 2632723b9e9327b4be5307afdb753b8252494b2ff625c64b1bb0d0349c81e328 796 Packages.gz
+ 64a52ea8934767c42ee7cd11668f16bff05b123ef499197b2f1c2a572683c764 2745 Packages
+ ab29985059d215283602ed6ed87d1802d5da776f8ac3ffcae7b45b5fb9298af4 896 Packages.gz
