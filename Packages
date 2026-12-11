@@ -1,23 +1,23 @@
 Package: com.zunrin.aio.backup
 Name: A-ZunrinAIO (Backup)
-Version: 1.0.7
+Version: 1.1.4
 Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis
+Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
+Replaces: com.zunrin.aio
+Conflicts: com.zunrin.aio
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-Conflicts: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl
-Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl
-Filename: ./debs/com.zunrin.aio.backup_1.0.7_iphoneos-arm64.deb
-Size: 5664056
-MD5sum: 09c85131e59d233a83ac9a9526560b5a
-SHA256: d86550eb5ecc7d755d103673366b370ca88de1a847c01480dedbb075b668f3a8
+Filename: ./debs/com.zunrin.aio.backup_1.1.4_iphoneos-arm64.deb
+Size: 5922572
+MD5sum: ad2dcd2d037ac8faa0f547fa254bf3d3
+SHA256: 890b415b58a177656404067b2496cf6e9c9cd7c011652c32a7a647de51237e5a
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.1.4
+Version: 1.1.5
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps
@@ -27,10 +27,10 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-Filename: ./debs/com.zunrin.aio_1.1.4_iphoneos-arm64.deb
-Size: 5931400
-MD5sum: 3a203148e6e8c540c18cdb324d4fc109
-SHA256: dbc9d480dc453477227c05806a1bc5de61f503b52c004c22f070ff78f5f692d3
+Filename: ./debs/com.zunrin.aio_1.1.5_iphoneos-arm64.deb
+Size: 5932960
+MD5sum: 2889c89908e1d8007d7f682f04b04889
+SHA256: dae84ee12425632fd196c56bf7601a7b7ad1295cc8c68ac9163d459ae6514d14
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
