@@ -1,6 +1,23 @@
+Package: com.zunrin.aio.backup
+Name: A-ZunrinAIO (Backup)
+Version: 1.0.7
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis
+Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Conflicts: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl
+Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl
+Filename: ./debs/com.zunrin.aio.backup_1.0.7_iphoneos-arm64.deb
+Size: 5664056
+MD5sum: 09c85131e59d233a83ac9a9526560b5a
+SHA256: d86550eb5ecc7d755d103673366b370ca88de1a847c01480dedbb075b668f3a8
+
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.0.7
+Version: 1.0.8
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis
 Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice
@@ -10,10 +27,10 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-Filename: ./debs/com.zunrin.aio_1.0.7_iphoneos-arm64.deb
-Size: 5662124
-MD5sum: f5d8887c6d71616a0a86ad8046d462bb
-SHA256: 11d5ae8f49169e51384f45a8231264c4f3809e84b7f58ddaf339ba57d2d1302a
+Filename: ./debs/com.zunrin.aio_1.0.8_iphoneos-arm64.deb
+Size: 5670468
+MD5sum: 186b07e657c31f29d50ada5eac628d47
+SHA256: 5286658adec7d4942613578e6d6b21353499bb57fd9a62e9fd360764f05bd946
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
