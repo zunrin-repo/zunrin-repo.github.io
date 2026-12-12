@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.49",
+          "title": "A-ZunrinAIO 1.2.50",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.49"
+          "text": "1.2.50"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.49)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.50)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.50 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Bàn phím ZAIO (On/Off) — Chỉ giữ Laban Key + Emoji (`ZAIO_Profiler.dylib`)**:\n- Thêm mục **Bàn phím (Laban Key & Emoji)** trong `Hệ thống` (`Keyboard.plist` & đồng bộ trong `HS_FakeX.plist`) với công tắc `Tắt bàn phím iOS cơ bản (Chỉ Laban Key & Emoji)` và tùy chọn an toàn `Giữ bàn phím iOS khi nhập Mật khẩu`.\n- Cô lập hoàn toàn trong `.app` UI thường qua `ZAProfilerCore.h` (`Foundation` only, bỏ qua tuyệt đối `SpringBoard`, `backboardd`, `.appex`, `InputUI`/`TextInput`) và chỉ lọc thuần getter `UIKeyboardInputModeController` + ngăn app tự ép về bàn phím iOS cơ bản trong `UIKeyboardImpl -setInputMode:userInitiated:`, đảm bảo Respring sạch 0 đen màn / 0 SafeMode.\n- **Sửa shortcut `Globe` của `DockX` (`DXCollectionView -globeAction:`)**:\n- Khắc phục lỗi `[activeInputModes indexOfObject:currentInputMode]` trả `NSNotFound` trên `Laban Key` khiến nút Quả cầu trên `DockX` không chuyển bàn phím; giờ so khớp theo cả object lẫn `identifier` và chuyển trực tiếp qua `setCurrentInputMode:` + `setInputMode:userInitiated:`.\n- **Chặn cuộc gọi SpamGuard triệt để & hết mất tiếng/đơ app đang xem**:\n- Sửa `SGStatusChanged` chỉ chặn `SGOriginalStatus` khi cuộc gọi đang rung (`status != 5 && status != 6`); khi cuộc gọi đã ngắt (`status == 5/6`) luôn cho teardown bình thường để giải phóng `CallKit`/`AVAudioSession`, không gây mất tiếng hay đơ tạm thời.\n- Thêm kiểm tra `stat()` mtime trực tiếp trên `SGConfiguration()` (tự nạp cấu hình mới dù rớt Darwin notify) và fallback `[call disconnectWithReason:2]` trong `callservicesd`.\n- **Tối ưu tốc độ nhận & nổi thông báo Senri**:\n- Bỏ quét `ZADetectNotifCulprit` khỏi đường nóng `< 40ms`, bổ sung `setRelevanceScore: 1.0`, `setLockScreenPriority: 2`, `setLockScreenPersistence: 2`, `setDismissAutomatically: NO` và mở `dest = 14` khi tăng tốc bật để tránh Focus/Summary làm trễ hoặc mất thông báo.\n- **Tăng cỡ chữ ZAIO lên rõ ràng (`17.5pt`), hết mất chữ/đè hàng & sửa khóa app Đa nhiệm Lynx**:\n- Nâng chuẩn font toàn ZAIO (`ZAApplyUniformCellStyle`, `ZAMisakiListController`, `ZAMacOSAnimSettingsController`, `ZABubblePreviewController`) lên `17.5pt` (`14.0pt` phụ), mở tiêu đề thanh trượt 2 dòng không cắt chữ và nâng chiều cao slider mọi bảng lên `112pt`.\n- Bảo vệ danh sách `lockedSwitcherApps` của `Lynx` trực tiếp trên `SBFluidSwitcherViewController` & `SBMainSwitcherViewController` để khi vuốt hoặc bấm xóa tất cả (cả GhostBoard lẫn Lynx) đều giữ nguyên các app đã chọn khóa.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Đổi toàn bộ icon Repo trên Sileo thành icon femboy**:\n- Xuất lại `CydiaIcon.png` (60px), `CydiaIcon@2x.png` (120px), `CydiaIcon@3x.png` (180px), `repo-icon.png` & `repo/icon.png` (256px) từ `resources/icon-source.png`.\n- **Nâng cấp `Bubble Apps` -> `Preview Bảng LS` (`Tỷ lệ toàn bảng`)**:\n- Sửa công thức trong cả `ZALayoutBAView` lẫn `ZABubblePreviewController`: khi tăng `Tỷ lệ toàn bảng`, toàn bộ bảng đen mở rộng đều cả chiều rộng X (tới giới hạn màn hình) lẫn chiều cao Y & khoảng cách hàng/bo góc mà vẫn giữ tâm giữa trên cả Preview lẫn Lock Screen.\n- **Tinh chỉnh `Đa nhiệm kiểu iPad`**:\n- Đặt dải thu phóng về tầm trung mượt (`0.18 – 0.40` cho thang `1 – 10`, mặc định `5.0`) kết hợp `com.zunrin.aio.liveconfig.changed` cập nhật trực tiếp `SBAppSwitcherDomain`.\n- Hook `SBGridSwitcherModifier -cornerRadiiForIndex:` (`UIRectCornerRadii` 4 góc), `SBDeckSwitcherModifier -cornerRadiiForIndex:` và `_cardCornerRadiusInSwitcher` giúp `Độ bo góc thẻ` áp dụng thật.\n- Khi trong đa nhiệm **chỉ còn 1 thẻ (`count == 1`)**, tự đưa thẻ xuống hàng dưới gần Dock để bấm một tay thuận tiện hơn.\n- **Tối ưu tiếp `Tăng tốc nhận & nổi thông báo`**:\n- Gắn `UNNotificationInterruptionLevelTimeSensitive` (`setInterruptionLevel:2`), xóa `alertSuppressionContexts`, bật `setPreventAutomaticRemovalFromLockScreen:YES`, `alwaysLS = YES` trong `BBServer`, và mở toàn bộ cờ nổi cho `NCNotificationOptions` (`setCanPlaySound:`, `setCanTurnOnDisplay:`, `setPreemptsPresentedNotification:`, `setAlertsWhenLocked:`) giúp không bỏ lỡ thông báo ngay cả khi máy bật Focus / tắt màn hình.\n- **Mở rộng áp dụng Realtime (không cần Respring cho đa số tùy chỉnh)**:\n- `ZAWritePreferenceSpec` tự phân loại theo key để bắn chuẩn mọi Darwin notification của `GhostBoard` (`batterypower`, `cpuram`, `networkspeed`, `statusbarclock.appearance`, `SettingsWallpaperChanged`, `bvn_reloadCCBackgroundMedia`, `iconrotate/LockChanged`), `Lynx` (`reload.statusbar`, `reloadIcons`, `show.dock`, `reload.networkSpeed`), `Senri`, `Ermete`, `BubbleApps`, `Wifi-3G` và `SBAppSwitcherDomain`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.34 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix văng app khi chạm vào số trên mọi thanh trượt (`ZASliderCellTapped`)**:\n- Sửa đúng chữ ký ObjC IMP 3 tham số `(id self, SEL _cmd, UITapGestureRecognizer *gr)` thay vì 1 tham số (trước đó gây crash `unrecognized selector state`), kèm bảo vệ giá trị rỗng/`NaN`.\n- **Chấm dứt triệt để lỗi thanh trượt đè chữ / lấn dòng ở toàn bộ đề mục**:\n- Chuẩn hóa toàn bộ file `.plist` trong các `PreferenceBundles` gán `height = 96.0` + `showValue = True` cho mọi thanh trượt, đồng thời hook mở rộng thêm tất cả các lớp controller con (`BVN*ListController`, `ErmeteListController`, `SGRootListController`).\n- Trong `ZAClampSliderCellSubviews`, gỡ bỏ các ràng buộc Auto Layout mặc định giữa `slider`/`textLabel`/`valueLabel` rồi khóa cứng 2 tầng rõ ràng (`textLabel` + số ở trên, `UISlider` ở dưới, `clipsToBounds = YES`).\n- **Sửa toàn diện Senri (gộp 1 nút ba chấm, xem nội dung & nâng cấp `Phân tích++`)**:\n- `ZAEnsureSenriFilterButton` tự tìm nút menu `.menu` gốc của Senri và gộp chung `Filter` + `Phân tích++` vào **duy nhất 1 nút ba chấm góc phải**.\n- Hook `tableView:didSelectRowAtIndexPath:` của `NotificationRecordsViewController` để bấm vào bất kỳ thông báo nào đều mở màn hình `ZASenriRecordDetailViewController` hiển thị **Icon + Tên App + Bundle ID + Thời gian + Tiêu đề + Nội dung đầy đủ + nút Sao chép / Loại trừ App**.\n- Nâng cấp `Phân tích Thông báo++`: đồng bộ nút `Tăng tốc nhận & nổi thông báo` vào **Section 0 kiểu `InsetGrouped` chuẩn ZAIO**; sửa bug `setIgnoresQuietMode:NO -> YES`; thêm ưu tiên hiển thị cho `NCNotificationOptions`; hook thêm `BBServer._publishBulletinRequest:forSectionID:forDestinations:` để đo riêng từng khâu & chỉ rõ tên tweak nghi phạm (`AppData.dylib`, v.v.) trên từng dòng lịch sử.\n- **Đa nhiệm kiểu iPad tự cân đối khung màn hình & bước nhảy mượt**:\n- Hook cả `SBAppSwitcherSettings -gridSwitcherPageScale` lẫn `SBGridSwitcherModifier -scaleForIndex:` quy đổi tuyến tính mượt từ thang **`1.0 – 10.0`** (mặc định `5.0`) vào `[0.195 .. maxSafeScale]` (tính động theo chiều cao màn hình & `gridPageSpacing` để không bao giờ tràn xuống Dock hay lọt ngoài màn hình).\n- **Thêm nút `Bấm 1 lần nút X để xóa ngay` trong `Hệ thống -> Thông báo -> Nội dung, Thao tác & Banner`**:\n- Hook `NCToggleControl` (`OneTapClearNotifications`): chạm 1 lần vào dấu `X` trên thông báo là xóa luôn không cần bấm lần 2 xác nhận.\n- **Tối ưu tốc độ kết nối lại Wi-Fi khi đổi `Wifi ↔ 3G`**:\n- Khi bật `Tự switch Wifi ↔ 3G`, chuyển từ Wi-Fi sang 3G chỉ ngắt liên kết (`WiFiDeviceClientDisassociate` + `setWiFiEnabled:NO`) mà giữ ấm nguồn radio Wi-Fi để lúc bật lại Wi-Fi nối mạng nhớ tức thì, kèm chu kỳ quét + `WiFiManagerClientEnable` ngắn hơn (`0.15s`, `0.40s`, `0.85s`, `1.40s`).",
           "useSpacing": true
         },
         {
