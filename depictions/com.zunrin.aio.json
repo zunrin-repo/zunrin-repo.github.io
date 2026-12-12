@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.47",
+          "title": "A-ZunrinAIO 1.2.48",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.47"
+          "text": "1.2.48"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.47)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.48)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.48 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Rollback khẩn cấp phần hook UIKit trên `ZAProfiler.dylib` gây chậm mở mọi ứng dụng**:\n- Khôi phục `src/ZAProfiler.m` và `scripts/build.sh` về nguyên bản siêu nhẹ (`Foundation`/`CoreFoundation` only, 0 hook UIKit trên 3rd-party app), chấm dứt triệt để tình trạng mở app khác bị chậm/lag.\n- Giữ lại đầy đủ các sửa lỗi an toàn của `1.2.47` (gỡ ánh sáng trắng `ovWin`, 3 bảng Preview đúng chỗ cho App/Đa nhiệm/Thư mục, bật `dockmode = \"3\"` & `hideKeyboardDictation`/`hideKeyboardGlobe`, chuyển Wi-Fi nhanh, đồng đều cỡ chữ menu Misaki/ZAIO, tối ưu cầu nối `ZASyncSnowboardBridge` bỏ chép trùng file và thêm cooldown animation Thư mục).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Siết chặt công tắc tổng `Bật ZunrinAIO` (`MasterEnabled`)**:\n- Cache trạng thái bật/tắt đồng bộ qua Darwin notification `com.zunrin.aio.masterchanged` (tốc độ cao, không đọc file liên tục trong SpringBoard) và kiểm tra ngay đầu tất cả hook runtime (`BubbleApps`, `BBServer`, `NCNotificationDispatcher`, `Senri`, `Wifi-3G`, `SBGridSwitcherModifier`, `Sileo`, `MobilePhone`).\n- Khi tắt `Bật ZunrinAIO`, tắt luôn toàn bộ key phụ của `BubbleApps` (`isEnabled`, `isLSAppsEnabled`, `isFloatingBubblesEnabled`) và đồng bộ `GhostBoard` / `Lynx` / `Ermete` / `Senri` tức thì.\n- **Sửa lỗi thanh trượt đè chữ & lấn dòng dưới**:\n- Nâng chiều cao tối thiểu mọi hàng thanh trượt (`BVNLabelledSliderCell`, `PSSliderTableCell`, `LynxStepperCell`, specifier có `min`/`max`) lên `92pt` cả `heightForRowAtIndexPath:` lẫn `estimatedHeightForRowAtIndexPath:` trên `BVNBaseListController`, `PSListController`, `ZAHostPlist_*` và `ZALynxPlistController`.\n- Ép nhãn tiêu đề (`textLabel` / `bvnTitleLabel`) cố định 1 dòng góc trên trái và đặt `UISlider` cố định ở tầng dưới với `clipsToBounds = YES`.\n- **Sửa triệt để Senri (nhận diện Bundle ID + `Phân tích++`) & cân đối nút góc phải**:\n- Sửa `ZASenriLookupBundleIDFromDiskRecords` đọc trực tiếp file mảng JSON không phần mở rộng `/var/jb/var/mobile/Library/com.antoine.Senri/Records` (đúng cấu trúc thực tế của `Senri.dylib`), giữ fallback thư mục `.json`.\n- Đồng bộ đường dẫn `ZANotifDir()` ưu tiên `/var/jb/var/mobile/Library/Logs/ZunrinAIO` với quyền `0777`/`0666` và đọc bản ghi mới nhất qua `ZAReadFirstValidNotifData` cho `ZANotifAnalyticsViewController`.\n- Gom **`Filter (Lọc thông báo)`** và **`Phân tích++`** vào duy nhất 1 nút **`ellipsis.circle` (ba chấm `UIMenu`)** ở góc trên phải màn hình `Senri`.\n- **Sửa toàn diện Đa nhiệm kiểu iPad (`Đa nhiệm kiểu iPad`)**:\n- Loại bỏ tùy chọn trùng `appSwitcherStyle` (*Mặc định / Phân trang / Lưới iPad*) và `deckPageScale` khỏi `MT_LayoutStyle`, giữ 1 công tắc thống nhất `Đa nhiệm kiểu iPad` và tự động ép `appSwitcherStyle = 0` trong `ZASyncLynxPrefsFiles` để tránh xung đột hai engine.\n- Chuẩn hóa dải `gridPageScale` thành `2.2 – 5.0` (mặc định `3.6`, khớp công thức `gridPageScale / 10.0` trong `Lynx.dylib` và tự chuẩn hóa giá trị lệch cũ) và bo góc tối đa `50`.\n- Thêm công tắc **`Đưa app vừa mở xuống hàng dưới`** (`GridBottomFirst`, mặc định bật) hook `SBGridSwitcherModifier -frameForIndex:` để hoán đổi hàng trên/dưới theo cặp `index ^ 1`, đưa app vừa mở xuống hàng dưới cho dễ với tay.\n- **Thêm phản hồi xúc giác & HUD khi bấm `Respring`**:\n- Mọi nút `Respring` của `ZAIO` khi bấm đều rung xúc giác (`UIImpactFeedbackStyleHeavy`) và hiện HUD spinner `\"Đang Respring...\"` rõ ràng trước khi chạy `sbreload`.\n- **Đẩy tốc độ kết nối lại mạng khi đổi Wifi ↔ 3G**:\n- Khi bật Wi-Fi: tự động quét & kích làm mới kết nối lặp thông minh tại `0.30s`, `0.70s`, `1.30s` (dừng ngay khi bắt được Wi-Fi nhớ).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.32 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Backup trước khi sửa**: Lưu nguyên bản `v1.2.31-stable` vào `backups/v1.2.31-stable/` và push lên repo GitHub (`315b51c`).\n- **Tối ưu tốc độ kết nối Wifi ↔ 3G**:\n- Bỏ độ trễ `0.25–0.30s` khi đổi giữa Wi-Fi và 3G trong Control Center; kích hoạt bật/tắt song song tức thì.\n- Bổ sung `ZAKickWifiFastConnect` gọi `MobileWiFi.framework` (`WiFiManagerClientSetPower` + `WiFiDeviceClientScanAsync`) kết hợp làm mới mạng `SBWiFiManager` để Wi-Fi tự bắt & Auto-Join ngay mạng đã nhớ ngay khi bật lại.\n- **Nhập số bằng bàn phím trên mọi thanh trượt ZAIO**:\n- Hỗ trợ cả `PSSliderTableCell`, `PSControlTableCell`, `BVNLabelledSliderCell`, và 4 thanh trượt trong `Preview Bảng LS` (`ZABubblePreviewController`).\n- Tự bổ sung nhãn số góc trên phải (`tag=918273`) cho slider gốc bị ẩn số (như Ermete/GhostBoard), bấm vào số mở ngay hộp thoại nhập số bàn phím (`UIKeyboardTypeDecimalPad`) và đồng bộ thanh trượt tức thì.\n- **Nâng cấp Senri (`Bản ghi thông báo` & `Phân tích Thông báo++`)**:\n- Sửa lỗi `\"Không thể xác định được ứng dụng\"` / `\"Không đọc được Bundle ID\"` khi vuốt `Loại trừ app`: đọc sâu `UIListContentConfiguration`, thuộc tính `NotificationCell`, tiêu đề section và đối chiếu kho JSON bản ghi Senri trên đĩa (`/var/mobile/Library/com.antoine.Senri/Records`).\n- Bổ sung nút **`Phân tích++`** bên cạnh `Filter` trên góc phải Senri (`ZANotifAnalyticsViewController`): kiểm tra `IMP` thực tế bằng `dladdr` phát hiện tweak đang hook `BBServer`/`NCNotificationDispatcher`/`SBNCAlertingController`, đo độ trễ xử lý từng thông báo (ms), xuất báo cáo `.txt` và công tắc **`Tăng tốc nhận & nổi thông báo`** (`SenriBoostNotifications`).\n- **Tổ chức đề mục con cho toàn bộ Hệ Thống, xóa 3 app & đủ Đa nhiệm kiểu iPad**:\n- Tổ chức đề mục con (`zaBaseClass`) gọn gàng kèm `.strings` Tiếng Việt cho *Đa nhiệm*, *Trung tâm điều khiển*, *Thanh trạng thái*, *Thông báo*, *Thư mục*, *Âm thanh tùy chỉnh*, *Ghi âm cuộc gọi*, *Đổi giọng nói*, *PullOver Pro*, *Thư viện ứng dụng*, *Biểu tượng & Nhấn giữ*, *Tiện ích (Widgets)*.\n- Bổ sung đầy đủ tùy chỉnh **Đa nhiệm kiểu iPad** từ Lynx (`appSwitcherStyle`, `useCustomGridSpacing`, `gridPageSpacing`, `useCustomPageScaling`, `gridPageScale`, `deckPageScale`, `addSwitcherKillButton`, `switcherButtonLocation`, `killAllApps`, `killAllAppsSwipe`, `ignorePlayingApp`).\n- Gỡ bỏ `Safari`, `CarPlay`, `Ghi chú` khỏi mục `Ứng Dụng` (và gỡ `LynxCarPlay.dylib` cùng filter Safari/Notes khỏi `Lynx.plist`).",
           "useSpacing": true
         },
         {
