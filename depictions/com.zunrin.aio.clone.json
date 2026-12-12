@@ -10,12 +10,26 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO (Clone) 1.2.50",
+          "title": "A-ZunrinAIO (Clone) 1.2.51",
           "useMargins": true
         },
         {
           "class": "DepictionMarkdownView",
           "markdown": "Bản Clone thử nghiệm từ nền sạch `1.2.49`, tách riêng hoàn toàn khỏi bản chính `com.zunrin.aio` (`1.2.49`).\n\n- **Bàn phím mới (`ZAIO -> Hệ Thống -> Bàn phím`)**: công tắc on/off tắt bàn phím iOS cơ bản để chỉ giữ `Laban Key + Emoji` (giữ iOS keyboard cho ô mật khẩu & bàn phím số).\n- **Sửa phím Globe của DockX**: bấm Globe đổi ngay bàn phím kế tiếp (`Laban Key ↔ Emoji`).\n- **SpamGuard & Senri**: chặn cuộc gọi ngay từ `callservicesd`, tránh tắt tiếng & đơ app đang mở.\n- **Giao diện & Lynx**: tăng size chữ rõ (`17pt`), chặn slider đè chữ & sửa khóa app đa nhiệm (`lockedSwitcherApps`).",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO (Clone) 1.2.51 (`com.zunrin.aio.clone`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để lỗi đen màn hình / Safe Mode sau khi cài & Respring**:\n- Gỡ bỏ `com.apple.springboard` khỏi `ZAIO_Keyboard.plist`, chặn `ZAKeyboardInit` thoát ngay từ dòng đầu trong `SpringBoard`, `.appex` (kể cả extension bàn phím `LabanKey`), `Spotlight`, `WebKit`, và mọi daemon hệ thống.\n- Gỡ bỏ hoàn toàn hook `UIResponder -becomeFirstResponder` & `NSBundleDidLoadNotification` trong constructor (dùng `UITextFieldTextDidBeginEditingNotification` / `UITextViewTextDidBeginEditingNotification` + `UIKeyboardWillShowNotification` với `dispatch_once`), cài hook trễ đúng lúc mở bàn phím trong app thật.\n- Thu hẹp `ZAPSHeightForRow` chỉ áp dụng cho controller của ZAIO (tránh đụng Settings gốc Apple) và bỏ vòng `class_copyMethodList` trên `SBFluidSwitcherViewController`.",
           "useSpacing": true
         },
         {
@@ -86,20 +100,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa lỗi nút `DockX` đè lên phím Quả địa cầu & Chính tả (`Lynx hideKeyboardDictation`)**:\n- Ngừng ghi đè `hideKeyboardDictation` & `replaceDictationKey` trong `ZASyncLynxPrefsFiles()` để công tắc ẩn phím chính tả của Lynx hoạt động thật; đồng thời cân lại khung `UIKeyboardDockView` (`DXCollectionView` của DockX) không bao giờ vẽ đè lên nút trái/phải.\n- **Sửa lỗi 2 thông báo đầu bị mất nội dung trên Lock Screen (`NCNotificationSeamlessContentView`)**:\n- Bổ sung phục hồi `message` từ `aps.alert.loc-args` / `secondaryText` / `contentSummaryText` và gỡ `importantText`/`summary` khi coalesce; cập nhật kích thước `secondaryTextLabel` (`sizeToFit` + `setNeedsLayout` khi bị ép cao `0pt`) ở cả `didMoveToWindow` & `layoutSubviews`.\n- **Sửa lỗi tràn/cắt UI trên ZAIO & mở rộng lên 10 hiệu ứng Mở/Đóng App & Đa nhiệm rõ rệt**:\n- Chuyển toàn bộ hàng Demo, thanh trượt và giá trị của `ZAMacOSAnimSettingsController`, `ZAMisakiListController`, `ZABubblePreviewController` và `ZAClampSliderCellSubviews` sang Auto Layout / `contentView.bounds` chuẩn, hết hẳn cắt mất chữ `1.00x` hay bay nút `Xem thử Đa nhiệm` ra khỏi màn hình.\n- Bổ sung 10 kiểu hiệu ứng khác nhau rõ rệt (`0..9`: Genie 3D, Folder Zoom, Spring Pop, Elastic Dock, 3D Door Flip, Whirl Spin, SlideOver iPad, Curtain Drop, Cube 3D Tilt) kèm overlay tăng độ rõ.\n- **Sửa lỗi `Tự đổi sang Wi-Fi đã lưu mạnh hơn` (`MobileWiFi` RunLoop)**:\n- Khắc phục nguyên nhân gốc khiến `WiFiDeviceClientScanAsync` không gọi callback do `client` không được schedule lên `CFRunLoopGetMain()` và bị `CFRelease` trước khi scan xong; thêm nút `Quét & Đổi Wi-Fi mạnh hơn ngay` trong `Wifi-3G` hiển thị trực tiếp dBm & các mạng đã lưu tìm được.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.45 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa triệt để lỗi văng khi bấm vào `Misaki` trong ZAIO (`ZAMisakiListController`)**:\n- Qua kiểm tra nhị phân, `MisakiPrefs` gốc chứa DRM check `/var/jb/Library/dpkg/status` & `/Library/dpkg/info/com.hitori.misaki.*` gọi `_abort()` khi gói gốc bị thay thế và link cứng `@rpath/libcolorpicker.dylib`.\n- Thay thế lớp mở UI bằng `ZAMisakiListController` biên dịch native đọc trực tiếp 13 `.plist`, `vi.lproj/*.strings`, `banner.png` & icon từ `MisakiPrefs.bundle`, hỗ trợ đầy đủ Switch, Segment, EditText, Slider/Stepper chạm số nhập tay, và Color Picker (`UIColorPickerViewController` iOS 15), đồng bộ `com.hitori.MisakiPrefs.plist` không bao giờ crash.\n- **Tích hợp nguyên bản `DockX` (`xyz.cypwn.dockx` `2.6.2`) vào mục `TWEAK` của ZAIO & sửa lỗi mất DockX / OLED bàn phím**:\n- Đưa `ADockX.dylib` nguyên bản + `DockXPrefs.bundle` (`DXPRootListController`) vào mục `TWEAK` kèm icon gốc, kế thừa & đồng bộ 2 chiều `com.udevs.dockx.plist` (`enabledBOOL` & `toggledOnBOOL`) để giữ phím tắt DockX thay thế Quả địa cầu + Micro.\n- Gỡ bỏ `org.coolstar.SileoStore` và `xyz.willy.Zebra` khỏi `Misaki.plist`, đồng thời chặn `ZAProfiler` trên `TextInput`/`keyboard`/`InputUI` và tắt mặc định `DarkKeyboard` nếu chưa từng bật để không làm mất tweak OLED bàn phím bên ngoài.\n- **Sửa chức năng `Tự đổi sang Wi-Fi đã lưu mạnh hơn` (`AutoSwitchStrongerWifi`)**:\n- Đọc RSSI & tốc độ liên kết thời gian thực qua `WiFiDeviceClientCopyProperty(dev, \"RSSI\" / \"TX_RATE\")` + fallback `SBWiFiManager` (`signalStrengthRSSI` / `signalStrengthBars`), hạ ngưỡng kích hoạt thực tế (`RSSI <= -60 dBm` / `<= 2 vạch` / `TX_RATE < 72 Mbps` -> chuyển khi có mạng đã lưu mạnh hơn `>= +6 dBm`), kiểm tra sau đổi Wi-Fi `+1.5s/+4.5s` và chu kỳ `15s`.",
           "useSpacing": true
         },
         {

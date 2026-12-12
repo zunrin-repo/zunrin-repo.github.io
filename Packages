@@ -69,7 +69,7 @@ SHA256: 216205a4a72f74cc9bafe2ccc27df1781c9dea5c29cf61019bf786700ef6b09d
 
 Package: com.zunrin.aio.clone
 Name: A-ZunrinAIO (Clone)
-Version: 1.2.50
+Version: 1.2.51
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
@@ -80,10 +80,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.clone.json
-Filename: ./debs/com.zunrin.aio.clone_1.2.50_iphoneos-arm64.deb
-Size: 7992244
-MD5sum: 05c86bc948763c7d427418ce1444c83e
-SHA256: ac0456f90b098ad2d024d7bc7004681247b723957aec2ceac2f6e7ab5256844b
+Filename: ./debs/com.zunrin.aio.clone_1.2.51_iphoneos-arm64.deb
+Size: 7962000
+MD5sum: 2354ea81c14145e3942fdf214453fe6d
+SHA256: 9f43d0e8ede90f0531a89244af47b38b9d7af6b5ade02322122b711f1e498b40
 
 Package: com.zunrin.tiktokplusplus.clone
 Name: Zunrin Tiktok++ (Clone)
