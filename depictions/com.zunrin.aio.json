@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionMarkdownView",
-          "markdown": "## A-ZunrinAIO 1.2.39\n\nBộ tweak All-in-One cho Dopamine Rootless (iOS 15.x), tích hợp trọn bộ:\n- **SpamGuard**: Chặn cuộc gọi spam/đầu số, ẩn thông báo nhỡ & tự xóa lịch sử.\n- **HideJail++**: Ẩn jailbreak đa tầng sạch sẽ cho Shopee, MoMo, Ví/Ngân hàng.\n- **Pin & Soi Tweak Hao Pin**: Theo dõi tụt pin thụ động 0% timer, dò `.dylib` & app đốt pin.\n- **Wifi-3G**: Khóa tự bật Wi-Fi khi dùng 3G & tự chuyển đổi + bắt tay Wi-Fi nhanh.\n- **Bubble Apps, Senri, Ermete, Lynx & Misaki**: Hợp nhất cấu hình, kế thừa dữ liệu cũ và tối ưu tương thích **DockX**.",
+          "markdown": "## A-ZunrinAIO 1.2.40\n\nBộ tweak All-in-One cho Dopamine Rootless (iOS 15.x), tích hợp trọn bộ:\n- **SpamGuard**: Chặn cuộc gọi spam/đầu số, ẩn thông báo nhỡ & tự xóa lịch sử.\n- **HideJail++**: Ẩn jailbreak đa tầng sạch sẽ cho Shopee, MoMo, Ví/Ngân hàng.\n- **Pin & Soi Tweak Hao Pin**: Theo dõi tụt pin thụ động 0% timer, dò `.dylib` & app đốt pin.\n- **Wifi-3G**: Khóa tự bật Wi-Fi khi dùng 3G & tự chuyển đổi + bắt tay Wi-Fi nhanh.\n- **Bubble Apps, Senri, Ermete, Lynx & Misaki**: Hợp nhất cấu hình, kế thừa dữ liệu cũ và tối ưu tương thích **DockX**.",
           "useSpacing": true
         },
         {
@@ -19,7 +19,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản",
-          "text": "1.2.39"
+          "text": "1.2.40"
         },
         {
           "class": "DepictionTableTextView",
@@ -42,6 +42,19 @@
       "class": "DepictionStackView",
       "tabname": "Thay đổi",
       "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.40 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Hotfix triệt để Safe Mode khi cập nhật 1.2.39**:\n  - Giữ nguyên binary & chữ ký gốc của `Lynx.dylib` và `GhostBoardXFeatures.dylib` (loại bỏ việc patch chuỗi + ký lại `ldid` làm xung đột lúc SpringBoard nạp tweak); chuyển bảo vệ `DockX` sang khóa cờ `XRaisedKeyboardEnabled` + phím `Lynx` (`DockXCompatEnabled`) và chặn `InputUI`/`kbd`/`.appex` trong `ZAProfilerCore.h`.\n  - Gỡ các hook gây treo Watchdog/Safe Mode lúc khởi động SpringBoard (`SBLayoutStateTransitionCoordinator`, `SBMainSwitcherViewController`, `SBMainSwitcherControllerCoordinator`, `SBFluidBehaviorSettings`, `SBFFluidBehaviorSettings`), chỉ giữ hook an toàn `SBFluidSwitcherViewController`, `SBIconZoomAnimator`, `SBCenterAppIconZoomAnimator` kèm tạo `ZAMacOSOverlayWindow` bất đồng bộ khi màn hình đã active.\n  - Cache RAM toàn bộ cờ hiệu ứng & Misaki (`ZAEnsureHotHookCaches`) thay cho đọc plist/CFPrefs lặp lại trong `setText:` / `layoutSubviews`, chống đệ quy transform ở `SBHomeGrabberView` và đẩy đồng bộ `ZASyncMisakiPrefsFiles()` sang nền.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
         {
           "class": "DepictionSubheaderView",
           "title": "2026-12-12 — A-ZunrinAIO 1.2.39 (`com.zunrin.aio`)",
@@ -258,19 +271,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa lỗi hiển thị & mất log ở `Dữ liệu phân tích++`**:\n  - Sửa triệt để lỗi tràn khung bên phải ở tab `Theo dõi App` bằng `zaLayoutHeaderViews` + `viewDidLayoutSubviews` (căn đều 16pt hai bên, bọc chữ, dùng font 12pt gọn gàng cho dãy chọn `1 phút – 5 phút`).\n  - Gắn `ZAProfilerCore.h` vào cả `ZAIO_Profiler` lẫn `ZAIO_HideJail` (thoát 1µs khi không đo), đồng thời lưu/đọc cấu hình `Library/Caches/za_profiler_cfg.plist` ngay trong container của app mục tiêu nên hoạt động ổn định cả với App Store sandbox (MoMo, Shopee) và khi Choicy chỉ bật Allow `ZAIO_HideJail`.\n  - Mở rộng `ZAAllCrashReportURLs` quét đệ quy vào `CrashReporter/Retired`, `DiagnosticLogs`, `Panics`, `/var/Logs/CrashReporter`, `/Library/Logs/CrashReporter` (gồm `.ips`, `.ips.synced`, `.log`) để khôi phục toàn bộ log đã bị iOS chuyển vào mục lưu trữ.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.22 (`com.zunrin.aio`)",
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Bổ sung Tab thứ 3 `Theo dõi App` trong `Dữ liệu phân tích++` (`ZAIO_Profiler.dylib` + `SGCrashLogController`)**:\n  - Tab trống không chứa log sẵn; cho phép chọn bất kỳ app nào (`ZAAppPickerController`) và chọn thời lượng test **1–5 phút**.\n  - Ghi nhận **thứ tự Tweak nạp/tác động** khi mở app (`_dyld_register_func_for_add_image`), độ trễ chênh khi nạp (`slowestTweak`), thời gian khởi chạy (`launchMs`), mức **RAM (`memoryMB`)** và các đợt **khựng / lag UI** (`CFRunLoopObserver` `>=50ms` nhẹ / `>=150ms` nặng).\n  - Đếm ngược và **tự động tắt + xóa cấu hình khi hết giờ** (`com.zunrin.aio.profiler.plist`); khi không bật phiên test thì `ZAIO_Profiler.dylib` thoát ngay sau 1 lệnh `stat()` C (~2µs, **0 MB RAM / 0 overhead**). Hỗ trợ lưu báo cáo tương thích App Store sandbox (`Library/Caches/za_profiler_report.json`) và xuất/copy báo cáo chi tiết.",
           "useSpacing": true
         },
         {
