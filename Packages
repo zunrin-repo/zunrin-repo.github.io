@@ -9,7 +9,7 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 Filename: ./debs/com.zunrin.aio.backup_1.1.4_iphoneos-arm64.deb
 Size: 5922572
 MD5sum: ad2dcd2d037ac8faa0f547fa254bf3d3
@@ -17,21 +17,21 @@ SHA256: 890b415b58a177656404067b2496cf6e9c9cd7c011652c32a7a647de51237e5a
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.2.49
+Version: 1.2.50
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
-Conflicts: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
+Replaces: com.zunrin.aio.clone, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
+Conflicts: com.zunrin.aio.clone, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.2.49_iphoneos-arm64.deb
-Size: 7966676
-MD5sum: 6501e8e8a695f5f073b22d57a68eac65
-SHA256: b39619a99d9b7722b5f40fa5cce38bb64f056e5a415457cfd3b83d48e8319942
+Filename: ./debs/com.zunrin.aio_1.2.50_iphoneos-arm64.deb
+Size: 7946632
+MD5sum: ee924f65632d4a0b83fc06a8d72c4ea2
+SHA256: 311f4b4152c629027499a0817f233fccddec3b6cf72e6987971676fa931247f0
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
@@ -41,7 +41,7 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/icon.png
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
 Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
@@ -49,6 +49,40 @@ Filename: ./debs/com.zunrin.spamguard.backup_1.2.3_iphoneos-arm64.deb
 Size: 50824
 MD5sum: d166f59ea449e9ad95e7d473a599ed87
 SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
+
+Package: com.zunrin.tiktokplusplus.backup
+Name: Zunrin Tiktok++
+Version: 1.2.63
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus
+Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
+Maintainer: Zunrin
+Author: BVN & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icon.png
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.63_iphoneos-arm64.deb
+Size: 479404
+MD5sum: 1b875b56b4780feb00d3e0c98aba2afe
+SHA256: f7d28cde902040ca8f86b67bd3423ab542547723b7c549dd895e552b9b26e46b
+
+Package: com.zunrin.tiktokplusplus
+Name: Zunrin Tiktok++
+Version: 1.2.63
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
+Maintainer: Zunrin
+Author: BVN & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icon.png
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.63_iphoneos-arm64.deb
+Size: 479948
+MD5sum: c4c21b729afb664e90e90d32b7e69c24
+SHA256: 49e56ebed4f750dd8d67b24c8c1231795ab58b04a5adab326405d9f14b2f8c35
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
@@ -61,7 +95,7 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus_1.2.67_iphoneos-arm64.deb
 Size: 490980
 MD5sum: e469553589b3d289519295e279604b7a
