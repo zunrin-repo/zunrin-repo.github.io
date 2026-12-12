@@ -1,0 +1,22 @@
+{
+  "status": "WITHDRAWN_DO_NOT_INSTALL",
+  "reason": "User reports black screen after installation in jailbroken mode and Apple-logo hang on rejailbreak. Exact offending module not established; no device crashlog. Both clones withdrawn; stable main packages preserved byte-for-byte.",
+  "packages": [
+    {
+      "file": "com.zunrin.aio.clone_1.2.50_iphoneos-arm64.deb",
+      "bytes": 7952272,
+      "sha256": "6f2a40ef759a1b9761e93e2ace50bf9b125cdebbfc684e118dcffe7e9b52e24c"
+    },
+    {
+      "file": "com.zunrin.tiktokplusplus.clone_1.2.68_iphoneos-arm64.deb",
+      "bytes": 490996,
+      "sha256": "293a413fa5410a081adda7f64ca152216a7a78e925e5d3a7c79d589d69ea4f5c"
+    }
+  ],
+  "stable_packages": {
+    "com.zunrin.aio.backup_1.1.4_iphoneos-arm64.deb": "890b415b58a177656404067b2496cf6e9c9cd7c011652c32a7a647de51237e5a",
+    "com.zunrin.aio_1.2.49_iphoneos-arm64.deb": "b39619a99d9b7722b5f40fa5cce38bb64f056e5a415457cfd3b83d48e8319942",
+    "com.zunrin.spamguard.backup_1.2.3_iphoneos-arm64.deb": "6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5",
+    "com.zunrin.tiktokplusplus_1.2.67_iphoneos-arm64.deb": "216205a4a72f74cc9bafe2ccc27df1781c9dea5c29cf61019bf786700ef6b09d"
+  }
+}

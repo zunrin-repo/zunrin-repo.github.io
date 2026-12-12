@@ -67,38 +67,3 @@ Size: 490980
 MD5sum: e469553589b3d289519295e279604b7a
 SHA256: 216205a4a72f74cc9bafe2ccc27df1781c9dea5c29cf61019bf786700ef6b09d
 
-Package: com.zunrin.aio.clone
-Name: A-ZunrinAIO Clone
-Version: 1.2.50
-Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
-Conflicts: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
-Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.clone.json
-Filename: ./debs/com.zunrin.aio.clone_1.2.50_iphoneos-arm64.deb
-Size: 7952272
-MD5sum: d0aa559899f8214f342946bd1c3b9fe8
-SHA256: 6f2a40ef759a1b9761e93e2ace50bf9b125cdebbfc684e118dcffe7e9b52e24c
-
-Package: com.zunrin.tiktokplusplus.clone
-Name: Zunrin Tiktok++ Clone
-Version: 1.2.68
-Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), ellekit | mobilesubstrate
-Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Description: Ban clone thu nghiem tu 1.2.67; giu nguyen tinh nang va du lieu. Thay the tam ban chinh, khong cai dong thoi.
-Maintainer: Zunrin
-Author: BVN & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.clone_1.2.68_iphoneos-arm64.deb
-Size: 490996
-MD5sum: e9d3aacd0ef05fa36eadd661e4f66336
-SHA256: 293a413fa5410a081adda7f64ca152216a7a78e925e5d3a7c79d589d69ea4f5c
-
