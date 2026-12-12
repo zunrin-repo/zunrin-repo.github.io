@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.50",
+          "title": "A-ZunrinAIO 1.2.51",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.50"
+          "text": "1.2.51"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.50)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.51)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.51 (bản phát hành ZAIO sau khi backup)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa Senri không cản thao tác xóa thông báo:** bỏ các setter ép `preventAutomaticRemovalFromLockScreen`, `dismissAutomatically` và `lockScreenPersistence`; iOS giữ vòng đời native để vuốt/xóa hết thông báo.\n- **Chống lẹm/chồng chữ:** hàng có mô tả tự giãn theo scale (tối thiểu 128pt), hàng slider tự giãn theo font; giữ wrap 2 dòng tiêu đề + 3 dòng mô tả và tắt auto-shrink.\n- **Thêm `Cỡ chữ & Giao diện ZAIO`:** slider 100–140%, mặc định 115%, có phạm vi chỉ ZAIO hoặc mọi trang Preferences. Gói arm64 + arm64e đã build/verify; chưa cài thiết bị và chưa publish repo.\n- Bằng chứng: `build/verification.json`, `dist/com.zunrin.aio_1.2.51_iphoneos-arm64.deb`, SHA256 `4224c486b0a9e57d4f71467a940d260d7a5346e8f550c4524e014e785bb8b106`; rollback 1.2.50 và TikTok++ 1.2.67 đã lưu trước khi phát hành.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Backup trước khi sửa**: Lưu nguyên bản `v1.2.35-stable` vào `backups/v1.2.35-stable/` và đẩy lên repo GitHub (`dbe5497`).\n- **Fix thông báo hiện chữ `GẤP` + mất nội dung ở nhóm thông báo thường (`Senri` / `Hệ thống -> Thông báo`)**:\n- Chuyển mức gián đoạn từ `2` (`TimeSensitive / GẤP` kèm prompt hỏi \"Vẫn bật / Tắt\") về `1` (`Active`) để thông báo nổi nhanh, sáng màn hình nhưng giữ giao diện chuẩn thông thường.\n- Thêm công tắc on/off **`Fix mất nội dung thông báo`** (`FixMissingNotifContent` trong `Phân tích Thông báo++` và `Thông báo -> Nội dung, Thao tác & Banner`): khôi phục `message` từ `aps.alert.body`, xóa cờ khóa ẩn preview khi khóa, giữ số dòng `>= 4` trên `NCNotificationContentView` / `NCNotificationSeamlessContentView` và giữ `_secondaryTextLabel` luôn hiển thị.\n- **Cải tiến kéo sắp xếp vị trí trong `Bubble Apps`**:\n- Giữ hiệu ứng dạt trái/phải bình thường khi kéo ngang trong cùng hàng; khi **kéo icon khác hàng (từ dưới lên trên hoặc từ trên xuống dưới)** thì hoán đổi trực tiếp 2 vị trí (`exchangeObjectAtIndex:withObjectAtIndex:`) để icon bị đụng nhảy thẳng xuống chỗ cũ của icon vừa kéo.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.35 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Đổi toàn bộ icon Repo trên Sileo thành icon femboy**:\n- Xuất lại `CydiaIcon.png` (60px), `CydiaIcon@2x.png` (120px), `CydiaIcon@3x.png` (180px), `repo-icon.png` & `repo/icon.png` (256px) từ `resources/icon-source.png`.\n- **Nâng cấp `Bubble Apps` -> `Preview Bảng LS` (`Tỷ lệ toàn bảng`)**:\n- Sửa công thức trong cả `ZALayoutBAView` lẫn `ZABubblePreviewController`: khi tăng `Tỷ lệ toàn bảng`, toàn bộ bảng đen mở rộng đều cả chiều rộng X (tới giới hạn màn hình) lẫn chiều cao Y & khoảng cách hàng/bo góc mà vẫn giữ tâm giữa trên cả Preview lẫn Lock Screen.\n- **Tinh chỉnh `Đa nhiệm kiểu iPad`**:\n- Đặt dải thu phóng về tầm trung mượt (`0.18 – 0.40` cho thang `1 – 10`, mặc định `5.0`) kết hợp `com.zunrin.aio.liveconfig.changed` cập nhật trực tiếp `SBAppSwitcherDomain`.\n- Hook `SBGridSwitcherModifier -cornerRadiiForIndex:` (`UIRectCornerRadii` 4 góc), `SBDeckSwitcherModifier -cornerRadiiForIndex:` và `_cardCornerRadiusInSwitcher` giúp `Độ bo góc thẻ` áp dụng thật.\n- Khi trong đa nhiệm **chỉ còn 1 thẻ (`count == 1`)**, tự đưa thẻ xuống hàng dưới gần Dock để bấm một tay thuận tiện hơn.\n- **Tối ưu tiếp `Tăng tốc nhận & nổi thông báo`**:\n- Gắn `UNNotificationInterruptionLevelTimeSensitive` (`setInterruptionLevel:2`), xóa `alertSuppressionContexts`, bật `setPreventAutomaticRemovalFromLockScreen:YES`, `alwaysLS = YES` trong `BBServer`, và mở toàn bộ cờ nổi cho `NCNotificationOptions` (`setCanPlaySound:`, `setCanTurnOnDisplay:`, `setPreemptsPresentedNotification:`, `setAlertsWhenLocked:`) giúp không bỏ lỡ thông báo ngay cả khi máy bật Focus / tắt màn hình.\n- **Mở rộng áp dụng Realtime (không cần Respring cho đa số tùy chỉnh)**:\n- `ZAWritePreferenceSpec` tự phân loại theo key để bắn chuẩn mọi Darwin notification của `GhostBoard` (`batterypower`, `cpuram`, `networkspeed`, `statusbarclock.appearance`, `SettingsWallpaperChanged`, `bvn_reloadCCBackgroundMedia`, `iconrotate/LockChanged`), `Lynx` (`reload.statusbar`, `reloadIcons`, `show.dock`, `reload.networkSpeed`), `Senri`, `Ermete`, `BubbleApps`, `Wifi-3G` và `SBAppSwitcherDomain`.",
           "useSpacing": true
         },
         {
