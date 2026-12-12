@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.46",
+          "title": "A-ZunrinAIO 1.2.47",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.46"
+          "text": "1.2.47"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.46)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.47)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.47 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Xóa bỏ khung ánh sáng nháy khi đóng mở app & thêm bảng Preview đúng vị trí từng phần**:\n- Gỡ hoàn toàn lớp `ovWin` phát sáng trắng (`ZAShowMacOSTransitionOverlay`) khỏi quá trình đóng/mở app và đa nhiệm, chỉ giữ animation mượt trực tiếp trên view thật (`SBIconView`/`SBFluidSwitcherViewController`/`SBFolderIconZoomAnimator`).\n- Thiết kế lại `ZAMacOSAnimSettingsController` với 3 bảng Preview tương tác nằm đúng đầu từng phần: **Mở/Đóng App**, **Đa nhiệm**, và **Thư mục** (kèm liên kết trực tiếp từ `Thư mục` -> phần Thư mục).\n- **Bảo vệ `DockX` toàn hệ thống & Bật toàn bộ tùy chọn ẩn Quả cầu + Mic (Chính tả)**:\n- Chủ động bật `dockmode = \"3\"` (NONE), `enabledBOOL`, `toggledOnBOOL` trong `com.udevs.dockx.plist`, bật `hideKeyboardDictation` trong Lynx & `GhostBoard`, thêm công tắc `Ẩn Quả cầu & Mic dưới bàn phím (Ưu tiên DockX)` trong `HS_FakeX.plist`, và mở rộng hook `UIKeyboardDockView` / `UISystemKeyboardDockController` sang cả `ZAProfiler.dylib` (mọi app UIKit kể cả khi dùng Laban Key).\n- **Chuyển Wi-Fi mạnh hơn tức thì & Cầu nối Font SnowBoard cho TikTok++**:\n- Rút ngắn timer quét Wi-Fi (`12s -> 4s`), cooldown (`8s -> 2s`), hạ ngưỡng kích hoạt (`RSSI < -44 dBm` / `< 120 Mbps`, chênh lệch `>= +3..+4 dBm`) và gọi `WiFiDeviceClientDisassociate` trước `WiFiDeviceClientAssociateAsync` để chuyển ngay lập tức.\n- Thêm `ZASyncSnowboardBridge()` trong `SpringBoard` chia sẻ cấu hình + font SnowBoard sang `/var/jb/var/mobile/Library/Preferences/com.zunrin.snowboardfonts.plist` để các app App Store vượt App Sandbox.\n- **Đồng bộ kích thước & font chữ toàn bộ menu ZAIO (đặc biệt sửa chữ quá nhỏ trong Misaki)**:\n- Nâng chuẩn font `ZAMisakiListController`, `ZAMacOSAnimSettingsController`, `ZABubblePreviewController`, `ZALynxPlistController` và `BVNBaseListController` lên `16.0–16.5pt` (`subtitle 13.0pt`), icon vuông `29x29pt`, chiều cao hàng đồng đều `54pt` / `68pt` / `86pt`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Backup trước khi sửa**: Lưu nguyên bản `v1.2.31-stable` vào `backups/v1.2.31-stable/` và push lên repo GitHub (`315b51c`).\n- **Tối ưu tốc độ kết nối Wifi ↔ 3G**:\n- Bỏ độ trễ `0.25–0.30s` khi đổi giữa Wi-Fi và 3G trong Control Center; kích hoạt bật/tắt song song tức thì.\n- Bổ sung `ZAKickWifiFastConnect` gọi `MobileWiFi.framework` (`WiFiManagerClientSetPower` + `WiFiDeviceClientScanAsync`) kết hợp làm mới mạng `SBWiFiManager` để Wi-Fi tự bắt & Auto-Join ngay mạng đã nhớ ngay khi bật lại.\n- **Nhập số bằng bàn phím trên mọi thanh trượt ZAIO**:\n- Hỗ trợ cả `PSSliderTableCell`, `PSControlTableCell`, `BVNLabelledSliderCell`, và 4 thanh trượt trong `Preview Bảng LS` (`ZABubblePreviewController`).\n- Tự bổ sung nhãn số góc trên phải (`tag=918273`) cho slider gốc bị ẩn số (như Ermete/GhostBoard), bấm vào số mở ngay hộp thoại nhập số bàn phím (`UIKeyboardTypeDecimalPad`) và đồng bộ thanh trượt tức thì.\n- **Nâng cấp Senri (`Bản ghi thông báo` & `Phân tích Thông báo++`)**:\n- Sửa lỗi `\"Không thể xác định được ứng dụng\"` / `\"Không đọc được Bundle ID\"` khi vuốt `Loại trừ app`: đọc sâu `UIListContentConfiguration`, thuộc tính `NotificationCell`, tiêu đề section và đối chiếu kho JSON bản ghi Senri trên đĩa (`/var/mobile/Library/com.antoine.Senri/Records`).\n- Bổ sung nút **`Phân tích++`** bên cạnh `Filter` trên góc phải Senri (`ZANotifAnalyticsViewController`): kiểm tra `IMP` thực tế bằng `dladdr` phát hiện tweak đang hook `BBServer`/`NCNotificationDispatcher`/`SBNCAlertingController`, đo độ trễ xử lý từng thông báo (ms), xuất báo cáo `.txt` và công tắc **`Tăng tốc nhận & nổi thông báo`** (`SenriBoostNotifications`).\n- **Tổ chức đề mục con cho toàn bộ Hệ Thống, xóa 3 app & đủ Đa nhiệm kiểu iPad**:\n- Tổ chức đề mục con (`zaBaseClass`) gọn gàng kèm `.strings` Tiếng Việt cho *Đa nhiệm*, *Trung tâm điều khiển*, *Thanh trạng thái*, *Thông báo*, *Thư mục*, *Âm thanh tùy chỉnh*, *Ghi âm cuộc gọi*, *Đổi giọng nói*, *PullOver Pro*, *Thư viện ứng dụng*, *Biểu tượng & Nhấn giữ*, *Tiện ích (Widgets)*.\n- Bổ sung đầy đủ tùy chỉnh **Đa nhiệm kiểu iPad** từ Lynx (`appSwitcherStyle`, `useCustomGridSpacing`, `gridPageSpacing`, `useCustomPageScaling`, `gridPageScale`, `deckPageScale`, `addSwitcherKillButton`, `switcherButtonLocation`, `killAllApps`, `killAllAppsSwipe`, `ignorePlayingApp`).\n- Gỡ bỏ `Safari`, `CarPlay`, `Ghi chú` khỏi mục `Ứng Dụng` (và gỡ `LynxCarPlay.dylib` cùng filter Safari/Notes khỏi `Lynx.plist`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.31 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp `Wifi-3G`: mở khóa ngay khi tắt 3G & thêm `Tự switch Wifi ↔ 3G`**:\n- Thay kiểm tra `pdp_ip*` IPv6 (bị dính VoLTE/IMS ngay cả khi đã tắt dữ liệu di động) bằng `ZACellularDataIsEnabled()` qua `PSCellularDataSettingsDetail` (fallback `pdp_ip0` `AF_INET`), nên khi tắt 3G là bật Wi-Fi ở Control Center được liền.\n- Bổ sung công tắc **`Tự switch Wifi ↔ 3G khi một cái tắt`** (`AutoSwitchWifi3G` trong `Hệ Thống -> Wifi-3G`): tự động bật Wi-Fi khi tắt 3G, tự động bật 3G khi tắt Wi-Fi (và chống lặp `1.5s`).\n- **Nâng cấp `Dữ liệu phân tích++` bắt triệt để Safe Mode & Xung đột Tweak**:\n- `ZAInspectIPSFile` phân tích thêm `lastExceptionBacktrace` (truy ra đúng tweak ném ngoại lệ ObjC), phân tích file log text thuần không chuẩn JSON, và tự động gắn nhãn `[Xung đột Tweak]` / `[Safe Mode / Xung đột Tweak]` khi có `>=2` tweak trong stack/backtrace crash.\n- `ZACheckSpringBoardBootEvent` luôn kiểm tra `.ips` của `SpringBoard`/`backboardd` trước cờ `intentional_respring` (không che mất crash Safe Mode xảy ra ngay sau Respring).\n- `ZASyncMissingSpringBoardCrashes` & banner Safe Mode trong `reloadFiles` quét cả `Retired/` và `.ips.synced` để hiển thị trực tiếp **Nghi phạm Tweak** ngay cả khi máy đang đứng ở Safe Mode.",
           "useSpacing": true
         },
         {
