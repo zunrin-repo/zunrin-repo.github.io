@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.51",
+          "title": "A-ZunrinAIO 1.2.52",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.51"
+          "text": "1.2.52"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,7 +49,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.51)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.52)",
           "useMargins": true
         },
         {
@@ -57,13 +57,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.51 (bản phát hành ZAIO sau khi backup)",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.52 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa Senri không cản thao tác xóa thông báo:** bỏ các setter ép `preventAutomaticRemovalFromLockScreen`, `dismissAutomatically` và `lockScreenPersistence`; iOS giữ vòng đời native để vuốt/xóa hết thông báo.\n- **Chống lẹm/chồng chữ:** hàng có mô tả tự giãn theo scale (tối thiểu 128pt), hàng slider tự giãn theo font; giữ wrap 2 dòng tiêu đề + 3 dòng mô tả và tắt auto-shrink.\n- **Thêm `Cỡ chữ & Giao diện ZAIO`:** slider 100–140%, mặc định 115%, có phạm vi chỉ ZAIO hoặc mọi trang Preferences. Gói arm64 + arm64e đã build/verify; chưa cài thiết bị và chưa publish repo.\n- Bằng chứng: `build/verification.json`, `dist/com.zunrin.aio_1.2.51_iphoneos-arm64.deb`, SHA256 `4224c486b0a9e57d4f71467a940d260d7a5346e8f550c4524e014e785bb8b106`; rollback 1.2.50 và TikTok++ 1.2.67 đã lưu trước khi phát hành.",
+          "markdown": "- **Phục hồi sạch từ nền `1.2.50` (`a446937`)**, loại bỏ hoàn toàn bản thử `1.2.51` bị lỗi.\n- **Sửa lỗi vuốt xuống ở Thông báo (Notifications) không xóa hoàn toàn**:\n- Gỡ bỏ `setPreventAutomaticRemovalFromLockScreen: YES`, `setLockScreenPersistence: 2`, `setDismissAutomatically: NO` khỏi `ZABoostBulletinIfNeeded` & `ZABoostNCRequestIfNeeded` (và ép `setPreventAutomaticRemovalFromLockScreen: NO`, `setDismissAutomatically: YES`), đảm bảo vuốt xuống hoặc bấm xóa ở Thông báo sạch hoàn toàn 100% mà vẫn giữ tốc độ nổi ngay.\n- **Hỗ trợ đầy đủ thanh `Cỡ chữ` Control Center (Dynamic Type `UIFontMetrics`, vd `135%`)**:\n- Chuyển toàn bộ font cell, slider, Misaki & subviews sang `UIFontMetrics` (`adjustsFontForContentSizeCategory = YES`) và tự reload bảng khi nhận `UIContentSizeCategoryDidChangeNotification`.\n- **Tự cân đối chiều cao & hết cắt/đè chữ + hiện tên tiêu đề mọi Slider (`ZAComputeRowHeightForSpec` & `ZAClampSliderCellSubviews`)**:\n- Đo chiều cao thật của từng hàng bằng `boundingRectWithSize:` theo font thực tế + cỡ chữ hiện hành + font tùy biến + khoảng chừa icon/switch, tháo bỏ constraint ép chiều cao cố định của `BVNSubtitleSwitchCell` và bổ sung label tiêu đề (`918274`) cho `PSSliderTableCell` (`NotifOpacity`) + ẩn label giá trị trùng lặp.",
           "useSpacing": true
         },
         {
