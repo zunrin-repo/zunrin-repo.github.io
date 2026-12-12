@@ -7,7 +7,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "ZAIO Clone 1.2.50"
+          "title": "ZAIO Clone 1.2.51"
         },
         {
           "class": "DepictionMarkdownView",
