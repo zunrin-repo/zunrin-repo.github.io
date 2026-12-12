@@ -1,0 +1,282 @@
+{
+  "class": "DepictionTabView",
+  "minVersion": "0.1",
+  "tintColor": "#6D4AFF",
+  "headerImage": "https://zunrin-repo.github.io/azunrinaio-icon.png",
+  "tabs": [
+    {
+      "class": "DepictionStackView",
+      "tabname": "Chi tiết",
+      "views": [
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "## A-ZunrinAIO 1.2.39\n\nBộ tweak All-in-One cho Dopamine Rootless (iOS 15.x), tích hợp trọn bộ:\n- **SpamGuard**: Chặn cuộc gọi spam/đầu số, ẩn thông báo nhỡ & tự xóa lịch sử.\n- **HideJail++**: Ẩn jailbreak đa tầng sạch sẽ cho Shopee, MoMo, Ví/Ngân hàng.\n- **Pin & Soi Tweak Hao Pin**: Theo dõi tụt pin thụ động 0% timer, dò `.dylib` & app đốt pin.\n- **Wifi-3G**: Khóa tự bật Wi-Fi khi dùng 3G & tự chuyển đổi + bắt tay Wi-Fi nhanh.\n- **Bubble Apps, Senri, Ermete, Lynx & Misaki**: Hợp nhất cấu hình, kế thừa dữ liệu cũ và tối ưu tương thích **DockX**.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Phiên bản",
+          "text": "1.2.39"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Gói",
+          "text": "com.zunrin.aio"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Kiến trúc",
+          "text": "iphoneos-arm64"
+        },
+        {
+          "class": "DepictionTableTextView",
+          "title": "Tác giả",
+          "text": "Zunrin"
+        }
+      ]
+    },
+    {
+      "class": "DepictionStackView",
+      "tabname": "Thay đổi",
+      "views": [
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.39 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix xuất toàn bộ log ZAIO ra file `.txt` chuẩn**:\n  - Loại bỏ việc truyền chuỗi text rời kèm `NSURL` ở `profExportReport`, `ZANotifAnalyticsViewController`, `ZACrashDetailController` & `ZABatteryAnalyticsViewController` -> mọi nút xuất trong ZAIO xuất ra **1 tệp `.txt` hoàn chỉnh chứa đầy đủ nội dung log**.\n- **Làm lại toàn bộ `Hiệu ứng Mở/Đóng App & Đa nhiệm` (`ZAMacOSAnimSettingsController` + macOS Genie thật)**:\n  - Thay trang chọn `MT_Animations` bằng giao diện trực quan có danh sách tick chọn riêng cho **Mở/Đóng App** & **Đa nhiệm**, thanh tốc độ riêng, nút **Xem thử (Demo)**, **Áp dụng ngay** và **Respring nhẹ**.\n  - Hook thẳng `SBLayoutStateTransitionCoordinator`, `SBMainSwitcherControllerCoordinator`, `SBMainSwitcherViewController`, `SBFluidSwitcherViewController` & `SBFluidBehaviorSettings` kèm `ZAMacOSOverlayWindow` (uốn cong Genie từ đúng tọa độ icon app vừa chạm khi mở/đóng) + quét `UIWindow` cho thẻ Đa nhiệm.\n- **Thêm Tab `\"Thay đổi\"` (Changelog) ngay trên Sileo**:\n  - Bổ sung `SileoDepiction` (`https://zunrin-repo.github.io/depictions/com.zunrin.aio.json`) tự động đồng bộ lịch sử cập nhật & fix lỗi từ `UPDATE_LOG.md` vào APT repo.\n- **Tích hợp các tính năng còn thiếu từ `Misaki` (`com.hitori.misaki 2.2-1K`) & kế thừa cấu hình cũ**:\n  - Bổ sung các tùy chọn mới vào đúng đề mục: `HideFolderGrid`, `NoFolderBadge`, `MiniHomeBar`, `TwoScreenShot`, `GameBanner`, `BetaAlert`, `DontLock`, `NoFocusPill`, `AutoDismissLockScreen`, `PassPad`, `DontLockEver`, `NoWakeCharge`, `BlurSwitcher`, `KeepBattery`, `RomanStatusBar`, `TimeCarrier`, `TimeDateSwitcher`, `TransparentNotification`, `AlwaysNotification`, `PhonePad`, `HideLargeTitle`, `EdgetoEdge`, `ShowBatteryHealth`, `enableCustomAccountName`, `SileoGlass`.\n  - Đồng bộ tự động dữ liệu cũ từ `com.hitori.MisakiPrefs.plist` qua `ZASyncMisakiPrefsFiles()`, đồng thời thêm `com.hitori.misaki` vào `Replaces`/`Conflicts`.\n- **Fix xung đột khiến `DockX` mất tín hiệu tác động**:\n  - Vô hiệu hóa hoàn toàn các hook `UIKeyboardImpl` / `UIKeyboardDockView` / `UISystemKeyboardDockController` / `DockXServer` trong `GhostBoardXFeatures.dylib` & `Lynx.dylib` (kèm ký lại `ldid`) + thêm guard `.appex`/`InputUI`/`kbd` trong `ZAProfilerCore.h` và công tắc `DockXCompatEnabled`.\n- **Khôi phục đầy đủ các mục Chọn ứng dụng (App Picker) & tùy chọn còn thiếu từ `Lynx`**:\n  - Tham số hóa `ZAHJAppPickerController` theo domain/key/gate (`com.mtac.lynxtwo`) để mở không lỗi thay thế `AltList`.\n  - Bổ sung đủ 8 bộ chọn ứng dụng bị thiếu: **Không đóng app đã chọn trong Đa nhiệm (`lockedSwitcherApps`)**, **Ẩn ứng dụng khỏi Màn hình chính (`hiddenApps`)**, **Chặn cử chỉ Dock nổi (`dockGestureApps`)**, **Ghim Spotlight (`pinnedApps`)**, **App luôn Dark/Light/Inset (`darkApps`/`lightApps`/`insetApps`)**, **App ẩn tốc độ mạng (`disabledNetworkSpeedApplications`)**, cùng các công tắc/thanh trượt thiếu của Lynx (`useFloatingDock`, `iconScaleDock`/`AL`, `connectivityColumns`/`Rows`, `hideStatusBarDot`,...).",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.38 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix Hiệu ứng Mở/Đóng App & Đa nhiệm (gồm macOS Genie / Mở Thư mục)**:\n  - Sửa lỗi `ZACollectSwitcherContainers` không đọc được thẻ trên iOS 15 bằng cách đọc KVC đa khóa + quét trực tiếp subview `SBFluidSwitcherItemContainer` / `SBReusableSnapshotItemContainer` / `SBAppSwitcherPageView`, kèm retry nhẹ `0.025s`.\n  - Hook thêm `SBIconZoomAnimator` & `SBCenterAppIconZoomAnimator` (`_performAnimationToFraction:...`) để hiệu ứng macOS chạy ngay cả khi mở app mới từ màn hình chính.\n- **Đa nhiệm kiểu iPad — Thêm dời toàn bộ cụm thẻ theo Trục X & Trục Y**:\n  - Thêm `gridOffsetX` (**Trái ↔ Phải**) và `gridOffsetY` (**Lên ↔ Xuống**) trong `MT_LayoutStyle` để chỉnh lại toàn bộ lưới nếu bị lệch sang bên.\n- **Tối ưu kết nối lại Wi-Fi khi chuyển `Wifi-3G`**:\n  - Bỏ spam `WiFiDeviceClientScanAsync` 5 lần liên tiếp gây đứt handshake; thay bằng grace-window `3.5s` chống LockAutoWifi đập tắt ngược lúc 3G đang ngắt, scan 1 lần có callback `WiFiDeviceClientAssociate` kết nối thẳng vào mạng đã lưu mạnh nhất.\n- **Sửa crash `Chọn ứng dụng cần ẩn Jailbreak` (`HideJail++`)**:\n  - Thay bộ chọn ngoài hay crash bằng `ZAHJAppPickerController` native ngay trong ZAIO (hỗ trợ tìm kiếm, icon app thật & lưu trực tiếp `SelectedApps`).\n- **Giảm hao pin phần Thông báo & Thêm mục `Hệ thống -> Pin & Soi Tweak Hao Pin`**:\n  - Buffer sự kiện `notif_events.jsonl` trong RAM (flush mỗi 15s / 12 tin) và cache `ZADetectNotifCulprit` 60s để triệt I/O & `dladdr` nền trên từng tin nhắn.\n  - Thêm mục **Pin & Soi Tweak Hao Pin** (`ZABatteryAnalyticsViewController`): theo dõi tụt pin thụ động chỉ khi iOS bắn `UIDeviceBatteryLevelDidChangeNotification` (không timer loop), đọc `sysctl KERN_PROC_ALL` + quét `.dylib` & `.plist` tweak để chỉ mặt tweak và app gây tụt pin.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.37 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đa nhiệm kiểu iPad — Tách chỉnh khoảng cách Ngang & Dọc giữa các thẻ**:\n  - Thêm slider riêng **`Khoảng cách ngang giữa thẻ (pt)`** (`gridPageSpacing`) và **`Khoảng cách dọc giữa thẻ (pt)`** (`gridPageVerticalSpacing`) trong `MT_LayoutStyle`, kết hợp `ZAGridFrameForIndex` + `gridSwitcherHorizontalInterpageSpacingPortrait/Landscape` cân giữa 2 cột và khóa đáy chống tụt màn hình.\n- **Thêm menu con `Hiệu ứng Mở/Đóng App & Đa nhiệm` trong Đa nhiệm (`MT_Animations`)**:\n  - Hỗ trợ **2 bộ chọn hiệu ứng riêng biệt** (Realtime không cần Respring): **Kiểu hiệu ứng Mở/Đóng App** (`appLaunchEffectMode`, bung/hút từ đúng vị trí icon app vừa chạm) và **Kiểu hiệu ứng Đa nhiệm** (`switcherEffectMode`), kèm thanh chỉnh tốc độ riêng (`0.5x – 2.0x`).\n  - Gồm **macOS Genie (Đèn thần từ icon)**, **macOS Mở Thư mục (Folder Zoom / Zoom Exposé)**, **macOS Spring Pop**, **Dock Hút gọn**, và **Smooth Fade / Cover Depth 3D**, dùng `CAAnimationGroup` (`removedOnCompletion = YES`) trên layer con nên mượt và không gây crash SpringBoard.\n- **Gia cố 100% phần `Senri` / Thông báo (`FixMissingNotifContent` & bỏ nhãn `\"GẤP\"`)**:\n  - Hook thêm `NCNotificationDispatcher modifyNotificationWithRequest:` và `NCNotificationAlertQueue postNotificationRequest:`, ép `interruptionLevel = 1` trên `req`/`content`/`bulletin`, xóa `importantText` và ẩn nhãn `\"GẤP\"`/`\"TIME SENSITIVE\"`, nâng `maximumNumberOfSecondaryTextLines < 4` lên `4` cho các nhóm thông báo xếp chồng.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.36 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Backup trước khi sửa**: Lưu nguyên bản `v1.2.35-stable` vào `backups/v1.2.35-stable/` và đẩy lên repo GitHub (`dbe5497`).\n- **Fix thông báo hiện chữ `GẤP` + mất nội dung ở nhóm thông báo thường (`Senri` / `Hệ thống -> Thông báo`)**:\n  - Chuyển mức gián đoạn từ `2` (`TimeSensitive / GẤP` kèm prompt hỏi \"Vẫn bật / Tắt\") về `1` (`Active`) để thông báo nổi nhanh, sáng màn hình nhưng giữ giao diện chuẩn thông thường.\n  - Thêm công tắc on/off **`Fix mất nội dung thông báo`** (`FixMissingNotifContent` trong `Phân tích Thông báo++` và `Thông báo -> Nội dung, Thao tác & Banner`): khôi phục `message` từ `aps.alert.body`, xóa cờ khóa ẩn preview khi khóa, giữ số dòng `>= 4` trên `NCNotificationContentView` / `NCNotificationSeamlessContentView` và giữ `_secondaryTextLabel` luôn hiển thị.\n- **Cải tiến kéo sắp xếp vị trí trong `Bubble Apps`**:\n  - Giữ hiệu ứng dạt trái/phải bình thường khi kéo ngang trong cùng hàng; khi **kéo icon khác hàng (từ dưới lên trên hoặc từ trên xuống dưới)** thì hoán đổi trực tiếp 2 vị trí (`exchangeObjectAtIndex:withObjectAtIndex:`) để icon bị đụng nhảy thẳng xuống chỗ cũ của icon vừa kéo.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.35 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đổi toàn bộ icon Repo trên Sileo thành icon femboy**:\n  - Xuất lại `CydiaIcon.png` (60px), `CydiaIcon@2x.png` (120px), `CydiaIcon@3x.png` (180px), `repo-icon.png` & `repo/icon.png` (256px) từ `resources/icon-source.png`.\n- **Nâng cấp `Bubble Apps` -> `Preview Bảng LS` (`Tỷ lệ toàn bảng`)**:\n  - Sửa công thức trong cả `ZALayoutBAView` lẫn `ZABubblePreviewController`: khi tăng `Tỷ lệ toàn bảng`, toàn bộ bảng đen mở rộng đều cả chiều rộng X (tới giới hạn màn hình) lẫn chiều cao Y & khoảng cách hàng/bo góc mà vẫn giữ tâm giữa trên cả Preview lẫn Lock Screen.\n- **Tinh chỉnh `Đa nhiệm kiểu iPad`**:\n  - Đặt dải thu phóng về tầm trung mượt (`0.18 – 0.40` cho thang `1 – 10`, mặc định `5.0`) kết hợp `com.zunrin.aio.liveconfig.changed` cập nhật trực tiếp `SBAppSwitcherDomain`.\n  - Hook `SBGridSwitcherModifier -cornerRadiiForIndex:` (`UIRectCornerRadii` 4 góc), `SBDeckSwitcherModifier -cornerRadiiForIndex:` và `_cardCornerRadiusInSwitcher` giúp `Độ bo góc thẻ` áp dụng thật.\n  - Khi trong đa nhiệm **chỉ còn 1 thẻ (`count == 1`)**, tự đưa thẻ xuống hàng dưới gần Dock để bấm một tay thuận tiện hơn.\n- **Tối ưu tiếp `Tăng tốc nhận & nổi thông báo`**:\n  - Gắn `UNNotificationInterruptionLevelTimeSensitive` (`setInterruptionLevel:2`), xóa `alertSuppressionContexts`, bật `setPreventAutomaticRemovalFromLockScreen:YES`, `alwaysLS = YES` trong `BBServer`, và mở toàn bộ cờ nổi cho `NCNotificationOptions` (`setCanPlaySound:`, `setCanTurnOnDisplay:`, `setPreemptsPresentedNotification:`, `setAlertsWhenLocked:`) giúp không bỏ lỡ thông báo ngay cả khi máy bật Focus / tắt màn hình.\n- **Mở rộng áp dụng Realtime (không cần Respring cho đa số tùy chỉnh)**:\n  - `ZAWritePreferenceSpec` tự phân loại theo key để bắn chuẩn mọi Darwin notification của `GhostBoard` (`batterypower`, `cpuram`, `networkspeed`, `statusbarclock.appearance`, `SettingsWallpaperChanged`, `bvn_reloadCCBackgroundMedia`, `iconrotate/LockChanged`), `Lynx` (`reload.statusbar`, `reloadIcons`, `show.dock`, `reload.networkSpeed`), `Senri`, `Ermete`, `BubbleApps`, `Wifi-3G` và `SBAppSwitcherDomain`.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.34 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix văng app khi chạm vào số trên mọi thanh trượt (`ZASliderCellTapped`)**:\n  - Sửa đúng chữ ký ObjC IMP 3 tham số `(id self, SEL _cmd, UITapGestureRecognizer *gr)` thay vì 1 tham số (trước đó gây crash `unrecognized selector state`), kèm bảo vệ giá trị rỗng/`NaN`.\n- **Chấm dứt triệt để lỗi thanh trượt đè chữ / lấn dòng ở toàn bộ đề mục**:\n  - Chuẩn hóa toàn bộ file `.plist` trong các `PreferenceBundles` gán `height = 96.0` + `showValue = True` cho mọi thanh trượt, đồng thời hook mở rộng thêm tất cả các lớp controller con (`BVN*ListController`, `ErmeteListController`, `SGRootListController`).\n  - Trong `ZAClampSliderCellSubviews`, gỡ bỏ các ràng buộc Auto Layout mặc định giữa `slider`/`textLabel`/`valueLabel` rồi khóa cứng 2 tầng rõ ràng (`textLabel` + số ở trên, `UISlider` ở dưới, `clipsToBounds = YES`).\n- **Sửa toàn diện Senri (gộp 1 nút ba chấm, xem nội dung & nâng cấp `Phân tích++`)**:\n  - `ZAEnsureSenriFilterButton` tự tìm nút menu `.menu` gốc của Senri và gộp chung `Filter` + `Phân tích++` vào **duy nhất 1 nút ba chấm góc phải**.\n  - Hook `tableView:didSelectRowAtIndexPath:` của `NotificationRecordsViewController` để bấm vào bất kỳ thông báo nào đều mở màn hình `ZASenriRecordDetailViewController` hiển thị **Icon + Tên App + Bundle ID + Thời gian + Tiêu đề + Nội dung đầy đủ + nút Sao chép / Loại trừ App**.\n  - Nâng cấp `Phân tích Thông báo++`: đồng bộ nút `Tăng tốc nhận & nổi thông báo` vào **Section 0 kiểu `InsetGrouped` chuẩn ZAIO**; sửa bug `setIgnoresQuietMode:NO -> YES`; thêm ưu tiên hiển thị cho `NCNotificationOptions`; hook thêm `BBServer._publishBulletinRequest:forSectionID:forDestinations:` để đo riêng từng khâu & chỉ rõ tên tweak nghi phạm (`AppData.dylib`, v.v.) trên từng dòng lịch sử.\n- **Đa nhiệm kiểu iPad tự cân đối khung màn hình & bước nhảy mượt**:\n  - Hook cả `SBAppSwitcherSettings -gridSwitcherPageScale` lẫn `SBGridSwitcherModifier -scaleForIndex:` quy đổi tuyến tính mượt từ thang **`1.0 – 10.0`** (mặc định `5.0`) vào `[0.195 .. maxSafeScale]` (tính động theo chiều cao màn hình & `gridPageSpacing` để không bao giờ tràn xuống Dock hay lọt ngoài màn hình).\n- **Thêm nút `Bấm 1 lần nút X để xóa ngay` trong `Hệ thống -> Thông báo -> Nội dung, Thao tác & Banner`**:\n  - Hook `NCToggleControl` (`OneTapClearNotifications`): chạm 1 lần vào dấu `X` trên thông báo là xóa luôn không cần bấm lần 2 xác nhận.\n- **Tối ưu tốc độ kết nối lại Wi-Fi khi đổi `Wifi ↔ 3G`**:\n  - Khi bật `Tự switch Wifi ↔ 3G`, chuyển từ Wi-Fi sang 3G chỉ ngắt liên kết (`WiFiDeviceClientDisassociate` + `setWiFiEnabled:NO`) mà giữ ấm nguồn radio Wi-Fi để lúc bật lại Wi-Fi nối mạng nhớ tức thì, kèm chu kỳ quét + `WiFiManagerClientEnable` ngắn hơn (`0.15s`, `0.40s`, `0.85s`, `1.40s`).",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.33 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Siết chặt công tắc tổng `Bật ZunrinAIO` (`MasterEnabled`)**:\n  - Cache trạng thái bật/tắt đồng bộ qua Darwin notification `com.zunrin.aio.masterchanged` (tốc độ cao, không đọc file liên tục trong SpringBoard) và kiểm tra ngay đầu tất cả hook runtime (`BubbleApps`, `BBServer`, `NCNotificationDispatcher`, `Senri`, `Wifi-3G`, `SBGridSwitcherModifier`, `Sileo`, `MobilePhone`).\n  - Khi tắt `Bật ZunrinAIO`, tắt luôn toàn bộ key phụ của `BubbleApps` (`isEnabled`, `isLSAppsEnabled`, `isFloatingBubblesEnabled`) và đồng bộ `GhostBoard` / `Lynx` / `Ermete` / `Senri` tức thì.\n- **Sửa lỗi thanh trượt đè chữ & lấn dòng dưới**:\n  - Nâng chiều cao tối thiểu mọi hàng thanh trượt (`BVNLabelledSliderCell`, `PSSliderTableCell`, `LynxStepperCell`, specifier có `min`/`max`) lên `92pt` cả `heightForRowAtIndexPath:` lẫn `estimatedHeightForRowAtIndexPath:` trên `BVNBaseListController`, `PSListController`, `ZAHostPlist_*` và `ZALynxPlistController`.\n  - Ép nhãn tiêu đề (`textLabel` / `bvnTitleLabel`) cố định 1 dòng góc trên trái và đặt `UISlider` cố định ở tầng dưới với `clipsToBounds = YES`.\n- **Sửa triệt để Senri (nhận diện Bundle ID + `Phân tích++`) & cân đối nút góc phải**:\n  - Sửa `ZASenriLookupBundleIDFromDiskRecords` đọc trực tiếp file mảng JSON không phần mở rộng `/var/jb/var/mobile/Library/com.antoine.Senri/Records` (đúng cấu trúc thực tế của `Senri.dylib`), giữ fallback thư mục `.json`.\n  - Đồng bộ đường dẫn `ZANotifDir()` ưu tiên `/var/jb/var/mobile/Library/Logs/ZunrinAIO` với quyền `0777`/`0666` và đọc bản ghi mới nhất qua `ZAReadFirstValidNotifData` cho `ZANotifAnalyticsViewController`.\n  - Gom **`Filter (Lọc thông báo)`** và **`Phân tích++`** vào duy nhất 1 nút **`ellipsis.circle` (ba chấm `UIMenu`)** ở góc trên phải màn hình `Senri`.\n- **Sửa toàn diện Đa nhiệm kiểu iPad (`Đa nhiệm kiểu iPad`)**:\n  - Loại bỏ tùy chọn trùng `appSwitcherStyle` (*Mặc định / Phân trang / Lưới iPad*) và `deckPageScale` khỏi `MT_LayoutStyle`, giữ 1 công tắc thống nhất `Đa nhiệm kiểu iPad` và tự động ép `appSwitcherStyle = 0` trong `ZASyncLynxPrefsFiles` để tránh xung đột hai engine.\n  - Chuẩn hóa dải `gridPageScale` thành `2.2 – 5.0` (mặc định `3.6`, khớp công thức `gridPageScale / 10.0` trong `Lynx.dylib` và tự chuẩn hóa giá trị lệch cũ) và bo góc tối đa `50`.\n  - Thêm công tắc **`Đưa app vừa mở xuống hàng dưới`** (`GridBottomFirst`, mặc định bật) hook `SBGridSwitcherModifier -frameForIndex:` để hoán đổi hàng trên/dưới theo cặp `index ^ 1`, đưa app vừa mở xuống hàng dưới cho dễ với tay.\n- **Thêm phản hồi xúc giác & HUD khi bấm `Respring`**:\n  - Mọi nút `Respring` của `ZAIO` khi bấm đều rung xúc giác (`UIImpactFeedbackStyleHeavy`) và hiện HUD spinner `\"Đang Respring...\"` rõ ràng trước khi chạy `sbreload`.\n- **Đẩy tốc độ kết nối lại mạng khi đổi Wifi ↔ 3G**:\n  - Khi bật Wi-Fi: tự động quét & kích làm mới kết nối lặp thông minh tại `0.30s`, `0.70s`, `1.30s` (dừng ngay khi bắt được Wi-Fi nhớ).\n  - Khi tắt Wi-Fi: gọi `WiFiDeviceClientDisassociate` trước khi ngắt nguồn Wi-Fi và bật dữ liệu di động (`3G/4G/5G`) trước để chuyển tuyến mạng sang `pdp_ip0` ngay tức thì.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.32 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Backup trước khi sửa**: Lưu nguyên bản `v1.2.31-stable` vào `backups/v1.2.31-stable/` và push lên repo GitHub (`315b51c`).\n- **Tối ưu tốc độ kết nối Wifi ↔ 3G**:\n  - Bỏ độ trễ `0.25–0.30s` khi đổi giữa Wi-Fi và 3G trong Control Center; kích hoạt bật/tắt song song tức thì.\n  - Bổ sung `ZAKickWifiFastConnect` gọi `MobileWiFi.framework` (`WiFiManagerClientSetPower` + `WiFiDeviceClientScanAsync`) kết hợp làm mới mạng `SBWiFiManager` để Wi-Fi tự bắt & Auto-Join ngay mạng đã nhớ ngay khi bật lại.\n- **Nhập số bằng bàn phím trên mọi thanh trượt ZAIO**:\n  - Hỗ trợ cả `PSSliderTableCell`, `PSControlTableCell`, `BVNLabelledSliderCell`, và 4 thanh trượt trong `Preview Bảng LS` (`ZABubblePreviewController`).\n  - Tự bổ sung nhãn số góc trên phải (`tag=918273`) cho slider gốc bị ẩn số (như Ermete/GhostBoard), bấm vào số mở ngay hộp thoại nhập số bàn phím (`UIKeyboardTypeDecimalPad`) và đồng bộ thanh trượt tức thì.\n- **Nâng cấp Senri (`Bản ghi thông báo` & `Phân tích Thông báo++`)**:\n  - Sửa lỗi `\"Không thể xác định được ứng dụng\"` / `\"Không đọc được Bundle ID\"` khi vuốt `Loại trừ app`: đọc sâu `UIListContentConfiguration`, thuộc tính `NotificationCell`, tiêu đề section và đối chiếu kho JSON bản ghi Senri trên đĩa (`/var/mobile/Library/com.antoine.Senri/Records`).\n  - Bổ sung nút **`Phân tích++`** bên cạnh `Filter` trên góc phải Senri (`ZANotifAnalyticsViewController`): kiểm tra `IMP` thực tế bằng `dladdr` phát hiện tweak đang hook `BBServer`/`NCNotificationDispatcher`/`SBNCAlertingController`, đo độ trễ xử lý từng thông báo (ms), xuất báo cáo `.txt` và công tắc **`Tăng tốc nhận & nổi thông báo`** (`SenriBoostNotifications`).\n- **Tổ chức đề mục con cho toàn bộ Hệ Thống, xóa 3 app & đủ Đa nhiệm kiểu iPad**:\n  - Tổ chức đề mục con (`zaBaseClass`) gọn gàng kèm `.strings` Tiếng Việt cho *Đa nhiệm*, *Trung tâm điều khiển*, *Thanh trạng thái*, *Thông báo*, *Thư mục*, *Âm thanh tùy chỉnh*, *Ghi âm cuộc gọi*, *Đổi giọng nói*, *PullOver Pro*, *Thư viện ứng dụng*, *Biểu tượng & Nhấn giữ*, *Tiện ích (Widgets)*.\n  - Bổ sung đầy đủ tùy chỉnh **Đa nhiệm kiểu iPad** từ Lynx (`appSwitcherStyle`, `useCustomGridSpacing`, `gridPageSpacing`, `useCustomPageScaling`, `gridPageScale`, `deckPageScale`, `addSwitcherKillButton`, `switcherButtonLocation`, `killAllApps`, `killAllAppsSwipe`, `ignorePlayingApp`).\n  - Gỡ bỏ `Safari`, `CarPlay`, `Ghi chú` khỏi mục `Ứng Dụng` (và gỡ `LynxCarPlay.dylib` cùng filter Safari/Notes khỏi `Lynx.plist`).",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.31 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp `Wifi-3G`: mở khóa ngay khi tắt 3G & thêm `Tự switch Wifi ↔ 3G`**:\n  - Thay kiểm tra `pdp_ip*` IPv6 (bị dính VoLTE/IMS ngay cả khi đã tắt dữ liệu di động) bằng `ZACellularDataIsEnabled()` qua `PSCellularDataSettingsDetail` (fallback `pdp_ip0` `AF_INET`), nên khi tắt 3G là bật Wi-Fi ở Control Center được liền.\n  - Bổ sung công tắc **`Tự switch Wifi ↔ 3G khi một cái tắt`** (`AutoSwitchWifi3G` trong `Hệ Thống -> Wifi-3G`): tự động bật Wi-Fi khi tắt 3G, tự động bật 3G khi tắt Wi-Fi (và chống lặp `1.5s`).\n- **Nâng cấp `Dữ liệu phân tích++` bắt triệt để Safe Mode & Xung đột Tweak**:\n  - `ZAInspectIPSFile` phân tích thêm `lastExceptionBacktrace` (truy ra đúng tweak ném ngoại lệ ObjC), phân tích file log text thuần không chuẩn JSON, và tự động gắn nhãn `[Xung đột Tweak]` / `[Safe Mode / Xung đột Tweak]` khi có `>=2` tweak trong stack/backtrace crash.\n  - `ZACheckSpringBoardBootEvent` luôn kiểm tra `.ips` của `SpringBoard`/`backboardd` trước cờ `intentional_respring` (không che mất crash Safe Mode xảy ra ngay sau Respring).\n  - `ZASyncMissingSpringBoardCrashes` & banner Safe Mode trong `reloadFiles` quét cả `Retired/` và `.ips.synced` để hiển thị trực tiếp **Nghi phạm Tweak** ngay cả khi máy đang đứng ở Safe Mode.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.30 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn lỗi Safe Mode khi bật `Wifi-3G` -> `Khóa tự bật Wifi`**:\n  - Gỡ bỏ lời gọi `WiFiManagerClientSetPower` qua `dlsym` sai chữ ký C (gây crash `SIGSEGV` trong `SpringBoard` ngay khi khởi chạy sau respring) và sửa kiểu trả về `void` cho `ZASBSetWifiEnabled` / `ZASBSetWifiPowered`.\n  - Chuyển `ZAForceWifiOffNow` sang dùng an toàn `[SBWiFiManager sharedInstance]` (`setWiFiEnabled:NO`, `setPowered:NO`) + `[WFClient sharedInstance] setPowered:NO` (`WiFiKit.framework`), có chống lặp `0.5s` và bỏ qua ngay nếu Wi-Fi đã tắt (`!en && !pw`).\n- **Fix lỗi nút `Respring` của `ZAIO` làm văng Safe Mode**:\n  - Gỡ `_exit(0)` và `killall -9 SpringBoard` (`SIGKILL` giữa lúc `SpringBoard` đang khởi động lại khiến ElleKit bật Safe Mode).\n  - Chuyển sang ưu tiên `/var/jb/usr/bin/sbreload` đồng bộ ở background queue, hoặc `SBSRelaunchAction` (`FBSSystemService`) từ bên trong `SpringBoard` (kèm fallback `_relaunchSpringBoardNow`), Respring sạch không văng Safe Mode.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.29 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix toàn bộ nút `Respring` trên tất cả các trang của ZAIO**:\n  - Thêm cơ chế chuyển tiếp Darwin `com.zunrin.aio.respring` trực tiếp sang `SpringBoard` (`ZASBRespringDarwinCB` gọi `_relaunchSpringBoardNow` + `_exit(0)` dự phòng), kèm fallback `sbreload` / `killall -9 SpringBoard` sau `0.45s` nên bấm từ `ZunrinAIO.app`, `Cài đặt` hay bất kỳ trang con nào đều Respring tức thì. Móc đủ toàn bộ selector Respring của `GhostBoardPrefs` (`_selectedRespring`, `bvn_respringNow`, `bvn_respringConfirm`, `confirmRespring:`, `gbb_actionRespring`, `gbfolder_respringConfirm`, `bvn_ccMediaRespring`, `bvn_respringHideYourApps:`).\n- **Siết chặt `Wifi-3G` -> `Khóa tự bật Wifi`**:\n  - Khi đang bật `Khóa tự bật Wifi` và mạng di động `3G/4G/5G` (`pdp_ip*`) đang hoạt động, mọi thao tác bấm bật Wi-Fi từ Trung tâm điều khiển (`buttonTapped:` / `_toggleState`) hay `Cài đặt` (`WFClient`) cũng như tự bật nền đều bị khóa cứng & tắt nguồn thực sự qua `MobileWiFi.framework` (`WiFiManagerClientSetPower`).\n- **Sửa lỗi thanh trượt lẹm chữ, thêm đầy đủ icon và đồng bộ `GhostBoard <-> Lynx`**:\n  - Cho `ZALynxPlistController` kế thừa `BVNBaseListController`, ép `height: 84` cho mọi thanh trượt và kẹp khung `ZAClampSliderCellSubviews` để không bao giờ đè lên dòng dưới.\n  - Nạp toàn bộ `iconImageSystem` (`bvnSymbol` + `bvnColor`) và mô tả Tiếng Việt (`detailText` + `BVNSubtitleSwitchCell`) từ gói Lynx gốc cho tất cả 170+ công tắc Lynx tích hợp cũng như `HideJail++` và `Wifi-3G`; bổ sung các công tắc Lynx còn thiếu (`disableRadiosOnTap`, `showCCPercentages`, `lockWhenFaceDown`, `autoCloseFolders`, `disableShutterSound`, v.v.).\n  - Ưu tiên đọc đúng `CFPreferences` + `/var/mobile/Library/Preferences/com.mtac.lynxtwo.plist` (thay vì `/var/jb/...` cũ) và bắc cầu 21 cặp khóa trùng `GhostBoard <-> Lynx` (`ZAGBLynxBridgePairs`) để công tắc ZAIO tự sáng ON đúng trạng thái Lynx cũ và tắt dứt điểm khi gạt OFF.\n- **Senri (`Bản ghi thông báo`): Vuốt phải sang trái -> `Loại trừ app`**:\n  - Thêm nút vuốt **`Loại trừ app`** trên từng thông báo trong `NotificationRecordsViewController` để đưa ngay Bundle ID đó vào `NotificationBlocklist` (`bundleIDFilterMode = exclude`) và ẩn lập tức mọi thông báo của app đó.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.28 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để lỗi `\"Chưa có báo cáo theo dõi App\"` khi dừng sớm ở Tab `Theo dõi App`**:\n  - Bổ sung quyền `com.apple.private.MobileContainerManager.allowed`, `com.apple.private.MobileContainerManager.lookup` & `com.apple.lsapplicationworkspace.rebuildappdatabases` vào `app/entitlements.plist`.\n  - Nâng cấp `ZAContainerPathForBundleID` ưu tiên lấy trực tiếp `SBApplicationController` (`info.dataContainerURL`) bên trong `SpringBoard` + `MCMAppDataContainer` (`MobileContainerManager.framework`) + ghi ngược `containerDir` về `CFPreferences` (bỏ cache âm vĩnh viễn).\n  - Đồng bộ thứ tự bằng bắt tay `com.zunrin.aio.profiler.ready`: `SpringBoard` ghi xong `za_profiler_cfg.plist` vào đúng container & tắt app cũ rồi mới báo `ZunrinAIO` mở app -> bảo đảm 100% app mục tiêu nạp profiler ngay lúc khởi chạy.\n- **Tính năng mới trong `Hệ Thống` -> `Wifi-3G` -> `Khóa tự bật Wifi`**:\n  - Khi người dùng đã tắt Wi-Fi (hoặc tắt ở Trung tâm điều khiển) và đang có mạng di động 3G/4G/5G (`pdp_ip*`), `SpringBoard` khóa chặt radio Wi-Fi ở trạng thái tắt và chặn iOS tự bật lại / tự kết nối Wi-Fi quán quen; chỉ mở khóa ngay khi chính người dùng bấm bật Wi-Fi ở Trung tâm điều khiển hoặc `Cài đặt` (`WFClient`).",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.27 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn lỗi đơ lag cả máy & không tự mở App ở `1.2.26`**:\n  - **Loại bỏ Self-Deadlock trong `SpringBoard`**: Ở `1.2.26`, `SBSLaunchApplicationWithIdentifier` và `waitpid()` chạy trên Main Thread của chính `SpringBoard` khiến `SpringBoard` tự gửi IPC chờ chính mình (gây treo đơ toàn máy và không mở được app). Bản `1.2.27` đưa toàn bộ `ZASBProfilerStartCB` sang background queue chỉ làm nhiệm vụ ghi cấu hình + `killall -9` bất đồng bộ (`ZATerminateAppAsync`), còn việc mở App (`ZAOpenAppFromClient`: `SBSLaunchApplicationWithIdentifier` -> fallback `LSApplicationWorkspace`) được gọi từ background queue phía `ZunrinAIO.app`/`Preferences` (bổ sung quyền `com.apple.springboard.launchapplications` & `com.apple.frontboard.launchapplications` trong `app/entitlements.plist`).\n  - **Khử lặp quét thư mục Container & sửa `__TEXT` VM range**: `ZAContainerPathForBundleID` dùng `os_unfair_lock`, đọc `CFPreferences` / `LSApplicationProxy` trước và cache kết quả âm (`\"\"`) để không bao giờ quét lại `/var/mobile/Containers/Data/Application/` mỗi giây; `ZAHideJail` dùng trực tiếp `(uintptr_t)mh` làm địa chỉ đầu `__TEXT`.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.26 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix 4 lỗi cốt lõi của Tab `Theo dõi App`, tốc độ mở App và hiệu năng MoMo khi Jailbreak**:\n  - **Tìm chính xác Container App Store & giữ báo cáo khi Dừng**: Nâng cấp `ZAContainerPathForBundleID` thêm cơ chế quét `.com.apple.mobile_container_manager.metadata.plist` (`MCMMetadataIdentifier`) + chia sẻ `containerDir` qua `CFPreferences` phòng trường hợp `LSApplicationProxy.dataContainerURL` trả `nil` trên iOS 15; bổ sung fallback `NSHomeDirectory()` trong `ZAProfilerCore.h` và móc đầy đủ `resume` / `setState:` trên `__NSCFLocalSessionTask` & `__NSCFLocalDataTask` (đo chuẩn các request dùng delegate như React Native / MoMo).\n  - **Tối ưu `ZAIO_HideJail` hết đơ MoMo**: Đưa kiểm tra chuỗi path (`O(1)`) lên trước `ZAIsCallerFromTweak`, thay `dladdr()` bằng bảng cache `__TEXT` Virtual Memory Range cho tweak `/var/jb/` giúp bỏ khóa toàn cục của `dyld` (trước đó gây đơ ~13s khi vào mini-app `Trung Tâm Tài Chính` / `Chi tiết quỹ`).\n  - **Mở App tức thì (~0.25s thay vì chờ 10s)**: `ZATerminateAndLaunchApp` chờ `killall` thoát hẳn qua `waitpid` rồi gọi `SBSLaunchApplicationWithIdentifier` (chỉ fallback `LSApplicationWorkspace`).\n  - **Nút Đổi App rõ ràng**: Tạo viền xanh nổi bật + nhãn `Đổi App: ...` để dễ bấm chọn app khác bất kỳ lúc nào.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.25 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp Tab `Theo dõi App` lên chế độ phân tích sâu + giữ trọn dữ liệu khi dừng sớm**:\n  - **Không mất tiến trình khi dừng sớm**: Khi bấm `Dừng theo dõi`, giữ nguyên báo cáo mới nhất (`self.profReport`), tự động gửi tín hiệu flush cuối từ app mục tiêu (`UIApplicationDidEnterBackgroundNotification` + `appstop`), và đồng bộ qua **`SpringBoard` Relay (`com.zunrin.aio.profiler.*`) + `CFPreferences`** để đọc/ghi ổn định dù mở từ app `ZunrinAIO` hay từ `Cài đặt (Settings)` sandbox.\n  - **Bắt sâu nguyên nhân Lag phản hồi (Stack Sampling)**: Watchdog 60ms trên nền (`thread_suspend` + `ARM_THREAD_STATE64` + `vm_read_overwrite` + `dladdr`) chụp chính xác `.dylib` / framework / hàm đang làm kẹt Main Thread khi đơ `>=75ms`, cộng dồn tìm **`Tác nhân gây đơ nhiều nhất`**.\n  - **Đo độ trễ Gói tin Mạng (`NSURLSessionTask` & `completionHandler` / `setState:`)**: Ghi nhận tổng số gói tin HTTP/HTTPS, số request chậm (`>=800ms`), rất chậm (`>=2500ms`), lỗi/timeout, dung lượng gửi/nhận (`KB`), kèm mục **Gói tin mạng gửi / nhận** trong Tab 3 và file xuất.\n  - **Quét đầy đủ Tweak đang nạp**: Kết hợp quét `_dyld_image_count()` ngay lúc khởi động và `_dyld_register_func_for_add_image`.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.24 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix toàn diện Lynx tích hợp, thanh trượt, nút Respring và xung đột DockX/tweak**:\n  - Sửa `BVNBaseListController` (`GhostBoardPrefs` vốn hardcode `com.bvn.ghostboardprefs` và bỏ qua `com.mtac.lynxtwo`) + bổ sung `readPreferenceValue:`/`setPreferenceValue:specifier:` đồng bộ 2 chiều `/var/jb/var/mobile/Library/Preferences/com.mtac.lynxtwo.plist` (`jbroot` mà `Lynx.dylib` đọc) với `/var/mobile/Library/Preferences/com.mtac.lynxtwo.plist` & `CFPreferences` (kèm `ZASyncLynxPrefsFiles` giữ trọn thiết lập Lynx cũ).\n  - Tự động bật cả `springboardEnabled` + `homescreenEnabled` + `enabled` khi gạt tính năng Lynx; bổ sung `com.apple.Preferences`, `com.apple.mobilephone`, `com.apple.InCallService`, `com.apple.tccd` vào `Lynx.plist`.\n  - Sửa toàn bộ thanh trượt (`BVNLabelledSliderCell` + `PSSliderTableCell`) đọc đúng giá trị đã lưu/mặc định ngay khi mở trang, không bị tụt về 0.\n  - Sửa `ZARespringNow` dùng trực tiếp `FBSSystemService` + `SBSRelaunchAction` (cơ chế chính chủ chạy được từ cả `Settings`, `ZunrinAIO.app` và `SpringBoard`), gắn vào nút Respring của `BVNBaseListController`, `ZALynxPlistController`, `ErmeteListController`, `BAPLSListController`.\n  - Chống xung đột `DockX` & các tweak khác: `ZAIO_HideJail` bỏ qua ẩn `/var/jb` & `dyld` khi caller trực tiếp là tweak nằm trong `/var/jb/` (qua `dladdr`), `ZAIO_Profiler` bỏ liên kết `UIKit`/`CoreGraphics` và bỏ qua `.appex`/daemon nền; sửa lỗi `exit 0` đứng trước lệnh `uicache`/`killall` trong `postinst`/`prerm`.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.23 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa lỗi hiển thị & mất log ở `Dữ liệu phân tích++`**:\n  - Sửa triệt để lỗi tràn khung bên phải ở tab `Theo dõi App` bằng `zaLayoutHeaderViews` + `viewDidLayoutSubviews` (căn đều 16pt hai bên, bọc chữ, dùng font 12pt gọn gàng cho dãy chọn `1 phút – 5 phút`).\n  - Gắn `ZAProfilerCore.h` vào cả `ZAIO_Profiler` lẫn `ZAIO_HideJail` (thoát 1µs khi không đo), đồng thời lưu/đọc cấu hình `Library/Caches/za_profiler_cfg.plist` ngay trong container của app mục tiêu nên hoạt động ổn định cả với App Store sandbox (MoMo, Shopee) và khi Choicy chỉ bật Allow `ZAIO_HideJail`.\n  - Mở rộng `ZAAllCrashReportURLs` quét đệ quy vào `CrashReporter/Retired`, `DiagnosticLogs`, `Panics`, `/var/Logs/CrashReporter`, `/Library/Logs/CrashReporter` (gồm `.ips`, `.ips.synced`, `.log`) để khôi phục toàn bộ log đã bị iOS chuyển vào mục lưu trữ.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-11 — A-ZunrinAIO 1.2.22 (`com.zunrin.aio`)",
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Bổ sung Tab thứ 3 `Theo dõi App` trong `Dữ liệu phân tích++` (`ZAIO_Profiler.dylib` + `SGCrashLogController`)**:\n  - Tab trống không chứa log sẵn; cho phép chọn bất kỳ app nào (`ZAAppPickerController`) và chọn thời lượng test **1–5 phút**.\n  - Ghi nhận **thứ tự Tweak nạp/tác động** khi mở app (`_dyld_register_func_for_add_image`), độ trễ chênh khi nạp (`slowestTweak`), thời gian khởi chạy (`launchMs`), mức **RAM (`memoryMB`)** và các đợt **khựng / lag UI** (`CFRunLoopObserver` `>=50ms` nhẹ / `>=150ms` nặng).\n  - Đếm ngược và **tự động tắt + xóa cấu hình khi hết giờ** (`com.zunrin.aio.profiler.plist`); khi không bật phiên test thì `ZAIO_Profiler.dylib` thoát ngay sau 1 lệnh `stat()` C (~2µs, **0 MB RAM / 0 overhead**). Hỗ trợ lưu báo cáo tương thích App Store sandbox (`Library/Caches/za_profiler_report.json`) và xuất/copy báo cáo chi tiết.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        }
+      ]
+    }
+  ]
+}
