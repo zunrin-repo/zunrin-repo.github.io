@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.52",
+          "title": "A-ZunrinAIO 1.2.53",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.52"
+          "text": "1.2.53"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.52)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.53)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.53 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Diệt 100% thông báo rỗng & thông báo dư placeholder (`\"Đã gửi một tin nhắn.\"`)**:\n- Ngăn `ZABBPublish` / `ZABBPublishLS` ép `dest = 0` thành `14` đối với silent/empty push không có nội dung.\n- Bổ sung bộ lọc `ZAExtractNotifSummary` + `ZAShouldDropOrWithdrawDuplicateNotif` ở `BBServer` & `NCNotificationDispatcher`: tự động loại bỏ thông báo rỗng (chỉ có tên, không có `message`/`subtitle`/attachment) và tự động bỏ qua hoặc thu hồi thẻ placeholder `\"Đã gửi một tin nhắn.\"` khi đi kèm tin nhắn thật trong vòng 8 giây.\n- **Sửa triệt để lỗi lệch icon & lệch hàng chữ bên trong thẻ thông báo + tối ưu tốc độ nổi**:\n- Giữ `setInterruptionLevel: 1` (`Active`) thay cho `2` (`TimeSensitive`) ở `ZABoostBulletinIfNeeded`/`ZABoostNCRequestIfNeeded` kết hợp `setTurnsOnDisplay: YES`, `setIgnoresQuietMode: YES`, `setIgnoresDowntime: YES`, `setCoalesceAllowed: NO`, `setPriority: 3`, `setRelevanceScore: 1.0`, giúp bỏ hoàn toàn khoảng trống ẩn của nhãn `GẤP` và giữ icon Messenger thẳng hàng chuẩn Apple; đồng thời bỏ thao tác ghi `ul.frame` thủ công trong `ZAEnsureSecondaryLabelVisible`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Đa nhiệm kiểu iPad — Tách chỉnh khoảng cách Ngang & Dọc giữa các thẻ**:\n- Thêm slider riêng **`Khoảng cách ngang giữa thẻ (pt)`** (`gridPageSpacing`) và **`Khoảng cách dọc giữa thẻ (pt)`** (`gridPageVerticalSpacing`) trong `MT_LayoutStyle`, kết hợp `ZAGridFrameForIndex` + `gridSwitcherHorizontalInterpageSpacingPortrait/Landscape` cân giữa 2 cột và khóa đáy chống tụt màn hình.\n- **Thêm menu con `Hiệu ứng Mở/Đóng App & Đa nhiệm` trong Đa nhiệm (`MT_Animations`)**:\n- Hỗ trợ **2 bộ chọn hiệu ứng riêng biệt** (Realtime không cần Respring): **Kiểu hiệu ứng Mở/Đóng App** (`appLaunchEffectMode`, bung/hút từ đúng vị trí icon app vừa chạm) và **Kiểu hiệu ứng Đa nhiệm** (`switcherEffectMode`), kèm thanh chỉnh tốc độ riêng (`0.5x – 2.0x`).\n- Gồm **macOS Genie (Đèn thần từ icon)**, **macOS Mở Thư mục (Folder Zoom / Zoom Exposé)**, **macOS Spring Pop**, **Dock Hút gọn**, và **Smooth Fade / Cover Depth 3D**, dùng `CAAnimationGroup` (`removedOnCompletion = YES`) trên layer con nên mượt và không gây crash SpringBoard.\n- **Gia cố 100% phần `Senri` / Thông báo (`FixMissingNotifContent` & bỏ nhãn `\"GẤP\"`)**:\n- Hook thêm `NCNotificationDispatcher modifyNotificationWithRequest:` và `NCNotificationAlertQueue postNotificationRequest:`, ép `interruptionLevel = 1` trên `req`/`content`/`bulletin`, xóa `importantText` và ẩn nhãn `\"GẤP\"`/`\"TIME SENSITIVE\"`, nâng `maximumNumberOfSecondaryTextLines < 4` lên `4` cho các nhóm thông báo xếp chồng.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.36 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Backup trước khi sửa**: Lưu nguyên bản `v1.2.35-stable` vào `backups/v1.2.35-stable/` và đẩy lên repo GitHub (`dbe5497`).\n- **Fix thông báo hiện chữ `GẤP` + mất nội dung ở nhóm thông báo thường (`Senri` / `Hệ thống -> Thông báo`)**:\n- Chuyển mức gián đoạn từ `2` (`TimeSensitive / GẤP` kèm prompt hỏi \"Vẫn bật / Tắt\") về `1` (`Active`) để thông báo nổi nhanh, sáng màn hình nhưng giữ giao diện chuẩn thông thường.\n- Thêm công tắc on/off **`Fix mất nội dung thông báo`** (`FixMissingNotifContent` trong `Phân tích Thông báo++` và `Thông báo -> Nội dung, Thao tác & Banner`): khôi phục `message` từ `aps.alert.body`, xóa cờ khóa ẩn preview khi khóa, giữ số dòng `>= 4` trên `NCNotificationContentView` / `NCNotificationSeamlessContentView` và giữ `_secondaryTextLabel` luôn hiển thị.\n- **Cải tiến kéo sắp xếp vị trí trong `Bubble Apps`**:\n- Giữ hiệu ứng dạt trái/phải bình thường khi kéo ngang trong cùng hàng; khi **kéo icon khác hàng (từ dưới lên trên hoặc từ trên xuống dưới)** thì hoán đổi trực tiếp 2 vị trí (`exchangeObjectAtIndex:withObjectAtIndex:`) để icon bị đụng nhảy thẳng xuống chỗ cũ của icon vừa kéo.",
           "useSpacing": true
         },
         {
