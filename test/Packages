@@ -1,0 +1,35 @@
+Package: com.zunrin.aio
+Name: A-ZunrinAIO Test
+Version: 1.2.52~test1
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
+Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
+Conflicts: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
+Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+SileoDepiction: https://zunrin-repo.github.io/test/depictions/com.zunrin.aio.json
+Filename: debs/com.zunrin.aio_1.2.52~test1_iphoneos-arm64.deb
+Size: 7962676
+SHA256: a4d93ee40e07ede3cf60362bc4926b4ea47798b26f0dee35c0e3f0d3ba1946fd
+MD5sum: 0fb4aff91bc75dc947a24635942fd423
+
+Package: com.zunrin.tiktokplusplus
+Name: Zunrin Tiktok++ Test
+Version: 1.2.70~test1
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
+Maintainer: Zunrin
+Author: BVN & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icon.png
+Filename: debs/com.zunrin.tiktokplusplus_1.2.70~test1_iphoneos-arm64.deb
+Size: 490980
+SHA256: fdf6ce75775bcb70a334a5ac84b753821a71ede5f267ed13f260cda68076092c
+MD5sum: ddb11003f49cc6ae0ec4daf4c41b63c0
+
