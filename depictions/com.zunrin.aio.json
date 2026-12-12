@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.44",
+          "title": "A-ZunrinAIO 1.2.45",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.44"
+          "text": "1.2.45"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.44)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.45)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.45 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa triệt để lỗi văng khi bấm vào `Misaki` trong ZAIO (`ZAMisakiListController`)**:\n- Qua kiểm tra nhị phân, `MisakiPrefs` gốc chứa DRM check `/var/jb/Library/dpkg/status` & `/Library/dpkg/info/com.hitori.misaki.*` gọi `_abort()` khi gói gốc bị thay thế và link cứng `@rpath/libcolorpicker.dylib`.\n- Thay thế lớp mở UI bằng `ZAMisakiListController` biên dịch native đọc trực tiếp 13 `.plist`, `vi.lproj/*.strings`, `banner.png` & icon từ `MisakiPrefs.bundle`, hỗ trợ đầy đủ Switch, Segment, EditText, Slider/Stepper chạm số nhập tay, và Color Picker (`UIColorPickerViewController` iOS 15), đồng bộ `com.hitori.MisakiPrefs.plist` không bao giờ crash.\n- **Tích hợp nguyên bản `DockX` (`xyz.cypwn.dockx` `2.6.2`) vào mục `TWEAK` của ZAIO & sửa lỗi mất DockX / OLED bàn phím**:\n- Đưa `ADockX.dylib` nguyên bản + `DockXPrefs.bundle` (`DXPRootListController`) vào mục `TWEAK` kèm icon gốc, kế thừa & đồng bộ 2 chiều `com.udevs.dockx.plist` (`enabledBOOL` & `toggledOnBOOL`) để giữ phím tắt DockX thay thế Quả địa cầu + Micro.\n- Gỡ bỏ `org.coolstar.SileoStore` và `xyz.willy.Zebra` khỏi `Misaki.plist`, đồng thời chặn `ZAProfiler` trên `TextInput`/`keyboard`/`InputUI` và tắt mặc định `DarkKeyboard` nếu chưa từng bật để không làm mất tweak OLED bàn phím bên ngoài.\n- **Sửa chức năng `Tự đổi sang Wi-Fi đã lưu mạnh hơn` (`AutoSwitchStrongerWifi`)**:\n- Đọc RSSI & tốc độ liên kết thời gian thực qua `WiFiDeviceClientCopyProperty(dev, \"RSSI\" / \"TX_RATE\")` + fallback `SBWiFiManager` (`signalStrengthRSSI` / `signalStrengthBars`), hạ ngưỡng kích hoạt thực tế (`RSSI <= -60 dBm` / `<= 2 vạch` / `TX_RATE < 72 Mbps` -> chuyển khi có mạng đã lưu mạnh hơn `>= +6 dBm`), kiểm tra sau đổi Wi-Fi `+1.5s/+4.5s` và chu kỳ `15s`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix khẩn lỗi Safe Mode khi bật `Wifi-3G` -> `Khóa tự bật Wifi`**:\n- Gỡ bỏ lời gọi `WiFiManagerClientSetPower` qua `dlsym` sai chữ ký C (gây crash `SIGSEGV` trong `SpringBoard` ngay khi khởi chạy sau respring) và sửa kiểu trả về `void` cho `ZASBSetWifiEnabled` / `ZASBSetWifiPowered`.\n- Chuyển `ZAForceWifiOffNow` sang dùng an toàn `[SBWiFiManager sharedInstance]` (`setWiFiEnabled:NO`, `setPowered:NO`) + `[WFClient sharedInstance] setPowered:NO` (`WiFiKit.framework`), có chống lặp `0.5s` và bỏ qua ngay nếu Wi-Fi đã tắt (`!en && !pw`).\n- **Fix lỗi nút `Respring` của `ZAIO` làm văng Safe Mode**:\n- Gỡ `_exit(0)` và `killall -9 SpringBoard` (`SIGKILL` giữa lúc `SpringBoard` đang khởi động lại khiến ElleKit bật Safe Mode).\n- Chuyển sang ưu tiên `/var/jb/usr/bin/sbreload` đồng bộ ở background queue, hoặc `SBSRelaunchAction` (`FBSSystemService`) từ bên trong `SpringBoard` (kèm fallback `_relaunchSpringBoardNow`), Respring sạch không văng Safe Mode.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.29 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix toàn bộ nút `Respring` trên tất cả các trang của ZAIO**:\n- Thêm cơ chế chuyển tiếp Darwin `com.zunrin.aio.respring` trực tiếp sang `SpringBoard` (`ZASBRespringDarwinCB` gọi `_relaunchSpringBoardNow` + `_exit(0)` dự phòng), kèm fallback `sbreload` / `killall -9 SpringBoard` sau `0.45s` nên bấm từ `ZunrinAIO.app`, `Cài đặt` hay bất kỳ trang con nào đều Respring tức thì. Móc đủ toàn bộ selector Respring của `GhostBoardPrefs` (`_selectedRespring`, `bvn_respringNow`, `bvn_respringConfirm`, `confirmRespring:`, `gbb_actionRespring`, `gbfolder_respringConfirm`, `bvn_ccMediaRespring`, `bvn_respringHideYourApps:`).\n- **Siết chặt `Wifi-3G` -> `Khóa tự bật Wifi`**:\n- Khi đang bật `Khóa tự bật Wifi` và mạng di động `3G/4G/5G` (`pdp_ip*`) đang hoạt động, mọi thao tác bấm bật Wi-Fi từ Trung tâm điều khiển (`buttonTapped:` / `_toggleState`) hay `Cài đặt` (`WFClient`) cũng như tự bật nền đều bị khóa cứng & tắt nguồn thực sự qua `MobileWiFi.framework` (`WiFiManagerClientSetPower`).\n- **Sửa lỗi thanh trượt lẹm chữ, thêm đầy đủ icon và đồng bộ `GhostBoard <-> Lynx`**:\n- Cho `ZALynxPlistController` kế thừa `BVNBaseListController`, ép `height: 84` cho mọi thanh trượt và kẹp khung `ZAClampSliderCellSubviews` để không bao giờ đè lên dòng dưới.\n- Nạp toàn bộ `iconImageSystem` (`bvnSymbol` + `bvnColor`) và mô tả Tiếng Việt (`detailText` + `BVNSubtitleSwitchCell`) từ gói Lynx gốc cho tất cả 170+ công tắc Lynx tích hợp cũng như `HideJail++` và `Wifi-3G`; bổ sung các công tắc Lynx còn thiếu (`disableRadiosOnTap`, `showCCPercentages`, `lockWhenFaceDown`, `autoCloseFolders`, `disableShutterSound`, v.v.).\n- Ưu tiên đọc đúng `CFPreferences` + `/var/mobile/Library/Preferences/com.mtac.lynxtwo.plist` (thay vì `/var/jb/...` cũ) và bắc cầu 21 cặp khóa trùng `GhostBoard <-> Lynx` (`ZAGBLynxBridgePairs`) để công tắc ZAIO tự sáng ON đúng trạng thái Lynx cũ và tắt dứt điểm khi gạt OFF.\n- **Senri (`Bản ghi thông báo`): Vuốt phải sang trái -> `Loại trừ app`**:\n- Thêm nút vuốt **`Loại trừ app`** trên từng thông báo trong `NotificationRecordsViewController` để đưa ngay Bundle ID đó vào `NotificationBlocklist` (`bundleIDFilterMode = exclude`) và ẩn lập tức mọi thông báo của app đó.",
           "useSpacing": true
         },
         {
