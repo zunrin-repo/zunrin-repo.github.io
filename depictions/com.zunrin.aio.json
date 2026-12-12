@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.45",
+          "title": "A-ZunrinAIO 1.2.46",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.45"
+          "text": "1.2.46"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.45)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.46)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-12 — A-ZunrinAIO 1.2.46 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa lỗi nút `DockX` đè lên phím Quả địa cầu & Chính tả (`Lynx hideKeyboardDictation`)**:\n- Ngừng ghi đè `hideKeyboardDictation` & `replaceDictationKey` trong `ZASyncLynxPrefsFiles()` để công tắc ẩn phím chính tả của Lynx hoạt động thật; đồng thời cân lại khung `UIKeyboardDockView` (`DXCollectionView` của DockX) không bao giờ vẽ đè lên nút trái/phải.\n- **Sửa lỗi 2 thông báo đầu bị mất nội dung trên Lock Screen (`NCNotificationSeamlessContentView`)**:\n- Bổ sung phục hồi `message` từ `aps.alert.loc-args` / `secondaryText` / `contentSummaryText` và gỡ `importantText`/`summary` khi coalesce; cập nhật kích thước `secondaryTextLabel` (`sizeToFit` + `setNeedsLayout` khi bị ép cao `0pt`) ở cả `didMoveToWindow` & `layoutSubviews`.\n- **Sửa lỗi tràn/cắt UI trên ZAIO & mở rộng lên 10 hiệu ứng Mở/Đóng App & Đa nhiệm rõ rệt**:\n- Chuyển toàn bộ hàng Demo, thanh trượt và giá trị của `ZAMacOSAnimSettingsController`, `ZAMisakiListController`, `ZABubblePreviewController` và `ZAClampSliderCellSubviews` sang Auto Layout / `contentView.bounds` chuẩn, hết hẳn cắt mất chữ `1.00x` hay bay nút `Xem thử Đa nhiệm` ra khỏi màn hình.\n- Bổ sung 10 kiểu hiệu ứng khác nhau rõ rệt (`0..9`: Genie 3D, Folder Zoom, Spring Pop, Elastic Dock, 3D Door Flip, Whirl Spin, SlideOver iPad, Curtain Drop, Cube 3D Tilt) kèm overlay tăng độ rõ.\n- **Sửa lỗi `Tự đổi sang Wi-Fi đã lưu mạnh hơn` (`MobileWiFi` RunLoop)**:\n- Khắc phục nguyên nhân gốc khiến `WiFiDeviceClientScanAsync` không gọi callback do `client` không được schedule lên `CFRunLoopGetMain()` và bị `CFRelease` trước khi scan xong; thêm nút `Quét & Đổi Wi-Fi mạnh hơn ngay` trong `Wifi-3G` hiển thị trực tiếp dBm & các mạng đã lưu tìm được.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp `Wifi-3G`: mở khóa ngay khi tắt 3G & thêm `Tự switch Wifi ↔ 3G`**:\n- Thay kiểm tra `pdp_ip*` IPv6 (bị dính VoLTE/IMS ngay cả khi đã tắt dữ liệu di động) bằng `ZACellularDataIsEnabled()` qua `PSCellularDataSettingsDetail` (fallback `pdp_ip0` `AF_INET`), nên khi tắt 3G là bật Wi-Fi ở Control Center được liền.\n- Bổ sung công tắc **`Tự switch Wifi ↔ 3G khi một cái tắt`** (`AutoSwitchWifi3G` trong `Hệ Thống -> Wifi-3G`): tự động bật Wi-Fi khi tắt 3G, tự động bật 3G khi tắt Wi-Fi (và chống lặp `1.5s`).\n- **Nâng cấp `Dữ liệu phân tích++` bắt triệt để Safe Mode & Xung đột Tweak**:\n- `ZAInspectIPSFile` phân tích thêm `lastExceptionBacktrace` (truy ra đúng tweak ném ngoại lệ ObjC), phân tích file log text thuần không chuẩn JSON, và tự động gắn nhãn `[Xung đột Tweak]` / `[Safe Mode / Xung đột Tweak]` khi có `>=2` tweak trong stack/backtrace crash.\n- `ZACheckSpringBoardBootEvent` luôn kiểm tra `.ips` của `SpringBoard`/`backboardd` trước cờ `intentional_respring` (không che mất crash Safe Mode xảy ra ngay sau Respring).\n- `ZASyncMissingSpringBoardCrashes` & banner Safe Mode trong `reloadFiles` quét cả `Retired/` và `.ips.synced` để hiển thị trực tiếp **Nghi phạm Tweak** ngay cả khi máy đang đứng ở Safe Mode.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-11 — A-ZunrinAIO 1.2.30 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix khẩn lỗi Safe Mode khi bật `Wifi-3G` -> `Khóa tự bật Wifi`**:\n- Gỡ bỏ lời gọi `WiFiManagerClientSetPower` qua `dlsym` sai chữ ký C (gây crash `SIGSEGV` trong `SpringBoard` ngay khi khởi chạy sau respring) và sửa kiểu trả về `void` cho `ZASBSetWifiEnabled` / `ZASBSetWifiPowered`.\n- Chuyển `ZAForceWifiOffNow` sang dùng an toàn `[SBWiFiManager sharedInstance]` (`setWiFiEnabled:NO`, `setPowered:NO`) + `[WFClient sharedInstance] setPowered:NO` (`WiFiKit.framework`), có chống lặp `0.5s` và bỏ qua ngay nếu Wi-Fi đã tắt (`!en && !pw`).\n- **Fix lỗi nút `Respring` của `ZAIO` làm văng Safe Mode**:\n- Gỡ `_exit(0)` và `killall -9 SpringBoard` (`SIGKILL` giữa lúc `SpringBoard` đang khởi động lại khiến ElleKit bật Safe Mode).\n- Chuyển sang ưu tiên `/var/jb/usr/bin/sbreload` đồng bộ ở background queue, hoặc `SBSRelaunchAction` (`FBSSystemService`) từ bên trong `SpringBoard` (kèm fallback `_relaunchSpringBoardNow`), Respring sạch không văng Safe Mode.",
           "useSpacing": true
         },
         {
