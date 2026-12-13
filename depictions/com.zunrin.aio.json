@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.71",
+          "title": "A-ZunrinAIO 1.2.72",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.71"
+          "text": "1.2.72"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.71)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.72)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.72 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix dứt điểm `Immortalizer` cập nhật ảnh xem trước liên tục khi app ở foreground (`ZAImmortalSnap.m`)** + **Phối hợp `Senri` ép nhận đầy đủ thông báo**:\n- Chụp ảnh nền nhẹ mỗi `1.4s` (`scale = 0.5`) **chỉ khi app đang Active** (tự dừng hoàn toàn khi rời app -> 0% tốn pin nền), đảm bảo lúc vuốt mở Đa nhiệm luôn có khung hình mới nhất.\n- Phối hợp `Senri` (`ZAShouldForceNotifForImmortalApp`): mọi app đang bật trong `Immortalizer` (như `Messenger`) được ép bật `effDest = 14`, `alwaysLS = YES`, đánh thức màn hình & bỏ qua ức chế foreground của `SpringBoard` để không bao giờ bị mất hay trễ thông báo.\n- **Nâng cấp trình đọc Ghi chú (`ZANoteViewerViewController`)**: chạm vào Ghi chú phía trên avatar mở màn hình đọc nền đen OLED (chống nhảy vào chat), hỗ trợ vuốt dọc xuống để đóng nhanh và nút `Mở đoạn chat`.\n- **Quét động SQLite cục bộ Messenger (`ZAMsgScanUnreadSQLiteSnippets`)**: quét tự động cả App Sandbox lẫn App Group `group.com.facebook.Messenger` theo schema bảng/cột động và tự làm mới nhãn `\"X tin nhắn mới\"` ngay trên Inbox mà không gửi Đã xem.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tích hợp `Immortalizer 2.2` (`xyz.cypwn.immortalizer`) vào mục `TWEAK` của ZAIO**: giữ nguyên dữ liệu cấu hình cũ (`com.sergy.immortalizer.prefs`) cùng đầy đủ Control Center module & cài đặt chọn app chạy nền.\n- **Sửa lỗi đa nhiệm chỉ lưu ảnh chụp cũ đầu tiên khi bật `Immortalizer`**: hook `SBMainSwitcherViewController`, `SBFluidSwitcherViewController` & `SBAppSwitcherSnapshotImageCache` trong SpringBoard (`ZARefreshImmortalizerSwitcherSnapshots`) để chủ động lưu snapshot mới (`saveSuspendSnapshot:` / `saveSnapshotForSceneHandle:context:completion:`) và làm mới ảnh xem trước ngay mỗi lần vuốt mở đa nhiệm hoặc thoát khỏi app.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.60 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Rút gọn nhãn rườm rà & sửa lỗi mất chữ trên `PSSwitchCell`**: trừ đúng bề rộng `UISwitch` (`80pt`) + đệm `+4pt` trong `ZAComputeRowHeightForSpec` và rút gọn các nhãn bật/tắt dài thành `\"Bật / Tắt toàn bộ mục này\"`.\n- **Cải thiện khung Preview realtime trong `Tùy chỉnh Giao diện & Bố cục ZAIO`**: tự cập nhật kích thước qua `viewDidLayoutSubviews` và `beginUpdates`/`endUpdates` mượt mà ngay khi kéo slider.",
           "useSpacing": true
         },
         {
