@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.60",
+          "title": "A-ZunrinAIO 1.2.61",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.60"
+          "text": "1.2.61"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.60)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.61)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.61 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thu gọn đồng đều tất cả các mục Tweak / Hệ thống / Đề mục ở ZAIO**: sửa `ZAItemHasSubtitle` và `ZAComputeRowHeightForSpec` không cộng chiều cao cho `detailText` ẩn trên `PSLinkCell` thường (nguyên nhân trước đây chỉ `Senri`/`Sileo` sát nhau còn `Bubble Apps`, `DockX`, `Lynx`, `WeatherLS` bị kéo cao theo số dòng `detailText` vô hình).\n- **Sửa triệt để lỗi cắt đầu chữ `Bật / Tắt` và đáy chữ `nguyên.`**: `ZALocalizeSpecText` tra thêm bảng `SectionMaster.strings` (và các bảng `.strings` của `GhostBoardPrefs.bundle`) để đo đúng câu tiếng Việt 3 dòng của `MASTER_CONTROL_DETAIL` trước khi cấp chiều cao cell.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Khôi phục tốc độ bật & nổi thông báo tức thì (`Senri / BBServer / NCNotificationDispatcher`)**:\n- Cache cấu hình `SenriBoostNotifications` & `FixMissingNotifContent` hoàn toàn trong RAM (`os_unfair_lock`, TTL `5s` + cập nhật tức thì qua Darwin notify), bỏ hàng loạt lần đọc `.plist` và `CFPreferencesAppSynchronize` trên đường nóng thông báo.\n- Khôi phục `setInterruptionLevel: 2` (Time Sensitive) khi bật Tăng tốc thông báo (tránh iOS gom nhóm/làm chậm nhận thông báo) trong khi vẫn xóa `importantText` và ẩn nhãn `\"GẤP\"` ở UI view.\n- Đẩy toàn bộ ghi nhận sự kiện `ZARecordNotifEvent` sang background queue riêng để không làm nghẽn `BBServer` hay `NCNotificationDispatcher`.\n- **Chặn triệt để cuộc gọi SpamGuard & hết lỗi mất âm thanh app đang chạy**:\n- Chặn `SGOriginalStatus` trong `SGStatusChanged` (`TUCall -_handleStatusChange`) khi số đã khớp bộ lọc (kèm thử `disconnectCall:withReason:` trước `disconnectCall:` và đặt `setShouldSuppressInCallUI:YES`), ngăn `CallKit`/`AVAudioSession` kích hoạt làm tắt tiếng TikTok/YouTube/nhạc trước khi ngắt cuộc gọi.\n- Nâng cấp `SGCallRejectNumber` bóc `tel:` / `;...` và duyệt đầy đủ `handle.value`, `handle.normalizedValue`, `destinationID`, `callerId`, `remoteParticipantHandles`, `callerIdForDisplay`.\n- **Khôi phục Bàn phím tối đen OLED (`DarkKeyboard`)**:\n- Bỏ ép tắt `DarkKeyboard = @NO` trong `ZASyncMisakiPrefsFiles` (bật mặc định lần đầu `@YES` qua `zaAutoDarkKeyboardInit` và giữ tùy chọn chỉnh tay của người dùng) đồng thời khôi phục `com.apple.UIKit` cho `Misaki.plist` để nền bàn phím tối đen OLED hoạt động trong mọi app mà vẫn giữ `ZAProfiler.dylib` thuần Foundation (mở app cực nhanh).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.48 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Rollback khẩn cấp phần hook UIKit trên `ZAProfiler.dylib` gây chậm mở mọi ứng dụng**:\n- Khôi phục `src/ZAProfiler.m` và `scripts/build.sh` về nguyên bản siêu nhẹ (`Foundation`/`CoreFoundation` only, 0 hook UIKit trên 3rd-party app), chấm dứt triệt để tình trạng mở app khác bị chậm/lag.\n- Giữ lại đầy đủ các sửa lỗi an toàn của `1.2.47` (gỡ ánh sáng trắng `ovWin`, 3 bảng Preview đúng chỗ cho App/Đa nhiệm/Thư mục, bật `dockmode = \"3\"` & `hideKeyboardDictation`/`hideKeyboardGlobe`, chuyển Wi-Fi nhanh, đồng đều cỡ chữ menu Misaki/ZAIO, tối ưu cầu nối `ZASyncSnowboardBridge` bỏ chép trùng file và thêm cooldown animation Thư mục).",
           "useSpacing": true
         },
         {
