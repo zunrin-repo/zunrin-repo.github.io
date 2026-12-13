@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.61",
+          "title": "A-ZunrinAIO 1.2.62",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.61"
+          "text": "1.2.62"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.61)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.62)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.62 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thêm mục `Tùy chỉnh Giao diện & Bố cục ZAIO` ngay tại sảnh chính** (`ZAUILayoutPrefsController`): cho phép tự điều chỉnh realtime cỡ chữ Tiêu đề, cỡ chữ Mô tả, khoảng cách dọc hàng thường, chiều cao tối thiểu hàng thường, khoảng cách dọc hàng có mô tả, đệm chiều cao chống cắt chữ, bật/tắt đồng bộ toàn bộ mục con bên trong và bật/tắt phóng theo cỡ chữ hệ thống (135%).\n- **Sửa dứt điểm lỗi cắt chữ đầu/đuôi trên nút `Bật / Tắt` (`UIStackView`)**: không đè frame phá `UIStackView` của `BVNSubtitleSwitchCell`, quét toàn bộ `.strings` trong `GhostBoardPrefs.bundle` và thêm đệm chiều cao an toàn (`zaUISubExtraH = 12pt`) + tính đúng chiều rộng trong `UIStackView`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Bàn phím ZAIO (On/Off) — Chỉ giữ Laban Key + Emoji (`ZAIO_Profiler.dylib`)**:\n- Thêm mục **Bàn phím (Laban Key & Emoji)** trong `Hệ thống` (`Keyboard.plist` & đồng bộ trong `HS_FakeX.plist`) với công tắc `Tắt bàn phím iOS cơ bản (Chỉ Laban Key & Emoji)` và tùy chọn an toàn `Giữ bàn phím iOS khi nhập Mật khẩu`.\n- Cô lập hoàn toàn trong `.app` UI thường qua `ZAProfilerCore.h` (`Foundation` only, bỏ qua tuyệt đối `SpringBoard`, `backboardd`, `.appex`, `InputUI`/`TextInput`) và chỉ lọc thuần getter `UIKeyboardInputModeController` + ngăn app tự ép về bàn phím iOS cơ bản trong `UIKeyboardImpl -setInputMode:userInitiated:`, đảm bảo Respring sạch 0 đen màn / 0 SafeMode.\n- **Sửa shortcut `Globe` của `DockX` (`DXCollectionView -globeAction:`)**:\n- Khắc phục lỗi `[activeInputModes indexOfObject:currentInputMode]` trả `NSNotFound` trên `Laban Key` khiến nút Quả cầu trên `DockX` không chuyển bàn phím; giờ so khớp theo cả object lẫn `identifier` và chuyển trực tiếp qua `setCurrentInputMode:` + `setInputMode:userInitiated:`.\n- **Chặn cuộc gọi SpamGuard triệt để & hết mất tiếng/đơ app đang xem**:\n- Sửa `SGStatusChanged` chỉ chặn `SGOriginalStatus` khi cuộc gọi đang rung (`status != 5 && status != 6`); khi cuộc gọi đã ngắt (`status == 5/6`) luôn cho teardown bình thường để giải phóng `CallKit`/`AVAudioSession`, không gây mất tiếng hay đơ tạm thời.\n- Thêm kiểm tra `stat()` mtime trực tiếp trên `SGConfiguration()` (tự nạp cấu hình mới dù rớt Darwin notify) và fallback `[call disconnectWithReason:2]` trong `callservicesd`.\n- **Tối ưu tốc độ nhận & nổi thông báo Senri**:\n- Bỏ quét `ZADetectNotifCulprit` khỏi đường nóng `< 40ms`, bổ sung `setRelevanceScore: 1.0`, `setLockScreenPriority: 2`, `setLockScreenPersistence: 2`, `setDismissAutomatically: NO` và mở `dest = 14` khi tăng tốc bật để tránh Focus/Summary làm trễ hoặc mất thông báo.\n- **Tăng cỡ chữ ZAIO lên rõ ràng (`17.5pt`), hết mất chữ/đè hàng & sửa khóa app Đa nhiệm Lynx**:\n- Nâng chuẩn font toàn ZAIO (`ZAApplyUniformCellStyle`, `ZAMisakiListController`, `ZAMacOSAnimSettingsController`, `ZABubblePreviewController`) lên `17.5pt` (`14.0pt` phụ), mở tiêu đề thanh trượt 2 dòng không cắt chữ và nâng chiều cao slider mọi bảng lên `112pt`.\n- Bảo vệ danh sách `lockedSwitcherApps` của `Lynx` trực tiếp trên `SBFluidSwitcherViewController` & `SBMainSwitcherViewController` để khi vuốt hoặc bấm xóa tất cả (cả GhostBoard lẫn Lynx) đều giữ nguyên các app đã chọn khóa.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.49 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Khôi phục tốc độ bật & nổi thông báo tức thì (`Senri / BBServer / NCNotificationDispatcher`)**:\n- Cache cấu hình `SenriBoostNotifications` & `FixMissingNotifContent` hoàn toàn trong RAM (`os_unfair_lock`, TTL `5s` + cập nhật tức thì qua Darwin notify), bỏ hàng loạt lần đọc `.plist` và `CFPreferencesAppSynchronize` trên đường nóng thông báo.\n- Khôi phục `setInterruptionLevel: 2` (Time Sensitive) khi bật Tăng tốc thông báo (tránh iOS gom nhóm/làm chậm nhận thông báo) trong khi vẫn xóa `importantText` và ẩn nhãn `\"GẤP\"` ở UI view.\n- Đẩy toàn bộ ghi nhận sự kiện `ZARecordNotifEvent` sang background queue riêng để không làm nghẽn `BBServer` hay `NCNotificationDispatcher`.\n- **Chặn triệt để cuộc gọi SpamGuard & hết lỗi mất âm thanh app đang chạy**:\n- Chặn `SGOriginalStatus` trong `SGStatusChanged` (`TUCall -_handleStatusChange`) khi số đã khớp bộ lọc (kèm thử `disconnectCall:withReason:` trước `disconnectCall:` và đặt `setShouldSuppressInCallUI:YES`), ngăn `CallKit`/`AVAudioSession` kích hoạt làm tắt tiếng TikTok/YouTube/nhạc trước khi ngắt cuộc gọi.\n- Nâng cấp `SGCallRejectNumber` bóc `tel:` / `;...` và duyệt đầy đủ `handle.value`, `handle.normalizedValue`, `destinationID`, `callerId`, `remoteParticipantHandles`, `callerIdForDisplay`.\n- **Khôi phục Bàn phím tối đen OLED (`DarkKeyboard`)**:\n- Bỏ ép tắt `DarkKeyboard = @NO` trong `ZASyncMisakiPrefsFiles` (bật mặc định lần đầu `@YES` qua `zaAutoDarkKeyboardInit` và giữ tùy chọn chỉnh tay của người dùng) đồng thời khôi phục `com.apple.UIKit` cho `Misaki.plist` để nền bàn phím tối đen OLED hoạt động trong mọi app mà vẫn giữ `ZAProfiler.dylib` thuần Foundation (mở app cực nhanh).",
           "useSpacing": true
         },
         {
