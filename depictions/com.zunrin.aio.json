@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.73",
+          "title": "A-ZunrinAIO 1.2.74",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.73"
+          "text": "1.2.74"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.73)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.74)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.74 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để crash `ZAIO_Profiler.dylib` trên `TrollDecrypt` và mọi app (`ZAProfiler.m`)**:\n- Chuyển toàn bộ `ZAProfilerStartIfConfigured()` ra khỏi `dyld` constructor bằng `dispatch_async(dispatch_get_main_queue(), ...)` để không chạm bất kỳ Objective-C / Foundation (`NSPathStore2`) nào trước `main()`.\n- **Fix lỗi bấm nút `✕` ở trình đọc Ghi chú (`Notes`) bị dính nút `Flow` đằng sau**:\n- Chỉ cho phép `gZAMsgActiveFlowBtn` nhận chạm khi `win.rootViewController.presentedViewController == nil`.\n- **Hiển thị rõ số lượng hội thoại đã lưu cache** khi bấm `Quét nội dung tin chưa đọc (ẩn danh)` trong `Flow (Messenger)`.\n- **Siết chuẩn `Immortalizer` (`ZAImmortalSnap.m` & `SpamGuard.m`)**:\n- Chỉ chụp khi `activationState == UISceneActivationStateForegroundActive` (`scale = 1.0`) và chỉ phủ ảnh lên `SBAppSwitcherReusableSnapshotView` khi `bounds >= 20pt`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa hiệu ứng Đóng/Mở App & Đa nhiệm không tác động ngoài màn hình chính**:\n- Đăng ký nhận trực tiếp Darwin notification `com.bvn.ghostboardprefs/ReloadPrefs` trong SpringBoard để mọi thay đổi từ nút Áp dụng có hiệu lực tức thì.\n- Chọn đúng `SBFluidSwitcherItemContainer` nằm giữa màn hình trong `ZARunSwitcherTransPass` (thay vì chọn nhầm thẻ ngoài màn hình theo diện tích) và tách cooldown riêng `sZALastIconZoomAnimTime` cho `SBIconZoomAnimator` / `SBCenterAppIconZoomAnimator`.\n- **Tối ưu ổn định & tiết kiệm pin cho `Immortalizer` Live Switcher Snapshot**:\n- Giữ cơ chế 0 timer nền (không hao pin), giảm scale ảnh cache `MIN(1.5, screen.scale)` và thêm fallback `ZACaptureVisibleSceneFallbackImage` + thử lại tối đa 1 lần sau `0.15s` khi `FBScene` chưa kịp flush frame.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.62 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa triệt để lỗi kẹt ảnh splash screen đa nhiệm khi bật `Immortalizer` (`SBAppSwitcherReusableSnapshotView`)**:\n- Bổ sung `ZACaptureLiveImageForFBScene` lấy ảnh live mới nhất trực tiếp từ `FBScene` (quét cả `FBSceneManager.scenes` lẫn `layoutState.elements`) khi mở App Switcher và phủ lên `SBAppSwitcherReusableSnapshotView` qua `layoutSubviews` / `setAppLayout:` / `prepareForReuse`.\n- Đọc hợp nhất cả `NSUserDefaults` (`com.sergy.immortalizer.prefs`) lẫn `/var/mobile/Library/Preferences/com.sergy.immortalizer.prefs.plist` để luôn nhận danh sách app đang bật.",
           "useSpacing": true
         },
         {

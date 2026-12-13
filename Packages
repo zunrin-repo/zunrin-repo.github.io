@@ -9,7 +9,7 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio.backup_1.2.57_iphoneos-arm64.deb
 Size: 8074872
@@ -18,7 +18,7 @@ SHA256: 26251cca674ad732fc9b784f44fe57c8bb41848311ec2ed6bb1b266e7c2238b5
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.2.73
+Version: 1.2.74
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow
@@ -27,12 +27,12 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.2.73_iphoneos-arm64.deb
-Size: 8401852
-MD5sum: 1578d29b27a68b50861eb182e0e79e42
-SHA256: e595f244fa4d6ddd73c41ecd55ae6bf7c576b26df0e02a1df88e45b12a93db43
+Filename: ./debs/com.zunrin.aio_1.2.74_iphoneos-arm64.deb
+Size: 8379648
+MD5sum: 8ca20b8c612371999371ac301bceb6e7
+SHA256: 27dbb4a64e5b93361e64b149047be8bf03cc413f8dc81095eef5805f07d02b7e
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
@@ -42,7 +42,7 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/icon.png
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
 Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
@@ -62,7 +62,7 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.67_iphoneos-arm64.deb
 Size: 490572
 MD5sum: 31b1705447e3ebff448a2ed3cbc5aefa
@@ -70,7 +70,7 @@ SHA256: 0ddb79b7cdf8144f99b651413be33e93eabdec48316d6268ed1589d6ee080c91
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.83
+Version: 1.2.82
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -79,9 +79,9 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.83_iphoneos-arm64.deb
-Size: 527152
-MD5sum: 1312f0d970383bc5bf2e68b1bbffa8ea
-SHA256: 090db262d97851ee15a88351e46e450952b1c8d3ccfe66daa36fe9f9dc7110f2
+Icon: https://zunrin-repo.github.io/icon.png
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.82_iphoneos-arm64.deb
+Size: 526844
+MD5sum: efaee98628fac2dd3def864d0b1e2767
+SHA256: 5ddb83f773ba585670d35584dbf6c60a82467c02b929f9e99ef626e5b52719b0
 
