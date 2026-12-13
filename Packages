@@ -18,21 +18,21 @@ SHA256: 332ff26bb2e3169d13789512bc054c7ab7cf9c1c44fa3007db7ab8a5eb4409eb
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.2.54
+Version: 1.2.55
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
-Conflicts: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx
+Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls
+Conflicts: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.2.54_iphoneos-arm64.deb
-Size: 7992156
-MD5sum: cfe272fdc7464e58d676b0dcd4edf42b
-SHA256: 7afbbeb81090124ab094b0b3fe9b56e0661fe28e818251bcd09fbfbb35a64f3a
+Filename: ./debs/com.zunrin.aio_1.2.55_iphoneos-arm64.deb
+Size: 8073716
+MD5sum: 849d5778938b2a9d893ae0a49926f822
+SHA256: f85a643bc4fa71060f98dffdd16bc7a661a5351c6df9dd124f8af4217ddd3a1f
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)

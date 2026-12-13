@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.54",
+          "title": "A-ZunrinAIO 1.2.55",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.54"
+          "text": "1.2.55"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.54)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.55)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.55 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa crash SafeMode 0h trong `ZAIO_ZunrinCore.dylib` (`EXC_BAD_ACCESS 0x20`)**: thay `NSValue valueWithNonretainedObject:` bằng `ZAWeakNotifRef` (zeroing-weak ARC) khi thu hồi thông báo placeholder bất đồng bộ, loại bỏ hoàn toàn dangling pointer trong `SpringBoard`.\n- **Nâng cấp bộ lọc Senri chống thông báo thừa**: mở rộng nhận diện `\"Đã gửi một nhãn dán.\"`, `\"Sent a sticker.\"`, `\"Đã gửi một ảnh.\"`, `\"Sent a photo to you\"`, `\"Sent a video.\"`, `\"Sent a voice message.\"`, `\"Sent an attachment.\"` và chống trùng lặp khi cùng app gửi 2 push placeholder khác ngôn ngữ (VI/EN) trong 8 giây.\n- **Sửa hiển thị 135% Control Center**: loại bỏ khoảng trống dư giữa các mục danh sách chính (`ZAComputeRowHeightForSpec`) và sửa triệt để chữ `\"Bật / Tắt\"` bay lên trên/cắt chữ trong `BVNSubtitleSwitchCell` (`ZALayoutBVNSubtitleLabelsIfNeeded`).\n- **Tích hợp `WeatherLS 1.1.2` (`com.bvn.weatherls`) vào mục `TWEAK` của ZAIO**: kế thừa nguyên vẹn dữ liệu cũ (`com.BIENVANNHAT.weatherls`), bổ sung **tùy chỉnh kích thước riêng từng mục** (`Cỡ Giờ`, `Cỡ Ngày & Âm lịch`, `Cỡ Thời tiết`), **Preview Màn hình khóa realtime** (áp dụng ngay cả ngoài LS), và **tinh chỉnh vị trí X/Y tự do có khóa biên thông minh theo kích thước thực tế từng khu vực**.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Rollback hoàn toàn về đúng phiên bản `1.2.38` (`d1f82b1`) theo yêu cầu**:\n- Giữ nguyên 100% mã nguồn của `1.2.38` (`d1f82b1`, trước `Misaki` và `1.2.39`/`1.2.40`) dưới số hiệu phát hành `1.2.43` (build `163`) để Sileo tự nhận cập nhật đè sạch lên bản `1.2.42`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.38 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix Hiệu ứng Mở/Đóng App & Đa nhiệm (gồm macOS Genie / Mở Thư mục)**:\n- Sửa lỗi `ZACollectSwitcherContainers` không đọc được thẻ trên iOS 15 bằng cách đọc KVC đa khóa + quét trực tiếp subview `SBFluidSwitcherItemContainer` / `SBReusableSnapshotItemContainer` / `SBAppSwitcherPageView`, kèm retry nhẹ `0.025s`.\n- Hook thêm `SBIconZoomAnimator` & `SBCenterAppIconZoomAnimator` (`_performAnimationToFraction:...`) để hiệu ứng macOS chạy ngay cả khi mở app mới từ màn hình chính.\n- **Đa nhiệm kiểu iPad — Thêm dời toàn bộ cụm thẻ theo Trục X & Trục Y**:\n- Thêm `gridOffsetX` (**Trái ↔ Phải**) và `gridOffsetY` (**Lên ↔ Xuống**) trong `MT_LayoutStyle` để chỉnh lại toàn bộ lưới nếu bị lệch sang bên.\n- **Tối ưu kết nối lại Wi-Fi khi chuyển `Wifi-3G`**:\n- Bỏ spam `WiFiDeviceClientScanAsync` 5 lần liên tiếp gây đứt handshake; thay bằng grace-window `3.5s` chống LockAutoWifi đập tắt ngược lúc 3G đang ngắt, scan 1 lần có callback `WiFiDeviceClientAssociate` kết nối thẳng vào mạng đã lưu mạnh nhất.\n- **Sửa crash `Chọn ứng dụng cần ẩn Jailbreak` (`HideJail++`)**:\n- Thay bộ chọn ngoài hay crash bằng `ZAHJAppPickerController` native ngay trong ZAIO (hỗ trợ tìm kiếm, icon app thật & lưu trực tiếp `SelectedApps`).\n- **Giảm hao pin phần Thông báo & Thêm mục `Hệ thống -> Pin & Soi Tweak Hao Pin`**:\n- Buffer sự kiện `notif_events.jsonl` trong RAM (flush mỗi 15s / 12 tin) và cache `ZADetectNotifCulprit` 60s để triệt I/O & `dladdr` nền trên từng tin nhắn.\n- Thêm mục **Pin & Soi Tweak Hao Pin** (`ZABatteryAnalyticsViewController`): theo dõi tụt pin thụ động chỉ khi iOS bắn `UIDeviceBatteryLevelDidChangeNotification` (không timer loop), đọc `sysctl KERN_PROC_ALL` + quét `.dylib` & `.plist` tweak để chỉ mặt tweak và app gây tụt pin.",
           "useSpacing": true
         },
         {
