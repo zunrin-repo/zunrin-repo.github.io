@@ -9,7 +9,7 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio.backup_1.2.57_iphoneos-arm64.deb
 Size: 8074872
@@ -27,7 +27,7 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio_1.2.73_iphoneos-arm64.deb
 Size: 8401852
@@ -42,7 +42,7 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
 Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
@@ -62,7 +62,7 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.67_iphoneos-arm64.deb
 Size: 490572
 MD5sum: 31b1705447e3ebff448a2ed3cbc5aefa
@@ -70,7 +70,7 @@ SHA256: 0ddb79b7cdf8144f99b651413be33e93eabdec48316d6268ed1589d6ee080c91
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.82
+Version: 1.2.83
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -79,9 +79,9 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.82_iphoneos-arm64.deb
-Size: 526844
-MD5sum: efaee98628fac2dd3def864d0b1e2767
-SHA256: 5ddb83f773ba585670d35584dbf6c60a82467c02b929f9e99ef626e5b52719b0
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.83_iphoneos-arm64.deb
+Size: 527152
+MD5sum: 1312f0d970383bc5bf2e68b1bbffa8ea
+SHA256: 090db262d97851ee15a88351e46e450952b1c8d3ccfe66daa36fe9f9dc7110f2
 
