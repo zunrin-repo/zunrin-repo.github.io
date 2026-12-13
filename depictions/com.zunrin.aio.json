@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.66",
+          "title": "A-ZunrinAIO 1.2.67",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.66"
+          "text": "1.2.67"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.66)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.67)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.67 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix dứt điểm `Immortalizer` ảnh xem trước đa nhiệm (`ZAImmortalSnap.dylib`)**:\n- Chuyển sang cơ chế **app tự chụp cửa sổ (`drawViewHierarchyInRect:`)** ngay lúc sắp rời app (`UIApplicationWillResignActiveNotification` / `DidEnterBackground`) lưu vào `<AppContainer>/Library/Caches/za_imm_snap.jpg`, và `SpringBoard` đọc thẳng qua `LSApplicationProxy.dataContainerURL` để phủ lên thẻ đa nhiệm (vượt qua giới hạn entitlement `UICreateScreenImage` & Metal/AVPlayer trên iOS 15, hoạt động ổn định cả với Đa nhiệm kiểu iPad, 0 timer nền).\n- Các app không bật trong `Immortalizer` sẽ thoát ngay trong constructor với **0 hook / 0 observer** (an toàn 100% cho Shopee/MoMo).\n- **Nâng cấp `Flow (Messenger)` tích hợp trực tiếp vào `A-ZunrinAIO`**:\n- Thêm giao diện cài đặt **`Flow (Messenger)`** ngay trong mục `TWEAK` của `ZAIO` (`ZAFlowSettingsController`), tự đồng bộ cấu hình sang Messenger.\n- Đổi nút icon **Facebook (`f`)** ở góc phải trên Messenger thành nút **`Flow`** để mở nhanh bảng cài đặt `Flow` ngay trong Messenger.\n- Bổ sung **hiển thị nội dung tin nhắn thay cho `\"X tin nhắn mới\"`** (lưu nội dung tin nhắn đến từ thông báo vào `za_msg_snippets.plist`) mà vẫn giữ nguyên trạng thái **tắt Đã xem (`ReadAnonymously`)**.\n- **Sửa lỗi bấm vào Ghi chú (Notes)** phía trên avatar trên Inbox Messenger bị nhảy vào đoạn chat: bắt đúng vùng chạm phía trên avatar và mở hộp thoại đọc trọn vẹn nội dung Ghi chú (có nút tùy chọn `Mở đoạn chat` khi muốn trả lời).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Thêm mục `Tùy chỉnh Giao diện & Bố cục ZAIO` ngay tại sảnh chính** (`ZAUILayoutPrefsController`): cho phép tự điều chỉnh realtime cỡ chữ Tiêu đề, cỡ chữ Mô tả, khoảng cách dọc hàng thường, chiều cao tối thiểu hàng thường, khoảng cách dọc hàng có mô tả, đệm chiều cao chống cắt chữ, bật/tắt đồng bộ toàn bộ mục con bên trong và bật/tắt phóng theo cỡ chữ hệ thống (135%).\n- **Sửa dứt điểm lỗi cắt chữ đầu/đuôi trên nút `Bật / Tắt` (`UIStackView`)**: không đè frame phá `UIStackView` của `BVNSubtitleSwitchCell`, quét toàn bộ `.strings` trong `GhostBoardPrefs.bundle` và thêm đệm chiều cao an toàn (`zaUISubExtraH = 12pt`) + tính đúng chiều rộng trong `UIStackView`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.61 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Thu gọn đồng đều tất cả các mục Tweak / Hệ thống / Đề mục ở ZAIO**: sửa `ZAItemHasSubtitle` và `ZAComputeRowHeightForSpec` không cộng chiều cao cho `detailText` ẩn trên `PSLinkCell` thường (nguyên nhân trước đây chỉ `Senri`/`Sileo` sát nhau còn `Bubble Apps`, `DockX`, `Lynx`, `WeatherLS` bị kéo cao theo số dòng `detailText` vô hình).\n- **Sửa triệt để lỗi cắt đầu chữ `Bật / Tắt` và đáy chữ `nguyên.`**: `ZALocalizeSpecText` tra thêm bảng `SectionMaster.strings` (và các bảng `.strings` của `GhostBoardPrefs.bundle`) để đo đúng câu tiếng Việt 3 dòng của `MASTER_CONTROL_DETAIL` trước khi cấp chiều cao cell.",
           "useSpacing": true
         },
         {
