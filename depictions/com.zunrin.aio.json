@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.72",
+          "title": "A-ZunrinAIO 1.2.73",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.72"
+          "text": "1.2.73"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.72)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.73)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.73 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix crash `ZAIO_Profiler.dylib` làm văng `TrollDecrypt` và nhiều app khác (`ZAProfilerCore.h`)**:\n- Bỏ gọi `CFNotificationCenterAddObserver` trực tiếp trong `__attribute__((constructor))` (`dyld`) gây `EXC_BREAKPOINT SIGTRAP` (`pointer authentication trap DA`), chuyển toàn bộ sang `dispatch_async(dispatch_get_main_queue(), ...)` sau khi app khởi tạo xong.\n- **Sửa triệt để chạm Ghi chú (`Notes`) trên Messenger `570.0.0` bị nhảy vào chat**:\n- Chặn trực tiếp ở tầng `ZAMsgWinSendEvent` (`UIWindow sendEvent:`) khi chạm vào dải Notes tray phía trên avatar (`140pt <= y <= 295pt`) và mở `ZANoteViewerViewController` (OLED đen, vuốt xuống để tắt).\n- **An toàn hóa `Quét nội dung tin chưa đọc (ẩn danh)`**:\n- Gỡ bỏ `dlopen(libsqlite3)` đọc trực tiếp DB của `LightSpeedEngine` (tránh `SIGBUS`), chuyển sang lấy thông báo đang có trong `UNUserNotificationCenter` (`getDeliveredNotificationsWithCompletionHandler:`) để nạp `za_msg_snippets.plist` không gửi Đã xem.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa triệt để lỗi kẹt ảnh splash screen đa nhiệm khi bật `Immortalizer` (`SBAppSwitcherReusableSnapshotView`)**:\n- Bổ sung `ZACaptureLiveImageForFBScene` lấy ảnh live mới nhất trực tiếp từ `FBScene` (quét cả `FBSceneManager.scenes` lẫn `layoutState.elements`) khi mở App Switcher và phủ lên `SBAppSwitcherReusableSnapshotView` qua `layoutSubviews` / `setAppLayout:` / `prepareForReuse`.\n- Đọc hợp nhất cả `NSUserDefaults` (`com.sergy.immortalizer.prefs`) lẫn `/var/mobile/Library/Preferences/com.sergy.immortalizer.prefs.plist` để luôn nhận danh sách app đang bật.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.61 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tích hợp `Immortalizer 2.2` (`xyz.cypwn.immortalizer`) vào mục `TWEAK` của ZAIO**: giữ nguyên dữ liệu cấu hình cũ (`com.sergy.immortalizer.prefs`) cùng đầy đủ Control Center module & cài đặt chọn app chạy nền.\n- **Sửa lỗi đa nhiệm chỉ lưu ảnh chụp cũ đầu tiên khi bật `Immortalizer`**: hook `SBMainSwitcherViewController`, `SBFluidSwitcherViewController` & `SBAppSwitcherSnapshotImageCache` trong SpringBoard (`ZARefreshImmortalizerSwitcherSnapshots`) để chủ động lưu snapshot mới (`saveSuspendSnapshot:` / `saveSnapshotForSceneHandle:context:completion:`) và làm mới ảnh xem trước ngay mỗi lần vuốt mở đa nhiệm hoặc thoát khỏi app.",
           "useSpacing": true
         },
         {
