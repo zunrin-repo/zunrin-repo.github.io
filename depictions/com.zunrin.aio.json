@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.55",
+          "title": "A-ZunrinAIO 1.2.56",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.55"
+          "text": "1.2.56"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.55)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.56)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.56 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa SafeMode khi bật `WeatherLS` (`ZAWeatherLSLayout`)**: bỏ ghi `.frame` / `sizeToFit` trực tiếp trên `BVNLockInfoView` đang dùng Auto Layout (nguyên nhân gây vòng lặp Auto Layout ở `SpringBoard`); dùng cập nhật `font` an toàn + `CGAffineTransformMakeTranslation` khóa biên theo `wv.bounds.size` thực tế.\n- **Sửa triệt để chữ `\"Bật / Tắt\"` + mô tả bay lên trên/cắt chữ & khoảng trống dư ở 135%**:\n- Hỗ trợ đúng tên KVC thật của `BVNSubtitleSwitchCell` (`bvnTitle` & `bvnSubtitle`, bên cạnh `bvnTitleLabel`/`bvnSubtitleLabel`) và quét đệ quy mọi `UILabel` trong `contentView` để gỡ constraint ép dọc và căn giữa cell.\n- Hook `tableView:heightForRowAtIndexPath:` & `estimatedHeightForRowAtIndexPath:` trực tiếp lên `GhostBoardPrefsRootListController` để loại bỏ khoảng trống dư giữa các mục ở sảnh chính.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Backup mốc ổn định**: Tạo tag Git `backup-1.2.38-stable` (`221dc8c`) từ bản `1.2.38`/`1.2.43` không Safe Mode trước khi phát hành `1.2.44`.\n- **Chuẩn hóa toàn bộ tính năng xuất log ra 1 tệp `.txt` duy nhất**:\n- Dùng chung `ZAShareTextAsTXTFile` cho tóm tắt Crash/IPS, App Profiler, Phân tích Thông báo++ và Pin & Soi Tweak Hao Pin — luôn gửi `NSURL` `.txt` (không gửi kèm chuỗi thô rời).\n- **Làm mới màn hình `Hiệu ứng Mở/Đóng App & Đa nhiệm` (`ZAMacOSAnimSettingsController`) & chạy an toàn**:\n- Trang cài đặt trực quan có khung Demo xem thử trực tiếp, nút **Xem thử / Demo**, **Áp dụng ngay**, **Respring**, chọn 6 hiệu ứng Mở/Đóng App và 6 hiệu ứng Đa nhiệm cùng tốc độ riêng.\n- Hook chỉ giới hạn ở lớp an toàn đã kiểm chứng (`SBIconView`, `SBFluidSwitcherViewController`, `SBIconZoomAnimator`, `SBCenterAppIconZoomAnimator`) + cache RAM `os_unfair_lock` + overlay chỉ kích hoạt khi SpringBoard đang active, tránh boot Safe Mode.\n- **Thêm tab `Thay đổi` (Sileo Changelog) cho `A-ZunrinAIO`**:\n- Sinh `depictions/com.zunrin.aio.json` tự động từ `UPDATE_LOG.md` và gắn `SileoDepiction` vào gói `.deb`.\n- **Tích hợp nguyên bản `Misaki` (`com.hitori.misaki` 2.2-1K) & đưa trực tiếp `Misaki` + `Lynx` vào mục `TWEAK`**:\n- Giữ nguyên `Misaki.dylib` bản gốc (không patch/re-sign), giới hạn `Misaki.plist` vào các bundle hệ thống & trình quản lý gói (loại bỏ `com.apple.UIKit` để không đụng Shopee, MoMo, app ngân hàng hay bàn phím) và đồng bộ `com.hitori.MisakiPrefs.plist`.\n- Đưa `Lynx` (`LynxRootListController`) và `Misaki` (`MisakiRootListController`) ra trực tiếp mục `TWEAK` kèm icon gốc, đồng thời giữ đủ 8 trình chọn ứng dụng (`ZAHJAppPickerController`) và tùy chỉnh còn thiếu (gồm khóa giữ app khi vuốt đóng tất cả `lockedSwitcherApps`) trong các đề mục tiếng Việt.\n- **Sửa lỗi mất tín hiệu `DockX` (rơi về Quả địa cầu + Micro)**:\n- Bật mặc định `DockXCompatEnabled` giữ `XRaisedKeyboardEnabled = NO` và tắt các cờ can thiệp bàn phím trong Lynx (`hideKeyboardDictation`, `replaceDictationKey`, `useFulliPadKeyboard`) mà không cần sửa nhị phân `.dylib`; đồng thời loại trừ `InputUI`/`kbd` khỏi `ZAIO_Profiler`.\n- **Thêm tự đổi Wi-Fi sang mạng đã lưu mạnh hơn & luân phiên (`Wifi-3G -> AutoSwitchStrongerWifi`)**:\n- Khi Wi-Fi đang kết nối yếu (`RSSI < -68 dBm`), tự quét và chuyển sang mạng đã lưu mạnh hơn rõ rệt (`>= RSSI hiện tại + 10 dBm`) có cooldown luân phiên.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.43 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Rollback hoàn toàn về đúng phiên bản `1.2.38` (`d1f82b1`) theo yêu cầu**:\n- Giữ nguyên 100% mã nguồn của `1.2.38` (`d1f82b1`, trước `Misaki` và `1.2.39`/`1.2.40`) dưới số hiệu phát hành `1.2.43` (build `163`) để Sileo tự nhận cập nhật đè sạch lên bản `1.2.42`.",
           "useSpacing": true
         },
         {
