@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.64",
+          "title": "A-ZunrinAIO 1.2.65",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.64"
+          "text": "1.2.65"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.64)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.65)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.65 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix dứt điểm lỗi `Immortalizer` rơi về splash đen trên App Switcher khi chuyển sang app khác (như Facebook/Safari) rồi mới mở Đa nhiệm**:\n- Chụp trực tiếp GPU framebuffer bằng `UICreateScreenImage` (qua `dlsym`, scale 1x cực nhẹ) **ngay trước khi transition thu nhỏ app đang bật Immortalizer** (`fromMode == 3`), giúp bắt được 100% khung hình thật của các app dùng Metal/Video như TikTok và giữ nguyên ảnh live khi mở Đa nhiệm từ bất kỳ app nào khác (0 timer nền, không hao pin).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa triệt để chiều cao trục Y gọn như Lynx & chống cắt đáy chữ `\"giữ nguyên\"` của nút `Bật / Tắt`**:\n- Hook `-[NSBundle load]` (`ZABundleLoad`) để cài toàn bộ hook lên `GhostBoardPrefsRootListController`, `BVNBaseListController` và mọi `BVN*ListController` ngay khoảnh khắc bundle load (trước khi `UITableView` được khởi tạo).\n- Localize các key như `MASTER_CONTROL_DETAIL` từ `GhostBoardPrefs.bundle` (`ZALocalizeSpecText`) trước khi đo chiều cao 3 dòng trong `ZAComputeRowHeightForSpec` (loại bỏ hoàn toàn lỗi đo nhầm 1 dòng gây cắt chữ dưới).\n- Chuẩn hóa cỡ chữ (`15.5pt` tiêu đề / `12.5pt` mô tả) và padding trục Y gọn sát (`6pt/6pt`, tối thiểu `42pt` cho hàng thường; `6pt/2pt/8pt`, tối thiểu `50pt` cho hàng có mô tả) đồng bộ giao diện Lynx.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.59 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa triệt để lỗi ZAIO chưa áp dụng chiều cao gọn ở sảnh chính & các trang con `BVN*`**:\n- Gỡ điều kiện `hasPrefix:@\"BVN\" && h > 0` trong `ZAPSHeightForRow` (vốn bỏ qua `GhostBoardPrefsRootListController` và mọi controller trả về `UITableViewAutomaticDimension = -1`).\n- Bổ sung `ZAIsZAIOPrefsController` + `ZAEnsureControllerHeightHooked` tự động hook `tableView:heightForRowAtIndexPath:` & `estimatedHeightForRowAtIndexPath:` ngay khi bất kỳ màn hình ZAIO nào hiển thị (kể cả bundle load muộn sau khởi động).",
           "useSpacing": true
         },
         {
