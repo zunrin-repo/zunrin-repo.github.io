@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.68",
+          "title": "A-ZunrinAIO 1.2.69",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.68"
+          "text": "1.2.69"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.68)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.69)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.69 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix dứt điểm `Immortalizer` chụp ảnh gần nhất qua Darwin Notification 2 chiều (`ZAImmortalSnap.dylib` ↔ `SpringBoard`)**:\n- `SpringBoard` bắn `com.zunrin.aio.immortal.snapnow` ngay khi vào/thoát Đa nhiệm -> app đang bật trong `Immortalizer` tự chụp `keyWindow` bằng `drawViewHierarchyInRect:` (fallback `layer renderInContext:`) lưu vào `<Caches>/za_imm_snap.jpg` và bắn `com.zunrin.aio.immortal.snapdone` để `SpringBoard` nạp ngay lên thẻ Đa nhiệm (không đọc prefs ngoài sandbox trong app, không phụ thuộc `UIApplicationWillResignActiveNotification`).\n- **Fix toàn diện `Flow (Messenger)` trong ZAIO & Messenger**:\n- Sửa lỗi nút `Flow` đè lên nút `X` đóng Ghi chú (`Notes`) gây kẹt màn hình: chỉ gắn nút `Flow` đúng trên thanh header Inbox (`messenger` / `Đoạn chat`) ở mép phải, gắn `UIButton` overlay + bắt chạm trực tiếp ở `UIWindow sendEvent:` để bấm ăn ngay 100%, và mặc định tắt `FlowFixNoteTap` để giữ nguyên trình xem Ghi chú gốc.\n- Đồng bộ 2 chiều giữa ZAIO và Messenger qua hook `MsngrUserDefaults` (`registerDefaults:`, `setBool:forKey:`, `setObject:forKey:` + quét `dictionaryRepresentation`) và `za_flow_live_state.plist`.\n- Hỗ trợ thay `\"X tin nhắn mới\"` bằng snippet tin nhắn từ cache thông báo trên cả `UILabel.setAttributedText:`, `ASTextNode.setAttributedText:` và `CATextLayer.setString:`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Phục hồi cơ chế Auto Layout `UITableViewAutomaticDimension` chuẩn như Lynx / Senri / GhostBoard gốc cho toàn bộ cell có mô tả (`BVNSubtitleSwitchCell`)**:\n- Xóa hoàn toàn đoạn tắt constraint (`c.active = NO`) và ép `.frame` thủ công trong `ZALayoutBVNSubtitleLabelsIfNeeded` (nguyên nhân làm cắt đầu/đuôi chữ trên `Ẩn ứng dụng`, `Wifi-3G`, `Bàn phím`, `Thông báo`, ...).\n- `ZAComputeRowHeightForSpec` trả về `UITableViewAutomaticDimension` cho mọi cell có subtitle (chỉ chỉnh nhẹ `constant` padding trên/dưới theo `zaUISubPadY`), giúp mọi ô 2–5 dòng tự giãn chuẩn xác 100% ở mọi cỡ chữ.\n- Giữ nguyên toàn bộ cải tiến mới nhất: thu gọn đồng đều hàng thường ở sảnh chính & mục con, menu `Tùy chỉnh Giao diện & Bố cục ZAIO`, sửa ngược chiều `Cỡ Icon Thời tiết`, và bỏ tiêu đề lặp `\"Bật / Tắt\"` ở `bvnSectionMaster`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.63 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Bỏ hẳn tiêu đề lặp `\"Bật / Tắt\"` bên trong nút bật/tắt tổng (`bvnSectionMaster`) ở `Tuỳ chỉnh thông báo` và toàn bộ 11 mục hệ thống**: chuyển từ `BVNSubtitleSwitchCell` sang `PSSwitchCell` chuẩn chỉ hiển thị phần mô tả `\"Bật hoặc tắt toàn bộ tính năng trong mục này. Các thiết lập riêng vẫn được giữ nguyên.\"`, chấm dứt hoàn toàn lỗi cắt chữ trên/dưới.",
           "useSpacing": true
         },
         {
