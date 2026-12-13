@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.60",
+          "title": "A-ZunrinAIO 1.2.61",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.60"
+          "text": "1.2.61"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.60)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.61)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.61 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tích hợp `Immortalizer 2.2` (`xyz.cypwn.immortalizer`) vào mục `TWEAK` của ZAIO**: giữ nguyên dữ liệu cấu hình cũ (`com.sergy.immortalizer.prefs`) cùng đầy đủ Control Center module & cài đặt chọn app chạy nền.\n- **Sửa lỗi đa nhiệm chỉ lưu ảnh chụp cũ đầu tiên khi bật `Immortalizer`**: hook `SBMainSwitcherViewController`, `SBFluidSwitcherViewController` & `SBAppSwitcherSnapshotImageCache` trong SpringBoard (`ZARefreshImmortalizerSwitcherSnapshots`) để chủ động lưu snapshot mới (`saveSuspendSnapshot:` / `saveSnapshotForSceneHandle:context:completion:`) và làm mới ảnh xem trước ngay mỗi lần vuốt mở đa nhiệm hoặc thoát khỏi app.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa SafeMode khi bật `WeatherLS` (`ZAWeatherLSLayout`)**: bỏ ghi `.frame` / `sizeToFit` trực tiếp trên `BVNLockInfoView` đang dùng Auto Layout (nguyên nhân gây vòng lặp Auto Layout ở `SpringBoard`); dùng cập nhật `font` an toàn + `CGAffineTransformMakeTranslation` khóa biên theo `wv.bounds.size` thực tế.\n- **Sửa triệt để chữ `\"Bật / Tắt\"` + mô tả bay lên trên/cắt chữ & khoảng trống dư ở 135%**:\n- Hỗ trợ đúng tên KVC thật của `BVNSubtitleSwitchCell` (`bvnTitle` & `bvnSubtitle`, bên cạnh `bvnTitleLabel`/`bvnSubtitleLabel`) và quét đệ quy mọi `UILabel` trong `contentView` để gỡ constraint ép dọc và căn giữa cell.\n- Hook `tableView:heightForRowAtIndexPath:` & `estimatedHeightForRowAtIndexPath:` trực tiếp lên `GhostBoardPrefsRootListController` để loại bỏ khoảng trống dư giữa các mục ở sảnh chính.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.55 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa crash SafeMode 0h trong `ZAIO_ZunrinCore.dylib` (`EXC_BAD_ACCESS 0x20`)**: thay `NSValue valueWithNonretainedObject:` bằng `ZAWeakNotifRef` (zeroing-weak ARC) khi thu hồi thông báo placeholder bất đồng bộ, loại bỏ hoàn toàn dangling pointer trong `SpringBoard`.\n- **Nâng cấp bộ lọc Senri chống thông báo thừa**: mở rộng nhận diện `\"Đã gửi một nhãn dán.\"`, `\"Sent a sticker.\"`, `\"Đã gửi một ảnh.\"`, `\"Sent a photo to you\"`, `\"Sent a video.\"`, `\"Sent a voice message.\"`, `\"Sent an attachment.\"` và chống trùng lặp khi cùng app gửi 2 push placeholder khác ngôn ngữ (VI/EN) trong 8 giây.\n- **Sửa hiển thị 135% Control Center**: loại bỏ khoảng trống dư giữa các mục danh sách chính (`ZAComputeRowHeightForSpec`) và sửa triệt để chữ `\"Bật / Tắt\"` bay lên trên/cắt chữ trong `BVNSubtitleSwitchCell` (`ZALayoutBVNSubtitleLabelsIfNeeded`).\n- **Tích hợp `WeatherLS 1.1.2` (`com.bvn.weatherls`) vào mục `TWEAK` của ZAIO**: kế thừa nguyên vẹn dữ liệu cũ (`com.BIENVANNHAT.weatherls`), bổ sung **tùy chỉnh kích thước riêng từng mục** (`Cỡ Giờ`, `Cỡ Ngày & Âm lịch`, `Cỡ Thời tiết`), **Preview Màn hình khóa realtime** (áp dụng ngay cả ngoài LS), và **tinh chỉnh vị trí X/Y tự do có khóa biên thông minh theo kích thước thực tế từng khu vực**.",
           "useSpacing": true
         },
         {
