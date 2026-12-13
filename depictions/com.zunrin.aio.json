@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.62",
+          "title": "A-ZunrinAIO 1.2.63",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.62"
+          "text": "1.2.63"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.62)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.63)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.63 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa hiệu ứng Đóng/Mở App & Đa nhiệm không tác động ngoài màn hình chính**:\n- Đăng ký nhận trực tiếp Darwin notification `com.bvn.ghostboardprefs/ReloadPrefs` trong SpringBoard để mọi thay đổi từ nút Áp dụng có hiệu lực tức thì.\n- Chọn đúng `SBFluidSwitcherItemContainer` nằm giữa màn hình trong `ZARunSwitcherTransPass` (thay vì chọn nhầm thẻ ngoài màn hình theo diện tích) và tách cooldown riêng `sZALastIconZoomAnimTime` cho `SBIconZoomAnimator` / `SBCenterAppIconZoomAnimator`.\n- **Tối ưu ổn định & tiết kiệm pin cho `Immortalizer` Live Switcher Snapshot**:\n- Giữ cơ chế 0 timer nền (không hao pin), giảm scale ảnh cache `MIN(1.5, screen.scale)` và thêm fallback `ZACaptureVisibleSceneFallbackImage` + thử lại tối đa 1 lần sau `0.15s` khi `FBScene` chưa kịp flush frame.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa lỗi `Cỡ Icon Thời tiết` bị ngược chiều (kéo trái lại to lên)**: reset `iconImageView.transform` & `wv.transform` về `CGAffineTransformIdentity` trước khi `SGOriginalWeatherLSLayout` gán `.frame`, tránh lỗi UIKit tính ngược `bounds = frame / scale`.\n- **Thu gọn khoảng cách dọc các hàng ZAIO tương đương Lynx & chống cắt đáy mô tả 3 dòng**:\n- `ZAItemHasSubtitle` và `ZAComputeRowHeightForSpec` đọc thêm key `subtitle` / `bvnSubtitle` (không còn mặc định ước lượng 2 dòng khiến đáy chữ `\"giữ nguyên\"` của nút `Bật / Tắt` bị cắt).\n- Bỏ kẹp `MAX(origH, 72.0)` gây khoảng đen thừa trên-dưới, đưa padding cell về `8pt / 2pt / 10pt` (subtitle) và `8pt / 8pt` (thường, tối thiểu `44pt`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.57 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa lỗi `WeatherLS` cắt giờ thành `12:...` khi phóng to (`1.50x`)**: tự động gỡ width constraint cố định trên `BVNLockInfoView` và container chứa `timeLabel`, bật `UILayoutPriorityRequired` cho chiều ngang của `timeLabel` để cột giờ tự giãn rộng theo cỡ chữ mới (kèm `adjustsFontSizeToFitWidth` làm fallback khi chạm biên màn hình).\n- **Thêm thanh chỉnh riêng `Cỡ Icon Thời tiết` (`zaIconScale`, 0.45x – 2.50x)**: tách riêng khỏi cỡ chữ Thời tiết & Vị trí, cập nhật realtime cả trên Lock Screen (`iconIV.transform`) lẫn khung Preview trong menu `WeatherLS`.",
           "useSpacing": true
         },
         {
