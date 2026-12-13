@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.58",
+          "title": "A-ZunrinAIO 1.2.59",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.58"
+          "text": "1.2.59"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.58)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.59)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.59 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa triệt để lỗi ZAIO chưa áp dụng chiều cao gọn ở sảnh chính & các trang con `BVN*`**:\n- Gỡ điều kiện `hasPrefix:@\"BVN\" && h > 0` trong `ZAPSHeightForRow` (vốn bỏ qua `GhostBoardPrefsRootListController` và mọi controller trả về `UITableViewAutomaticDimension = -1`).\n- Bổ sung `ZAIsZAIOPrefsController` + `ZAEnsureControllerHeightHooked` tự động hook `tableView:heightForRowAtIndexPath:` & `estimatedHeightForRowAtIndexPath:` ngay khi bất kỳ màn hình ZAIO nào hiển thị (kể cả bundle load muộn sau khởi động).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Xóa bỏ khung ánh sáng nháy khi đóng mở app & thêm bảng Preview đúng vị trí từng phần**:\n- Gỡ hoàn toàn lớp `ovWin` phát sáng trắng (`ZAShowMacOSTransitionOverlay`) khỏi quá trình đóng/mở app và đa nhiệm, chỉ giữ animation mượt trực tiếp trên view thật (`SBIconView`/`SBFluidSwitcherViewController`/`SBFolderIconZoomAnimator`).\n- Thiết kế lại `ZAMacOSAnimSettingsController` với 3 bảng Preview tương tác nằm đúng đầu từng phần: **Mở/Đóng App**, **Đa nhiệm**, và **Thư mục** (kèm liên kết trực tiếp từ `Thư mục` -> phần Thư mục).\n- **Bảo vệ `DockX` toàn hệ thống & Bật toàn bộ tùy chọn ẩn Quả cầu + Mic (Chính tả)**:\n- Chủ động bật `dockmode = \"3\"` (NONE), `enabledBOOL`, `toggledOnBOOL` trong `com.udevs.dockx.plist`, bật `hideKeyboardDictation` trong Lynx & `GhostBoard`, thêm công tắc `Ẩn Quả cầu & Mic dưới bàn phím (Ưu tiên DockX)` trong `HS_FakeX.plist`, và mở rộng hook `UIKeyboardDockView` / `UISystemKeyboardDockController` sang cả `ZAProfiler.dylib` (mọi app UIKit kể cả khi dùng Laban Key).\n- **Chuyển Wi-Fi mạnh hơn tức thì & Cầu nối Font SnowBoard cho TikTok++**:\n- Rút ngắn timer quét Wi-Fi (`12s -> 4s`), cooldown (`8s -> 2s`), hạ ngưỡng kích hoạt (`RSSI < -44 dBm` / `< 120 Mbps`, chênh lệch `>= +3..+4 dBm`) và gọi `WiFiDeviceClientDisassociate` trước `WiFiDeviceClientAssociateAsync` để chuyển ngay lập tức.\n- Thêm `ZASyncSnowboardBridge()` trong `SpringBoard` chia sẻ cấu hình + font SnowBoard sang `/var/jb/var/mobile/Library/Preferences/com.zunrin.snowboardfonts.plist` để các app App Store vượt App Sandbox.\n- **Đồng bộ kích thước & font chữ toàn bộ menu ZAIO (đặc biệt sửa chữ quá nhỏ trong Misaki)**:\n- Nâng chuẩn font `ZAMisakiListController`, `ZAMacOSAnimSettingsController`, `ZABubblePreviewController`, `ZALynxPlistController` và `BVNBaseListController` lên `16.0–16.5pt` (`subtitle 13.0pt`), icon vuông `29x29pt`, chiều cao hàng đồng đều `54pt` / `68pt` / `86pt`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.46 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa lỗi nút `DockX` đè lên phím Quả địa cầu & Chính tả (`Lynx hideKeyboardDictation`)**:\n- Ngừng ghi đè `hideKeyboardDictation` & `replaceDictationKey` trong `ZASyncLynxPrefsFiles()` để công tắc ẩn phím chính tả của Lynx hoạt động thật; đồng thời cân lại khung `UIKeyboardDockView` (`DXCollectionView` của DockX) không bao giờ vẽ đè lên nút trái/phải.\n- **Sửa lỗi 2 thông báo đầu bị mất nội dung trên Lock Screen (`NCNotificationSeamlessContentView`)**:\n- Bổ sung phục hồi `message` từ `aps.alert.loc-args` / `secondaryText` / `contentSummaryText` và gỡ `importantText`/`summary` khi coalesce; cập nhật kích thước `secondaryTextLabel` (`sizeToFit` + `setNeedsLayout` khi bị ép cao `0pt`) ở cả `didMoveToWindow` & `layoutSubviews`.\n- **Sửa lỗi tràn/cắt UI trên ZAIO & mở rộng lên 10 hiệu ứng Mở/Đóng App & Đa nhiệm rõ rệt**:\n- Chuyển toàn bộ hàng Demo, thanh trượt và giá trị của `ZAMacOSAnimSettingsController`, `ZAMisakiListController`, `ZABubblePreviewController` và `ZAClampSliderCellSubviews` sang Auto Layout / `contentView.bounds` chuẩn, hết hẳn cắt mất chữ `1.00x` hay bay nút `Xem thử Đa nhiệm` ra khỏi màn hình.\n- Bổ sung 10 kiểu hiệu ứng khác nhau rõ rệt (`0..9`: Genie 3D, Folder Zoom, Spring Pop, Elastic Dock, 3D Door Flip, Whirl Spin, SlideOver iPad, Curtain Drop, Cube 3D Tilt) kèm overlay tăng độ rõ.\n- **Sửa lỗi `Tự đổi sang Wi-Fi đã lưu mạnh hơn` (`MobileWiFi` RunLoop)**:\n- Khắc phục nguyên nhân gốc khiến `WiFiDeviceClientScanAsync` không gọi callback do `client` không được schedule lên `CFRunLoopGetMain()` và bị `CFRelease` trước khi scan xong; thêm nút `Quét & Đổi Wi-Fi mạnh hơn ngay` trong `Wifi-3G` hiển thị trực tiếp dBm & các mạng đã lưu tìm được.",
           "useSpacing": true
         },
         {
