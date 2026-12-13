@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.58",
+          "title": "A-ZunrinAIO 1.2.59",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.58"
+          "text": "1.2.59"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.58)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.59)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.59 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thêm khung Preview trực tiếp trong `Tùy chỉnh Giao diện & Bố cục ZAIO`**: hiển thị 2 mẫu cell thật (hàng thường & hàng công tắc) cùng kích thước trực tiếp ngay đầu trang, co giãn realtime 60fps khi kéo từng thanh trượt.\n- **Loại bỏ toàn bộ 379 `BVNSubtitleSwitchCell` trên 59 file `.plist` của ZAIO**: không còn ô nào bị nhồi Title lớn + mô tả đè nhau hay cắt chữ; đồng bộ gọn gàng bằng `PSSwitchCell` chuẩn trên 100% màn hình.\n- **Nâng cấp Hiệu ứng Mở/Đóng App & Thư mục**:\n- Tách chọn hiệu ứng **RIÊNG cho Mở và Đóng** (thêm bộ chuyển `Chỉnh hiệu ứng MỞ | Chỉnh hiệu ứng ĐÓNG` cho cả App và Thư mục).\n- Sửa hook SpringBoard iOS 15 chạy thật ngoài màn hình chính: hook `SBMainSwitcherViewController` (`transitionWillBeginWithTransitionContext:`), chọn đúng cửa sổ app lớn nhất, fix `SBFolderIconZoomAnimator` lấy đúng `innerFolderController.view` và bổ sung dự phòng `SBFloatyFolderController` (`viewWillAppear:`/`viewWillDisappear:`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa thông báo thừa `\"Đã gửi một tin nhắn.\"` khác tên người gửi** (vd `Hoshikura Yui` đi kèm `Bé Nhừ ❤️`, `Quyền Ngô`): bộ lọc `ZAShouldDropOrWithdrawDuplicateNotif` giờ so khớp theo app (`sectionID`) trong 8 giây thay vì theo `app|tên`, vì Messenger gửi placeholder bằng tên thật còn tin thật dùng biệt danh.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.53 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Diệt 100% thông báo rỗng & thông báo dư placeholder (`\"Đã gửi một tin nhắn.\"`)**:\n- Ngăn `ZABBPublish` / `ZABBPublishLS` ép `dest = 0` thành `14` đối với silent/empty push không có nội dung.\n- Bổ sung bộ lọc `ZAExtractNotifSummary` + `ZAShouldDropOrWithdrawDuplicateNotif` ở `BBServer` & `NCNotificationDispatcher`: tự động loại bỏ thông báo rỗng (chỉ có tên, không có `message`/`subtitle`/attachment) và tự động bỏ qua hoặc thu hồi thẻ placeholder `\"Đã gửi một tin nhắn.\"` khi đi kèm tin nhắn thật trong vòng 8 giây.\n- **Sửa triệt để lỗi lệch icon & lệch hàng chữ bên trong thẻ thông báo + tối ưu tốc độ nổi**:\n- Giữ `setInterruptionLevel: 1` (`Active`) thay cho `2` (`TimeSensitive`) ở `ZABoostBulletinIfNeeded`/`ZABoostNCRequestIfNeeded` kết hợp `setTurnsOnDisplay: YES`, `setIgnoresQuietMode: YES`, `setIgnoresDowntime: YES`, `setCoalesceAllowed: NO`, `setPriority: 3`, `setRelevanceScore: 1.0`, giúp bỏ hoàn toàn khoảng trống ẩn của nhãn `GẤP` và giữ icon Messenger thẳng hàng chuẩn Apple; đồng thời bỏ thao tác ghi `ul.frame` thủ công trong `ZAEnsureSecondaryLabelVisible`.",
           "useSpacing": true
         },
         {
