@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.56",
+          "title": "A-ZunrinAIO 1.2.57",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.56"
+          "text": "1.2.57"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.56)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.57)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.57 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa lỗi `WeatherLS` cắt giờ thành `12:...` khi phóng to (`1.50x`)**: tự động gỡ width constraint cố định trên `BVNLockInfoView` và container chứa `timeLabel`, bật `UILayoutPriorityRequired` cho chiều ngang của `timeLabel` để cột giờ tự giãn rộng theo cỡ chữ mới (kèm `adjustsFontSizeToFitWidth` làm fallback khi chạm biên màn hình).\n- **Thêm thanh chỉnh riêng `Cỡ Icon Thời tiết` (`zaIconScale`, 0.45x – 2.50x)**: tách riêng khỏi cỡ chữ Thời tiết & Vị trí, cập nhật realtime cả trên Lock Screen (`iconIV.transform`) lẫn khung Preview trong menu `WeatherLS`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa triệt để lỗi văng khi bấm vào `Misaki` trong ZAIO (`ZAMisakiListController`)**:\n- Qua kiểm tra nhị phân, `MisakiPrefs` gốc chứa DRM check `/var/jb/Library/dpkg/status` & `/Library/dpkg/info/com.hitori.misaki.*` gọi `_abort()` khi gói gốc bị thay thế và link cứng `@rpath/libcolorpicker.dylib`.\n- Thay thế lớp mở UI bằng `ZAMisakiListController` biên dịch native đọc trực tiếp 13 `.plist`, `vi.lproj/*.strings`, `banner.png` & icon từ `MisakiPrefs.bundle`, hỗ trợ đầy đủ Switch, Segment, EditText, Slider/Stepper chạm số nhập tay, và Color Picker (`UIColorPickerViewController` iOS 15), đồng bộ `com.hitori.MisakiPrefs.plist` không bao giờ crash.\n- **Tích hợp nguyên bản `DockX` (`xyz.cypwn.dockx` `2.6.2`) vào mục `TWEAK` của ZAIO & sửa lỗi mất DockX / OLED bàn phím**:\n- Đưa `ADockX.dylib` nguyên bản + `DockXPrefs.bundle` (`DXPRootListController`) vào mục `TWEAK` kèm icon gốc, kế thừa & đồng bộ 2 chiều `com.udevs.dockx.plist` (`enabledBOOL` & `toggledOnBOOL`) để giữ phím tắt DockX thay thế Quả địa cầu + Micro.\n- Gỡ bỏ `org.coolstar.SileoStore` và `xyz.willy.Zebra` khỏi `Misaki.plist`, đồng thời chặn `ZAProfiler` trên `TextInput`/`keyboard`/`InputUI` và tắt mặc định `DarkKeyboard` nếu chưa từng bật để không làm mất tweak OLED bàn phím bên ngoài.\n- **Sửa chức năng `Tự đổi sang Wi-Fi đã lưu mạnh hơn` (`AutoSwitchStrongerWifi`)**:\n- Đọc RSSI & tốc độ liên kết thời gian thực qua `WiFiDeviceClientCopyProperty(dev, \"RSSI\" / \"TX_RATE\")` + fallback `SBWiFiManager` (`signalStrengthRSSI` / `signalStrengthBars`), hạ ngưỡng kích hoạt thực tế (`RSSI <= -60 dBm` / `<= 2 vạch` / `TX_RATE < 72 Mbps` -> chuyển khi có mạng đã lưu mạnh hơn `>= +6 dBm`), kiểm tra sau đổi Wi-Fi `+1.5s/+4.5s` và chu kỳ `15s`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.44 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Backup mốc ổn định**: Tạo tag Git `backup-1.2.38-stable` (`221dc8c`) từ bản `1.2.38`/`1.2.43` không Safe Mode trước khi phát hành `1.2.44`.\n- **Chuẩn hóa toàn bộ tính năng xuất log ra 1 tệp `.txt` duy nhất**:\n- Dùng chung `ZAShareTextAsTXTFile` cho tóm tắt Crash/IPS, App Profiler, Phân tích Thông báo++ và Pin & Soi Tweak Hao Pin — luôn gửi `NSURL` `.txt` (không gửi kèm chuỗi thô rời).\n- **Làm mới màn hình `Hiệu ứng Mở/Đóng App & Đa nhiệm` (`ZAMacOSAnimSettingsController`) & chạy an toàn**:\n- Trang cài đặt trực quan có khung Demo xem thử trực tiếp, nút **Xem thử / Demo**, **Áp dụng ngay**, **Respring**, chọn 6 hiệu ứng Mở/Đóng App và 6 hiệu ứng Đa nhiệm cùng tốc độ riêng.\n- Hook chỉ giới hạn ở lớp an toàn đã kiểm chứng (`SBIconView`, `SBFluidSwitcherViewController`, `SBIconZoomAnimator`, `SBCenterAppIconZoomAnimator`) + cache RAM `os_unfair_lock` + overlay chỉ kích hoạt khi SpringBoard đang active, tránh boot Safe Mode.\n- **Thêm tab `Thay đổi` (Sileo Changelog) cho `A-ZunrinAIO`**:\n- Sinh `depictions/com.zunrin.aio.json` tự động từ `UPDATE_LOG.md` và gắn `SileoDepiction` vào gói `.deb`.\n- **Tích hợp nguyên bản `Misaki` (`com.hitori.misaki` 2.2-1K) & đưa trực tiếp `Misaki` + `Lynx` vào mục `TWEAK`**:\n- Giữ nguyên `Misaki.dylib` bản gốc (không patch/re-sign), giới hạn `Misaki.plist` vào các bundle hệ thống & trình quản lý gói (loại bỏ `com.apple.UIKit` để không đụng Shopee, MoMo, app ngân hàng hay bàn phím) và đồng bộ `com.hitori.MisakiPrefs.plist`.\n- Đưa `Lynx` (`LynxRootListController`) và `Misaki` (`MisakiRootListController`) ra trực tiếp mục `TWEAK` kèm icon gốc, đồng thời giữ đủ 8 trình chọn ứng dụng (`ZAHJAppPickerController`) và tùy chỉnh còn thiếu (gồm khóa giữ app khi vuốt đóng tất cả `lockedSwitcherApps`) trong các đề mục tiếng Việt.\n- **Sửa lỗi mất tín hiệu `DockX` (rơi về Quả địa cầu + Micro)**:\n- Bật mặc định `DockXCompatEnabled` giữ `XRaisedKeyboardEnabled = NO` và tắt các cờ can thiệp bàn phím trong Lynx (`hideKeyboardDictation`, `replaceDictationKey`, `useFulliPadKeyboard`) mà không cần sửa nhị phân `.dylib`; đồng thời loại trừ `InputUI`/`kbd` khỏi `ZAIO_Profiler`.\n- **Thêm tự đổi Wi-Fi sang mạng đã lưu mạnh hơn & luân phiên (`Wifi-3G -> AutoSwitchStrongerWifi`)**:\n- Khi Wi-Fi đang kết nối yếu (`RSSI < -68 dBm`), tự quét và chuyển sang mạng đã lưu mạnh hơn rõ rệt (`>= RSSI hiện tại + 10 dBm`) có cooldown luân phiên.",
           "useSpacing": true
         },
         {
