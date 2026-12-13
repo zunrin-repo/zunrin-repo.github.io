@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.59",
+          "title": "A-ZunrinAIO 1.2.60",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.59"
+          "text": "1.2.60"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.59)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.60)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.60 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa triệt để chiều cao trục Y gọn như Lynx & chống cắt đáy chữ `\"giữ nguyên\"` của nút `Bật / Tắt`**:\n- Hook `-[NSBundle load]` (`ZABundleLoad`) để cài toàn bộ hook lên `GhostBoardPrefsRootListController`, `BVNBaseListController` và mọi `BVN*ListController` ngay khoảnh khắc bundle load (trước khi `UITableView` được khởi tạo).\n- Localize các key như `MASTER_CONTROL_DETAIL` từ `GhostBoardPrefs.bundle` (`ZALocalizeSpecText`) trước khi đo chiều cao 3 dòng trong `ZAComputeRowHeightForSpec` (loại bỏ hoàn toàn lỗi đo nhầm 1 dòng gây cắt chữ dưới).\n- Chuẩn hóa cỡ chữ (`15.5pt` tiêu đề / `12.5pt` mô tả) và padding trục Y gọn sát (`6pt/6pt`, tối thiểu `42pt` cho hàng thường; `6pt/2pt/8pt`, tối thiểu `50pt` cho hàng có mô tả) đồng bộ giao diện Lynx.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Rollback khẩn cấp phần hook UIKit trên `ZAProfiler.dylib` gây chậm mở mọi ứng dụng**:\n- Khôi phục `src/ZAProfiler.m` và `scripts/build.sh` về nguyên bản siêu nhẹ (`Foundation`/`CoreFoundation` only, 0 hook UIKit trên 3rd-party app), chấm dứt triệt để tình trạng mở app khác bị chậm/lag.\n- Giữ lại đầy đủ các sửa lỗi an toàn của `1.2.47` (gỡ ánh sáng trắng `ovWin`, 3 bảng Preview đúng chỗ cho App/Đa nhiệm/Thư mục, bật `dockmode = \"3\"` & `hideKeyboardDictation`/`hideKeyboardGlobe`, chuyển Wi-Fi nhanh, đồng đều cỡ chữ menu Misaki/ZAIO, tối ưu cầu nối `ZASyncSnowboardBridge` bỏ chép trùng file và thêm cooldown animation Thư mục).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.47 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Xóa bỏ khung ánh sáng nháy khi đóng mở app & thêm bảng Preview đúng vị trí từng phần**:\n- Gỡ hoàn toàn lớp `ovWin` phát sáng trắng (`ZAShowMacOSTransitionOverlay`) khỏi quá trình đóng/mở app và đa nhiệm, chỉ giữ animation mượt trực tiếp trên view thật (`SBIconView`/`SBFluidSwitcherViewController`/`SBFolderIconZoomAnimator`).\n- Thiết kế lại `ZAMacOSAnimSettingsController` với 3 bảng Preview tương tác nằm đúng đầu từng phần: **Mở/Đóng App**, **Đa nhiệm**, và **Thư mục** (kèm liên kết trực tiếp từ `Thư mục` -> phần Thư mục).\n- **Bảo vệ `DockX` toàn hệ thống & Bật toàn bộ tùy chọn ẩn Quả cầu + Mic (Chính tả)**:\n- Chủ động bật `dockmode = \"3\"` (NONE), `enabledBOOL`, `toggledOnBOOL` trong `com.udevs.dockx.plist`, bật `hideKeyboardDictation` trong Lynx & `GhostBoard`, thêm công tắc `Ẩn Quả cầu & Mic dưới bàn phím (Ưu tiên DockX)` trong `HS_FakeX.plist`, và mở rộng hook `UIKeyboardDockView` / `UISystemKeyboardDockController` sang cả `ZAProfiler.dylib` (mọi app UIKit kể cả khi dùng Laban Key).\n- **Chuyển Wi-Fi mạnh hơn tức thì & Cầu nối Font SnowBoard cho TikTok++**:\n- Rút ngắn timer quét Wi-Fi (`12s -> 4s`), cooldown (`8s -> 2s`), hạ ngưỡng kích hoạt (`RSSI < -44 dBm` / `< 120 Mbps`, chênh lệch `>= +3..+4 dBm`) và gọi `WiFiDeviceClientDisassociate` trước `WiFiDeviceClientAssociateAsync` để chuyển ngay lập tức.\n- Thêm `ZASyncSnowboardBridge()` trong `SpringBoard` chia sẻ cấu hình + font SnowBoard sang `/var/jb/var/mobile/Library/Preferences/com.zunrin.snowboardfonts.plist` để các app App Store vượt App Sandbox.\n- **Đồng bộ kích thước & font chữ toàn bộ menu ZAIO (đặc biệt sửa chữ quá nhỏ trong Misaki)**:\n- Nâng chuẩn font `ZAMisakiListController`, `ZAMacOSAnimSettingsController`, `ZABubblePreviewController`, `ZALynxPlistController` và `BVNBaseListController` lên `16.0–16.5pt` (`subtitle 13.0pt`), icon vuông `29x29pt`, chiều cao hàng đồng đều `54pt` / `68pt` / `86pt`.",
           "useSpacing": true
         },
         {
