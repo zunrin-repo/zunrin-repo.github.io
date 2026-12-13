@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.53",
+          "title": "A-ZunrinAIO 1.2.54",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.53"
+          "text": "1.2.54"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.53)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.54)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.54 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa thông báo thừa `\"Đã gửi một tin nhắn.\"` khác tên người gửi** (vd `Hoshikura Yui` đi kèm `Bé Nhừ ❤️`, `Quyền Ngô`): bộ lọc `ZAShouldDropOrWithdrawDuplicateNotif` giờ so khớp theo app (`sectionID`) trong 8 giây thay vì theo `app|tên`, vì Messenger gửi placeholder bằng tên thật còn tin thật dùng biệt danh.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix Hiệu ứng Mở/Đóng App & Đa nhiệm (gồm macOS Genie / Mở Thư mục)**:\n- Sửa lỗi `ZACollectSwitcherContainers` không đọc được thẻ trên iOS 15 bằng cách đọc KVC đa khóa + quét trực tiếp subview `SBFluidSwitcherItemContainer` / `SBReusableSnapshotItemContainer` / `SBAppSwitcherPageView`, kèm retry nhẹ `0.025s`.\n- Hook thêm `SBIconZoomAnimator` & `SBCenterAppIconZoomAnimator` (`_performAnimationToFraction:...`) để hiệu ứng macOS chạy ngay cả khi mở app mới từ màn hình chính.\n- **Đa nhiệm kiểu iPad — Thêm dời toàn bộ cụm thẻ theo Trục X & Trục Y**:\n- Thêm `gridOffsetX` (**Trái ↔ Phải**) và `gridOffsetY` (**Lên ↔ Xuống**) trong `MT_LayoutStyle` để chỉnh lại toàn bộ lưới nếu bị lệch sang bên.\n- **Tối ưu kết nối lại Wi-Fi khi chuyển `Wifi-3G`**:\n- Bỏ spam `WiFiDeviceClientScanAsync` 5 lần liên tiếp gây đứt handshake; thay bằng grace-window `3.5s` chống LockAutoWifi đập tắt ngược lúc 3G đang ngắt, scan 1 lần có callback `WiFiDeviceClientAssociate` kết nối thẳng vào mạng đã lưu mạnh nhất.\n- **Sửa crash `Chọn ứng dụng cần ẩn Jailbreak` (`HideJail++`)**:\n- Thay bộ chọn ngoài hay crash bằng `ZAHJAppPickerController` native ngay trong ZAIO (hỗ trợ tìm kiếm, icon app thật & lưu trực tiếp `SelectedApps`).\n- **Giảm hao pin phần Thông báo & Thêm mục `Hệ thống -> Pin & Soi Tweak Hao Pin`**:\n- Buffer sự kiện `notif_events.jsonl` trong RAM (flush mỗi 15s / 12 tin) và cache `ZADetectNotifCulprit` 60s để triệt I/O & `dladdr` nền trên từng tin nhắn.\n- Thêm mục **Pin & Soi Tweak Hao Pin** (`ZABatteryAnalyticsViewController`): theo dõi tụt pin thụ động chỉ khi iOS bắn `UIDeviceBatteryLevelDidChangeNotification` (không timer loop), đọc `sysctl KERN_PROC_ALL` + quét `.dylib` & `.plist` tweak để chỉ mặt tweak và app gây tụt pin.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.37 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Đa nhiệm kiểu iPad — Tách chỉnh khoảng cách Ngang & Dọc giữa các thẻ**:\n- Thêm slider riêng **`Khoảng cách ngang giữa thẻ (pt)`** (`gridPageSpacing`) và **`Khoảng cách dọc giữa thẻ (pt)`** (`gridPageVerticalSpacing`) trong `MT_LayoutStyle`, kết hợp `ZAGridFrameForIndex` + `gridSwitcherHorizontalInterpageSpacingPortrait/Landscape` cân giữa 2 cột và khóa đáy chống tụt màn hình.\n- **Thêm menu con `Hiệu ứng Mở/Đóng App & Đa nhiệm` trong Đa nhiệm (`MT_Animations`)**:\n- Hỗ trợ **2 bộ chọn hiệu ứng riêng biệt** (Realtime không cần Respring): **Kiểu hiệu ứng Mở/Đóng App** (`appLaunchEffectMode`, bung/hút từ đúng vị trí icon app vừa chạm) và **Kiểu hiệu ứng Đa nhiệm** (`switcherEffectMode`), kèm thanh chỉnh tốc độ riêng (`0.5x – 2.0x`).\n- Gồm **macOS Genie (Đèn thần từ icon)**, **macOS Mở Thư mục (Folder Zoom / Zoom Exposé)**, **macOS Spring Pop**, **Dock Hút gọn**, và **Smooth Fade / Cover Depth 3D**, dùng `CAAnimationGroup` (`removedOnCompletion = YES`) trên layer con nên mượt và không gây crash SpringBoard.\n- **Gia cố 100% phần `Senri` / Thông báo (`FixMissingNotifContent` & bỏ nhãn `\"GẤP\"`)**:\n- Hook thêm `NCNotificationDispatcher modifyNotificationWithRequest:` và `NCNotificationAlertQueue postNotificationRequest:`, ép `interruptionLevel = 1` trên `req`/`content`/`bulletin`, xóa `importantText` và ẩn nhãn `\"GẤP\"`/`\"TIME SENSITIVE\"`, nâng `maximumNumberOfSecondaryTextLines < 4` lên `4` cho các nhóm thông báo xếp chồng.",
           "useSpacing": true
         },
         {
