@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.63",
+          "title": "A-ZunrinAIO 1.2.64",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.63"
+          "text": "1.2.64"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.63)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.64)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.64 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Xóa hoàn toàn mục `Hiệu ứng Mở/Đóng App & Đa nhiệm`** khỏi phần `Đa nhiệm` / `Thư mục` và gỡ bỏ toàn bộ hook hiệu ứng SpringBoard không hiệu quả.\n- **Tối ưu `Immortalizer` Live Switcher Snapshot khi chuyển qua lại nhiều app**: luôn giữ ảnh live đã chụp của app bật `Immortalizer` khi chuyển sang app thứ 2 rồi mới mở Đa nhiệm, và luôn áp lại `ZAApplyAllImmortalSnapViews` cho toàn bộ thẻ trên màn hình Đa nhiệm (0 timer nền, không hao pin).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa triệt để lỗi ZAIO chưa áp dụng chiều cao gọn ở sảnh chính & các trang con `BVN*`**:\n- Gỡ điều kiện `hasPrefix:@\"BVN\" && h > 0` trong `ZAPSHeightForRow` (vốn bỏ qua `GhostBoardPrefsRootListController` và mọi controller trả về `UITableViewAutomaticDimension = -1`).\n- Bổ sung `ZAIsZAIOPrefsController` + `ZAEnsureControllerHeightHooked` tự động hook `tableView:heightForRowAtIndexPath:` & `estimatedHeightForRowAtIndexPath:` ngay khi bất kỳ màn hình ZAIO nào hiển thị (kể cả bundle load muộn sau khởi động).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.58 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa lỗi `Cỡ Icon Thời tiết` bị ngược chiều (kéo trái lại to lên)**: reset `iconImageView.transform` & `wv.transform` về `CGAffineTransformIdentity` trước khi `SGOriginalWeatherLSLayout` gán `.frame`, tránh lỗi UIKit tính ngược `bounds = frame / scale`.\n- **Thu gọn khoảng cách dọc các hàng ZAIO tương đương Lynx & chống cắt đáy mô tả 3 dòng**:\n- `ZAItemHasSubtitle` và `ZAComputeRowHeightForSpec` đọc thêm key `subtitle` / `bvnSubtitle` (không còn mặc định ước lượng 2 dòng khiến đáy chữ `\"giữ nguyên\"` của nút `Bật / Tắt` bị cắt).\n- Bỏ kẹp `MAX(origH, 72.0)` gây khoảng đen thừa trên-dưới, đưa padding cell về `8pt / 2pt / 10pt` (subtitle) và `8pt / 8pt` (thường, tối thiểu `44pt`).",
           "useSpacing": true
         },
         {
