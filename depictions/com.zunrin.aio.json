@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.67",
+          "title": "A-ZunrinAIO 1.2.68",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.67"
+          "text": "1.2.68"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.67)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.68)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.68 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn cấp lỗi đen màn hình khi Respring ở `1.2.67`**:\n- Gỡ bỏ `com.apple.UIKit` khỏi `ZAImmortalSnap.plist` (vốn khiến `ZAImmortalSnap.dylib` nạp vào hàng loạt daemon hệ thống trong lúc khởi động `SpringBoard`), chuyển sang danh sách `Bundles` chỉ định thẳng các app người dùng (`TikTok`, `Facebook`, `Messenger`, `YouTube`, `Safari`, `Zalo`, `Telegram`, `Instagram`, `Discord`, `Threads`, `X`, `Spotify`, `Chrome`, `Netflix`, `CapCut`) + kiểm tra `_NSGetExecutablePath` và hoãn đăng ký observer lên `dispatch_get_main_queue()`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Bỏ hẳn tiêu đề lặp `\"Bật / Tắt\"` bên trong nút bật/tắt tổng (`bvnSectionMaster`) ở `Tuỳ chỉnh thông báo` và toàn bộ 11 mục hệ thống**: chuyển từ `BVNSubtitleSwitchCell` sang `PSSwitchCell` chuẩn chỉ hiển thị phần mô tả `\"Bật hoặc tắt toàn bộ tính năng trong mục này. Các thiết lập riêng vẫn được giữ nguyên.\"`, chấm dứt hoàn toàn lỗi cắt chữ trên/dưới.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.62 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Thêm mục `Tùy chỉnh Giao diện & Bố cục ZAIO` ngay tại sảnh chính** (`ZAUILayoutPrefsController`): cho phép tự điều chỉnh realtime cỡ chữ Tiêu đề, cỡ chữ Mô tả, khoảng cách dọc hàng thường, chiều cao tối thiểu hàng thường, khoảng cách dọc hàng có mô tả, đệm chiều cao chống cắt chữ, bật/tắt đồng bộ toàn bộ mục con bên trong và bật/tắt phóng theo cỡ chữ hệ thống (135%).\n- **Sửa dứt điểm lỗi cắt chữ đầu/đuôi trên nút `Bật / Tắt` (`UIStackView`)**: không đè frame phá `UIStackView` của `BVNSubtitleSwitchCell`, quét toàn bộ `.strings` trong `GhostBoardPrefs.bundle` và thêm đệm chiều cao an toàn (`zaUISubExtraH = 12pt`) + tính đúng chiều rộng trong `UIStackView`.",
           "useSpacing": true
         },
         {
