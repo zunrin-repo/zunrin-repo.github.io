@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.70",
+          "title": "A-ZunrinAIO 1.2.71",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.70"
+          "text": "1.2.71"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.70)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.71)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.71 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp chụp ảnh `Immortalizer` trước khi vuốt mở Đa nhiệm (`ZAImmortalSnap.m`)**:\n- Bắt cú chạm ở cạnh dưới màn hình (`pt.y > sh - 65pt`) và 1.5s sau khi mở app để lưu sẵn `za_imm_snap.jpg` trước khi animation Đa nhiệm bắt đầu, đồng thời tra `dataContainerURL` qua cả `SBApplicationController` lẫn `LSApplicationProxy` trong `SpringBoard`.\n- **Thiết kế lại nút `Flow` tối giản & đồng bộ UI Messenger**: bỏ viền/nền hộp, dùng chữ `Flow` (`15.5pt Semibold`, `UIColor.labelColor`) ngang hàng gọn đẹp với nút Soạn tin nhắn.\n- **Hỗ trợ vuốt dọc từ trên xuống để đóng nhanh màn hình xem Ghi chú (`Notes`)** trong Messenger (`dy > 75pt`).\n- **Thêm nút `Quét nội dung tin chưa đọc (ẩn danh)`** trong `Flow (Messenger)` của ZAIO: mở các DB SQLite cục bộ của Messenger ở chế độ chỉ đọc (`SQLITE_OPEN_READONLY`) để nạp tin nhắn gần nhất thay thế cho `\"X tin nhắn mới\"` mà tuyệt đối không gửi Đã xem.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Rút gọn nhãn rườm rà & sửa lỗi mất chữ trên `PSSwitchCell`**: trừ đúng bề rộng `UISwitch` (`80pt`) + đệm `+4pt` trong `ZAComputeRowHeightForSpec` và rút gọn các nhãn bật/tắt dài thành `\"Bật / Tắt toàn bộ mục này\"`.\n- **Cải thiện khung Preview realtime trong `Tùy chỉnh Giao diện & Bố cục ZAIO`**: tự cập nhật kích thước qua `viewDidLayoutSubviews` và `beginUpdates`/`endUpdates` mượt mà ngay khi kéo slider.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.59 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Thêm khung Preview trực tiếp trong `Tùy chỉnh Giao diện & Bố cục ZAIO`**: hiển thị 2 mẫu cell thật (hàng thường & hàng công tắc) cùng kích thước trực tiếp ngay đầu trang, co giãn realtime 60fps khi kéo từng thanh trượt.\n- **Loại bỏ toàn bộ 379 `BVNSubtitleSwitchCell` trên 59 file `.plist` của ZAIO**: không còn ô nào bị nhồi Title lớn + mô tả đè nhau hay cắt chữ; đồng bộ gọn gàng bằng `PSSwitchCell` chuẩn trên 100% màn hình.\n- **Nâng cấp Hiệu ứng Mở/Đóng App & Thư mục**:\n- Tách chọn hiệu ứng **RIÊNG cho Mở và Đóng** (thêm bộ chuyển `Chỉnh hiệu ứng MỞ | Chỉnh hiệu ứng ĐÓNG` cho cả App và Thư mục).\n- Sửa hook SpringBoard iOS 15 chạy thật ngoài màn hình chính: hook `SBMainSwitcherViewController` (`transitionWillBeginWithTransitionContext:`), chọn đúng cửa sổ app lớn nhất, fix `SBFolderIconZoomAnimator` lấy đúng `innerFolderController.view` và bổ sung dự phòng `SBFloatyFolderController` (`viewWillAppear:`/`viewWillDisappear:`).",
           "useSpacing": true
         },
         {
