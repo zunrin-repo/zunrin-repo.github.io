@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.63",
+          "title": "A-ZunrinAIO 1.2.58",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.63"
+          "text": "1.2.58"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.63)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.58)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.58 (`com.zunrin.aio`, bản chuẩn hóa hơn backup `1.2.57` 1 ver)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Phục hồi cơ chế Auto Layout `UITableViewAutomaticDimension` chuẩn như Lynx / Senri / GhostBoard gốc cho toàn bộ cell có mô tả (`BVNSubtitleSwitchCell`)**:\n- Xóa hoàn toàn đoạn tắt constraint (`c.active = NO`) và ép `.frame` thủ công trong `ZALayoutBVNSubtitleLabelsIfNeeded` (nguyên nhân làm cắt đầu/đuôi chữ trên `Ẩn ứng dụng`, `Wifi-3G`, `Bàn phím`, `Thông báo`, ...).\n- `ZAComputeRowHeightForSpec` trả về `UITableViewAutomaticDimension` cho mọi cell có subtitle (chỉ chỉnh nhẹ `constant` padding trên/dưới theo `zaUISubPadY`), giúp mọi ô 2–5 dòng tự giãn chuẩn xác 100% ở mọi cỡ chữ.\n- Giữ nguyên toàn bộ cải tiến mới nhất: thu gọn đồng đều hàng thường ở sảnh chính & mục con, menu `Tùy chỉnh Giao diện & Bố cục ZAIO`, sửa ngược chiều `Cỡ Icon Thời tiết`, và bỏ tiêu đề lặp `\"Bật / Tắt\"` ở `bvnSectionMaster`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Diệt 100% thông báo rỗng & thông báo dư placeholder (`\"Đã gửi một tin nhắn.\"`)**:\n- Ngăn `ZABBPublish` / `ZABBPublishLS` ép `dest = 0` thành `14` đối với silent/empty push không có nội dung.\n- Bổ sung bộ lọc `ZAExtractNotifSummary` + `ZAShouldDropOrWithdrawDuplicateNotif` ở `BBServer` & `NCNotificationDispatcher`: tự động loại bỏ thông báo rỗng (chỉ có tên, không có `message`/`subtitle`/attachment) và tự động bỏ qua hoặc thu hồi thẻ placeholder `\"Đã gửi một tin nhắn.\"` khi đi kèm tin nhắn thật trong vòng 8 giây.\n- **Sửa triệt để lỗi lệch icon & lệch hàng chữ bên trong thẻ thông báo + tối ưu tốc độ nổi**:\n- Giữ `setInterruptionLevel: 1` (`Active`) thay cho `2` (`TimeSensitive`) ở `ZABoostBulletinIfNeeded`/`ZABoostNCRequestIfNeeded` kết hợp `setTurnsOnDisplay: YES`, `setIgnoresQuietMode: YES`, `setIgnoresDowntime: YES`, `setCoalesceAllowed: NO`, `setPriority: 3`, `setRelevanceScore: 1.0`, giúp bỏ hoàn toàn khoảng trống ẩn của nhãn `GẤP` và giữ icon Messenger thẳng hàng chuẩn Apple; đồng thời bỏ thao tác ghi `ul.frame` thủ công trong `ZAEnsureSecondaryLabelVisible`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.52 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Phục hồi sạch từ nền `1.2.50` (`a446937`)**, loại bỏ hoàn toàn bản thử `1.2.51` bị lỗi.\n- **Sửa lỗi vuốt xuống ở Thông báo (Notifications) không xóa hoàn toàn**:\n- Gỡ bỏ `setPreventAutomaticRemovalFromLockScreen: YES`, `setLockScreenPersistence: 2`, `setDismissAutomatically: NO` khỏi `ZABoostBulletinIfNeeded` & `ZABoostNCRequestIfNeeded` (và ép `setPreventAutomaticRemovalFromLockScreen: NO`, `setDismissAutomatically: YES`), đảm bảo vuốt xuống hoặc bấm xóa ở Thông báo sạch hoàn toàn 100% mà vẫn giữ tốc độ nổi ngay.\n- **Hỗ trợ đầy đủ thanh `Cỡ chữ` Control Center (Dynamic Type `UIFontMetrics`, vd `135%`)**:\n- Chuyển toàn bộ font cell, slider, Misaki & subviews sang `UIFontMetrics` (`adjustsFontForContentSizeCategory = YES`) và tự reload bảng khi nhận `UIContentSizeCategoryDidChangeNotification`.\n- **Tự cân đối chiều cao & hết cắt/đè chữ + hiện tên tiêu đề mọi Slider (`ZAComputeRowHeightForSpec` & `ZAClampSliderCellSubviews`)**:\n- Đo chiều cao thật của từng hàng bằng `boundingRectWithSize:` theo font thực tế + cỡ chữ hiện hành + font tùy biến + khoảng chừa icon/switch, tháo bỏ constraint ép chiều cao cố định của `BVNSubtitleSwitchCell` và bổ sung label tiêu đề (`918274`) cho `PSSliderTableCell` (`NotifOpacity`) + ẩn label giá trị trùng lặp.",
           "useSpacing": true
         },
         {
