@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.61",
+          "title": "A-ZunrinAIO 1.2.62",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.61"
+          "text": "1.2.62"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.61)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.62)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.62 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa triệt để lỗi kẹt ảnh splash screen đa nhiệm khi bật `Immortalizer` (`SBAppSwitcherReusableSnapshotView`)**:\n- Bổ sung `ZACaptureLiveImageForFBScene` lấy ảnh live mới nhất trực tiếp từ `FBScene` (quét cả `FBSceneManager.scenes` lẫn `layoutState.elements`) khi mở App Switcher và phủ lên `SBAppSwitcherReusableSnapshotView` qua `layoutSubviews` / `setAppLayout:` / `prepareForReuse`.\n- Đọc hợp nhất cả `NSUserDefaults` (`com.sergy.immortalizer.prefs`) lẫn `/var/mobile/Library/Preferences/com.sergy.immortalizer.prefs.plist` để luôn nhận danh sách app đang bật.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Sửa lỗi `WeatherLS` cắt giờ thành `12:...` khi phóng to (`1.50x`)**: tự động gỡ width constraint cố định trên `BVNLockInfoView` và container chứa `timeLabel`, bật `UILayoutPriorityRequired` cho chiều ngang của `timeLabel` để cột giờ tự giãn rộng theo cỡ chữ mới (kèm `adjustsFontSizeToFitWidth` làm fallback khi chạm biên màn hình).\n- **Thêm thanh chỉnh riêng `Cỡ Icon Thời tiết` (`zaIconScale`, 0.45x – 2.50x)**: tách riêng khỏi cỡ chữ Thời tiết & Vị trí, cập nhật realtime cả trên Lock Screen (`iconIV.transform`) lẫn khung Preview trong menu `WeatherLS`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.56 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Sửa SafeMode khi bật `WeatherLS` (`ZAWeatherLSLayout`)**: bỏ ghi `.frame` / `sizeToFit` trực tiếp trên `BVNLockInfoView` đang dùng Auto Layout (nguyên nhân gây vòng lặp Auto Layout ở `SpringBoard`); dùng cập nhật `font` an toàn + `CGAffineTransformMakeTranslation` khóa biên theo `wv.bounds.size` thực tế.\n- **Sửa triệt để chữ `\"Bật / Tắt\"` + mô tả bay lên trên/cắt chữ & khoảng trống dư ở 135%**:\n- Hỗ trợ đúng tên KVC thật của `BVNSubtitleSwitchCell` (`bvnTitle` & `bvnSubtitle`, bên cạnh `bvnTitleLabel`/`bvnSubtitleLabel`) và quét đệ quy mọi `UILabel` trong `contentView` để gỡ constraint ép dọc và căn giữa cell.\n- Hook `tableView:heightForRowAtIndexPath:` & `estimatedHeightForRowAtIndexPath:` trực tiếp lên `GhostBoardPrefsRootListController` để loại bỏ khoảng trống dư giữa các mục ở sảnh chính.",
           "useSpacing": true
         },
         {
