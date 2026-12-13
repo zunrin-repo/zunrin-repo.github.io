@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.62",
+          "title": "A-ZunrinAIO 1.2.63",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.62"
+          "text": "1.2.63"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.62)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.63)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-13 — A-ZunrinAIO 1.2.63 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Bỏ hẳn tiêu đề lặp `\"Bật / Tắt\"` bên trong nút bật/tắt tổng (`bvnSectionMaster`) ở `Tuỳ chỉnh thông báo` và toàn bộ 11 mục hệ thống**: chuyển từ `BVNSubtitleSwitchCell` sang `PSSwitchCell` chuẩn chỉ hiển thị phần mô tả `\"Bật hoặc tắt toàn bộ tính năng trong mục này. Các thiết lập riêng vẫn được giữ nguyên.\"`, chấm dứt hoàn toàn lỗi cắt chữ trên/dưới.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Phục hồi sạch từ nền `1.2.50` (`a446937`)**, loại bỏ hoàn toàn bản thử `1.2.51` bị lỗi.\n- **Sửa lỗi vuốt xuống ở Thông báo (Notifications) không xóa hoàn toàn**:\n- Gỡ bỏ `setPreventAutomaticRemovalFromLockScreen: YES`, `setLockScreenPersistence: 2`, `setDismissAutomatically: NO` khỏi `ZABoostBulletinIfNeeded` & `ZABoostNCRequestIfNeeded` (và ép `setPreventAutomaticRemovalFromLockScreen: NO`, `setDismissAutomatically: YES`), đảm bảo vuốt xuống hoặc bấm xóa ở Thông báo sạch hoàn toàn 100% mà vẫn giữ tốc độ nổi ngay.\n- **Hỗ trợ đầy đủ thanh `Cỡ chữ` Control Center (Dynamic Type `UIFontMetrics`, vd `135%`)**:\n- Chuyển toàn bộ font cell, slider, Misaki & subviews sang `UIFontMetrics` (`adjustsFontForContentSizeCategory = YES`) và tự reload bảng khi nhận `UIContentSizeCategoryDidChangeNotification`.\n- **Tự cân đối chiều cao & hết cắt/đè chữ + hiện tên tiêu đề mọi Slider (`ZAComputeRowHeightForSpec` & `ZAClampSliderCellSubviews`)**:\n- Đo chiều cao thật của từng hàng bằng `boundingRectWithSize:` theo font thực tế + cỡ chữ hiện hành + font tùy biến + khoảng chừa icon/switch, tháo bỏ constraint ép chiều cao cố định của `BVNSubtitleSwitchCell` và bổ sung label tiêu đề (`918274`) cho `PSSliderTableCell` (`NotifOpacity`) + ẩn label giá trị trùng lặp.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-12 — A-ZunrinAIO 1.2.50 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Bàn phím ZAIO (On/Off) — Chỉ giữ Laban Key + Emoji (`ZAIO_Profiler.dylib`)**:\n- Thêm mục **Bàn phím (Laban Key & Emoji)** trong `Hệ thống` (`Keyboard.plist` & đồng bộ trong `HS_FakeX.plist`) với công tắc `Tắt bàn phím iOS cơ bản (Chỉ Laban Key & Emoji)` và tùy chọn an toàn `Giữ bàn phím iOS khi nhập Mật khẩu`.\n- Cô lập hoàn toàn trong `.app` UI thường qua `ZAProfilerCore.h` (`Foundation` only, bỏ qua tuyệt đối `SpringBoard`, `backboardd`, `.appex`, `InputUI`/`TextInput`) và chỉ lọc thuần getter `UIKeyboardInputModeController` + ngăn app tự ép về bàn phím iOS cơ bản trong `UIKeyboardImpl -setInputMode:userInitiated:`, đảm bảo Respring sạch 0 đen màn / 0 SafeMode.\n- **Sửa shortcut `Globe` của `DockX` (`DXCollectionView -globeAction:`)**:\n- Khắc phục lỗi `[activeInputModes indexOfObject:currentInputMode]` trả `NSNotFound` trên `Laban Key` khiến nút Quả cầu trên `DockX` không chuyển bàn phím; giờ so khớp theo cả object lẫn `identifier` và chuyển trực tiếp qua `setCurrentInputMode:` + `setInputMode:userInitiated:`.\n- **Chặn cuộc gọi SpamGuard triệt để & hết mất tiếng/đơ app đang xem**:\n- Sửa `SGStatusChanged` chỉ chặn `SGOriginalStatus` khi cuộc gọi đang rung (`status != 5 && status != 6`); khi cuộc gọi đã ngắt (`status == 5/6`) luôn cho teardown bình thường để giải phóng `CallKit`/`AVAudioSession`, không gây mất tiếng hay đơ tạm thời.\n- Thêm kiểm tra `stat()` mtime trực tiếp trên `SGConfiguration()` (tự nạp cấu hình mới dù rớt Darwin notify) và fallback `[call disconnectWithReason:2]` trong `callservicesd`.\n- **Tối ưu tốc độ nhận & nổi thông báo Senri**:\n- Bỏ quét `ZADetectNotifCulprit` khỏi đường nóng `< 40ms`, bổ sung `setRelevanceScore: 1.0`, `setLockScreenPriority: 2`, `setLockScreenPersistence: 2`, `setDismissAutomatically: NO` và mở `dest = 14` khi tăng tốc bật để tránh Focus/Summary làm trễ hoặc mất thông báo.\n- **Tăng cỡ chữ ZAIO lên rõ ràng (`17.5pt`), hết mất chữ/đè hàng & sửa khóa app Đa nhiệm Lynx**:\n- Nâng chuẩn font toàn ZAIO (`ZAApplyUniformCellStyle`, `ZAMisakiListController`, `ZAMacOSAnimSettingsController`, `ZABubblePreviewController`) lên `17.5pt` (`14.0pt` phụ), mở tiêu đề thanh trượt 2 dòng không cắt chữ và nâng chiều cao slider mọi bảng lên `112pt`.\n- Bảo vệ danh sách `lockedSwitcherApps` của `Lynx` trực tiếp trên `SBFluidSwitcherViewController` & `SBMainSwitcherViewController` để khi vuốt hoặc bấm xóa tất cả (cả GhostBoard lẫn Lynx) đều giữ nguyên các app đã chọn khóa.",
           "useSpacing": true
         },
         {
