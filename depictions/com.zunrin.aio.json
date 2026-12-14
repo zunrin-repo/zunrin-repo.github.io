@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.86",
+          "title": "A-ZunrinAIO 1.2.87",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.86"
+          "text": "1.2.87"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.86)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.87)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.87 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Giao diện `ZAZTTokSettingsController` (9 nhóm chuẩn + badge `X/Y bật`) thay thế `SocialTikTokListController` trong `ZSSuite`**:\n- Thay vì để `SocialSubtitleSwitchCell` tự đọc nhầm `com.bvn.socialsuite.plist`, khi bấm `TikTok (ZTTok++)` trong `ZSSuite`, hệ thống mở `ZAZTTokSettingsController` hiển thị đúng 9 nhóm giống menu trong app TikTok kèm nút **Đồng bộ** và số công tắc đang bật (`X/Y bật`).\n- Sửa lỗi logic `sharedMtime` trong `SpringBoard`: `ZASyncZTTokFromSandboxToShared` chỉ ghi file từ `SpringBoard` (unsandboxed), lắng nghe `com.bvn.tiktokplusplus.standalone.v4/ReloadPrefs` từ TikTok để đẩy ngược lên `ZSSuite`, và bắn lại `ReloadPrefs` khi gạt từ `ZSSuite` để `TikTokPlusPlusCore` áp dụng ngay.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Đổi tên `Social Suite` -> `ZSSuite` & loại bỏ hoàn toàn nhãn `BVN`**:\n- Gỡ bỏ `Bật 120HZ`, `Hiển thị Server FPS`, `Giả mạo vị trí`, 2 mục `THÔNG TIN`, và `Safari` (`SocialHighFPS`, `SocialLocationFaker`, `SocialSafari`, `SocialSafariSpringBoard`).\n- Đổi nút góc phải trên Messenger thành **`ZMSen`** và mở thẳng menu **`ZMSen`** (`ZAZMSenSettingsController` đồng bộ 2 chiều với `ZSSuite -> ZMSen (Messenger)`).\n- Thêm mục đồng bộ **`TikTok (ZTTok)`** trong `ZSSuite`.\n- Bổ sung 3 tính năng mới cho **`X` (`com.atebits.Tweetie2`)** (`ZAXInstallHooks`): `Ẩn nút đăng lại (Repost)`, `Đổi nút đăng lại trên video thành Download`, và `Tối ưu thanh Progress Bar video` chống văng video.\n- **Fix dứt điểm crash `ZAIO_Profiler.dylib` trên `TrollDecrypt` (`ZAProfilerCore.h`)**: kiểm tra `stat()` bằng pure C trước khi chạm bất kỳ Objective-C / Foundation (`NSPathStore2`) nào.\n- **Gia cố `Immortalizer` trên `SBAppSwitcherReusableSnapshotView`**: hook thêm `didAddSubview:` + `zPosition = 9999` để giữ ảnh live luôn nổi trên cùng.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.75 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tích hợp `Social Suite 1.2.0` (`com.bvn.socialsuite`) vào mục `TWEAK` của `A-ZunrinAIO`**:\n- Đóng gói đầy đủ toàn bộ các dylib MXH (`SocialFacebook`, `SocialMessenger`, `SocialInstagram`, `SocialTikTok`, `SocialYouTube`, `SocialX`, `SocialXFLEX`, `SocialTelegram`, `SocialSafari`, `Threadsocial`, `SocialHighFPS`, `SocialLocationFaker`, `SocialSafariSpringBoard`) cùng `SocialSuitePrefs.bundle` và giữ nguyên dữ liệu cấu hình cũ (`com.bvn.socialsuite.plist`).\n- **Đem các tính năng mới của `Flow (Messenger)` sang mục `Messenger` bên trong `Social Suite`**: bổ sung nhóm `MESSENGER · ZUNRIN FLOW++` (`Đổi nút Facebook thành nút Flow`, `Hiện nội dung thay \"X tin nhắn mới\"`, `Mở trình đọc Ghi chú (Notes) chống nhảy chat`, `Quét tin chưa đọc & Đồng bộ Flow++`) và đồng bộ 2 chiều cấu hình giữa `com.zunrin.aio.flow` và `com.bvn.socialsuite`.",
           "useSpacing": true
         },
         {
