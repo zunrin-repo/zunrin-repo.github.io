@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.3",
+          "title": "A-ZunrinAIO 1.3.4",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.3"
+          "text": "1.3.4"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.3)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.4)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.4 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Phục hồi 100% `WeatherLS` về nguyên bản gốc (`WeatherLS.dylib` + `WeatherLSPrefsRootListController`)**:\n- Gỡ bỏ hoàn toàn các hook can thiệp lên `BVNLockInfoView` (`ZAWeatherLSLayoutSafe`, `ZAWeatherLSApplyStyleHook`, `ZAWeatherLSApplySafeOverrides`) và giao diện tùy biến `ZAWeatherLSPrefsController` để tránh xung đột với `WeatherLS` và các tweak khác.\n- Định tuyến mục `WeatherLS` trong ZAIO (`Root.plist` -> `ZAPushExternalSpecifier`) về thẳng `WeatherLSPrefsRootListController` trong `WeatherLSPrefs.bundle` nguyên bản, đồng thời miễn trừ `WeatherLSPrefs` khỏi bộ trang trí/cân chỉnh cell & row-height của ZAIO và giữ nguyên toàn bộ các bản vá ổn định từ `1.2.98`–`1.3.1`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp `SwipeLeft` hỗ trợ vuốt cả 2 chiều (trái ↔ phải) mọi app nhưng tuyệt đối an toàn Respring (`ZAIO_SwipeDual.dylib`)**:\n- Giữ nguyên bộ `leftPan.dylib` + `leftPanPrefs.bundle` từ `1.2.92` và bổ sung `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`).\n- Lọc C thuần `_NSGetExecutablePath` ngay đầu constructor (chỉ chạy trong `/var/containers/Bundle/Application/...`, bỏ qua mọi tiến trình hệ thống/daemon/`.appex/` lúc Respring); đọc trực tiếp cấu hình `com.25mao.leftPanPrefs` (Blacklist/Whitelist, độ nhạy, Haptic) và `HideJail`.\n- Hỗ trợ vuốt cạnh trái → phải & cạnh phải → trái qua `ZASwipeDualFindActiveNav` (duyệt sâu navigation lồng nhau, nhận đồng thời `UIScrollView`, `WKWebView.goBack`, modal dismiss, chống pop đúp với `leftPan`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.92 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tích hợp nguyên bản `SwipeLeft` (`leftPan.dylib` + `leftPanPrefs.bundle`) ổn định như các tweak trước, hết hẳn đơ Respring**:\n- Xóa hoàn toàn `ZASwipeBack.m`/`ZASwipeBack.plist` (`ZAIO_SwipeBack.dylib`) vốn gắn `com.apple.UIKit` + gọi `NSBundle.mainBundle` trong constructor gây đơ Respring ở `1.2.91`.\n- Đóng gói nguyên bản `leftPan.dylib`, `leftPan.plist` và `leftPanPrefs.bundle` (từ `com.bvn.Swipelefttoback.rootless`), đăng ký `LeftPanRootListController` trong `ZAPSListDidSelect` (kèm `AltList` & `libroot`), giữ nguyên dữ liệu cấu hình `com.25mao.leftPanPrefs` cũ và giao diện tiếng Việt.",
           "useSpacing": true
         },
         {
