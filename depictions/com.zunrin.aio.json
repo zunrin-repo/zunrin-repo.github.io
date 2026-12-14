@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.85",
+          "title": "A-ZunrinAIO 1.2.86",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.85"
+          "text": "1.2.86"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.85)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.86)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.86 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đồng bộ 2 chiều `ZSSuite ↔ TikTok (ZTTok++)` qua `SpringBoard` (vượt sandbox `Preferences.app`)**:\n- Trước đó `Preferences.app` không có quyền đọc trực tiếp container của app TikTok nên không lấy được trạng thái ON/OFF thật từ TikTok. Giờ `SpringBoard` (unsandboxed) đảm nhận đọc gộp `Preferences-v4.plist` + `<bundleID>.plist` qua `SBApplicationController` mỗi khi TikTok mở/ẩn hoặc khi `ZSSuite` gửi `sync_request`, rồi cập nhật thẳng vào `com.zunrin.aio.zttok.plist` và ghi ngược vào sandbox TikTok khi gạt công tắc ở `ZSSuite`.\n- Gom toàn bộ công tắc `ZTTok++` trong `ZSSuite -> TikTok (ZTTok++)` về đúng **9 nhóm chuẩn** y hệt menu bên trong app TikTok (`Video & Bảng tin`, `Live`, `Tin nhắn`, `Story & Bình luận`, `Hồ sơ & Quyền riêng tư`, `Giao diện & Phông chữ`, `Đăng tải & Khu vực`, `Xác nhận & Tiện ích`, `Hiển thị hồ sơ cục bộ`).\n- **Fix Shopee (`com.beeasy.shopee.vn`)**:\n- Bỏ 3 hook `_dyld_image_count` / `_dyld_get_image_header` / `_dyld_get_image_vmaddr_slide` làm lệch index dyld của WebKit/RN tab \"Tôi\", giữ `hook_dyld_get_image_name` thay tên dylib tweak, và không khởi chạy `ZAProfiler` từ `ZAIO_HideJail` bên trong Shopee.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tích hợp `Social Suite 1.2.0` (`com.bvn.socialsuite`) vào mục `TWEAK` của `A-ZunrinAIO`**:\n- Đóng gói đầy đủ toàn bộ các dylib MXH (`SocialFacebook`, `SocialMessenger`, `SocialInstagram`, `SocialTikTok`, `SocialYouTube`, `SocialX`, `SocialXFLEX`, `SocialTelegram`, `SocialSafari`, `Threadsocial`, `SocialHighFPS`, `SocialLocationFaker`, `SocialSafariSpringBoard`) cùng `SocialSuitePrefs.bundle` và giữ nguyên dữ liệu cấu hình cũ (`com.bvn.socialsuite.plist`).\n- **Đem các tính năng mới của `Flow (Messenger)` sang mục `Messenger` bên trong `Social Suite`**: bổ sung nhóm `MESSENGER · ZUNRIN FLOW++` (`Đổi nút Facebook thành nút Flow`, `Hiện nội dung thay \"X tin nhắn mới\"`, `Mở trình đọc Ghi chú (Notes) chống nhảy chat`, `Quét tin chưa đọc & Đồng bộ Flow++`) và đồng bộ 2 chiều cấu hình giữa `com.zunrin.aio.flow` và `com.bvn.socialsuite`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.74 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix triệt để crash `ZAIO_Profiler.dylib` trên `TrollDecrypt` và mọi app (`ZAProfiler.m`)**:\n- Chuyển toàn bộ `ZAProfilerStartIfConfigured()` ra khỏi `dyld` constructor bằng `dispatch_async(dispatch_get_main_queue(), ...)` để không chạm bất kỳ Objective-C / Foundation (`NSPathStore2`) nào trước `main()`.\n- **Fix lỗi bấm nút `✕` ở trình đọc Ghi chú (`Notes`) bị dính nút `Flow` đằng sau**:\n- Chỉ cho phép `gZAMsgActiveFlowBtn` nhận chạm khi `win.rootViewController.presentedViewController == nil`.\n- **Hiển thị rõ số lượng hội thoại đã lưu cache** khi bấm `Quét nội dung tin chưa đọc (ẩn danh)` trong `Flow (Messenger)`.\n- **Siết chuẩn `Immortalizer` (`ZAImmortalSnap.m` & `SpamGuard.m`)**:\n- Chỉ chụp khi `activationState == UISceneActivationStateForegroundActive` (`scale = 1.0`) và chỉ phủ ảnh lên `SBAppSwitcherReusableSnapshotView` khi `bounds >= 20pt`.",
           "useSpacing": true
         },
         {
