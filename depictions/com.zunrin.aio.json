@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.91",
+          "title": "A-ZunrinAIO 1.2.92",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.91"
+          "text": "1.2.92"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.91)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.92)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.92 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tích hợp nguyên bản `SwipeLeft` (`leftPan.dylib` + `leftPanPrefs.bundle`) ổn định như các tweak trước, hết hẳn đơ Respring**:\n- Xóa hoàn toàn `ZASwipeBack.m`/`ZASwipeBack.plist` (`ZAIO_SwipeBack.dylib`) vốn gắn `com.apple.UIKit` + gọi `NSBundle.mainBundle` trong constructor gây đơ Respring ở `1.2.91`.\n- Đóng gói nguyên bản `leftPan.dylib`, `leftPan.plist` và `leftPanPrefs.bundle` (từ `com.bvn.Swipelefttoback.rootless`), đăng ký `LeftPanRootListController` trong `ZAPSListDidSelect` (kèm `AltList` & `libroot`), giữ nguyên dữ liệu cấu hình `com.25mao.leftPanPrefs` cũ và giao diện tiếng Việt.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZTTok++ có đầy đủ công tắt ngay trong `ZSSuite` -> `TikTok (ZTTok++)`**: plist sinh tự động từ nguồn ZTTok (nhãn + khóa thật), nhóm theo Bảng tin / Tìm kiếm / Shop / Hồ sơ / Bình luận & Copy / Vibetok. Giá trị ghi vào `com.zunrin.aio.zttok`, `SpamGuard.dylib` được nạp thêm vào TikTok (cầu nối `ZATikTokBridgeInstall`) để đẩy vào `NSUserDefaults` của TikTok khi mở/quay lại app hoặc nhận thông báo thay đổi.\n- **Immortalizer**: SpringBoard chụp ảnh \"ổn định\" mỗi 2 giây khi app Immortalizer đang ở trước và không chuyển cảnh; mở đa nhiệm dùng ảnh này thay vì chụp lúc app đang thu nhỏ (lỗi \"app lồng trong thẻ\").",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.80 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **`ZSSuite` hiện lại mục `TikTok (ZTTok++)`**: bản 1.2.77+ đã gỡ mục TikTok khỏi menu nên bà không thấy; giờ mục này hiển thị trạng thái tích hợp (các công tắc `SocialTikTok` cũ đã bỏ vì không điều khiển được ZTTok++).\n- **`Dữ liệu phân tích++`**: thêm mục `CHẨN ĐOÁN TWEAK NHẮM DAEMON` trong báo cáo: so thời điểm khởi động của daemon (vd `apsd`) với thời điểm cài dylib (vd `CraneSupport`), cảnh báo khi tweak cài sau daemon, hoặc có plist mà thiếu dylib.\n- **Immortalizer**: chỉ chụp ảnh trước đa nhiệm 1 lần mỗi 2 giây; các lần gọi sau trong cùng animation (app đang thu nhỏ) không ghi đè nữa.",
           "useSpacing": true
         },
         {
