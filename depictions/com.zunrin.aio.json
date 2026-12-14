@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.75",
+          "title": "A-ZunrinAIO 1.2.76",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.75"
+          "text": "1.2.76"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.75)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.76)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.76 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đổi tên `Social Suite` -> `ZSSuite` & loại bỏ hoàn toàn nhãn `BVN`**:\n- Gỡ bỏ `Bật 120HZ`, `Hiển thị Server FPS`, `Giả mạo vị trí`, 2 mục `THÔNG TIN`, và `Safari` (`SocialHighFPS`, `SocialLocationFaker`, `SocialSafari`, `SocialSafariSpringBoard`).\n- Đổi nút góc phải trên Messenger thành **`ZMSen`** và mở thẳng menu **`ZMSen`** (`ZAZMSenSettingsController` đồng bộ 2 chiều với `ZSSuite -> ZMSen (Messenger)`).\n- Thêm mục đồng bộ **`TikTok (ZTTok)`** trong `ZSSuite`.\n- Bổ sung 3 tính năng mới cho **`X` (`com.atebits.Tweetie2`)** (`ZAXInstallHooks`): `Ẩn nút đăng lại (Repost)`, `Đổi nút đăng lại trên video thành Download`, và `Tối ưu thanh Progress Bar video` chống văng video.\n- **Fix dứt điểm crash `ZAIO_Profiler.dylib` trên `TrollDecrypt` (`ZAProfilerCore.h`)**: kiểm tra `stat()` bằng pure C trước khi chạm bất kỳ Objective-C / Foundation (`NSPathStore2`) nào.\n- **Gia cố `Immortalizer` trên `SBAppSwitcherReusableSnapshotView`**: hook thêm `didAddSubview:` + `zPosition = 9999` để giữ ảnh live luôn nổi trên cùng.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm lỗi `Immortalizer` rơi về splash đen trên App Switcher khi chuyển sang app khác (như Facebook/Safari) rồi mới mở Đa nhiệm**:\n- Chụp trực tiếp GPU framebuffer bằng `UICreateScreenImage` (qua `dlsym`, scale 1x cực nhẹ) **ngay trước khi transition thu nhỏ app đang bật Immortalizer** (`fromMode == 3`), giúp bắt được 100% khung hình thật của các app dùng Metal/Video như TikTok và giữ nguyên ảnh live khi mở Đa nhiệm từ bất kỳ app nào khác (0 timer nền, không hao pin).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.64 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Xóa hoàn toàn mục `Hiệu ứng Mở/Đóng App & Đa nhiệm`** khỏi phần `Đa nhiệm` / `Thư mục` và gỡ bỏ toàn bộ hook hiệu ứng SpringBoard không hiệu quả.\n- **Tối ưu `Immortalizer` Live Switcher Snapshot khi chuyển qua lại nhiều app**: luôn giữ ảnh live đã chụp của app bật `Immortalizer` khi chuyển sang app thứ 2 rồi mới mở Đa nhiệm, và luôn áp lại `ZAApplyAllImmortalSnapViews` cho toàn bộ thẻ trên màn hình Đa nhiệm (0 timer nền, không hao pin).",
           "useSpacing": true
         },
         {
