@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.84",
+          "title": "A-ZunrinAIO 1.2.85",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.84"
+          "text": "1.2.85"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.84)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.85)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.85 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix tận gốc đồng bộ `ZTTok++` trong `ZSSuite` (nhận đúng công tắc đang bật bên trong TikTok)**:\n- Phát hiện `SocialSuiteBaseListController` override `readPreferenceValue:` / `setPreferenceValue:specifier:` (bỏ qua hook trên `PSListController`), nên các công tắc `com.zunrin.aio.zttok` (cũng như `com.zunrin.aio.x` và `com.zunrin.aio.flow`) trước đó bị đọc nhầm sang domain `com.bvn.socialsuite`.\n- Hook trực tiếp `SocialSuiteBaseListController` (`ZASocialReadPref` / `ZASocialSetPref`) và chuyển sang `ZAContainerPathForBundleID` (ưu tiên `com.ss.iphone.ugc.Ame`, có `MCMAppDataContainer` + fallback scan `/var/mobile/Containers/Data/Application/`), đọc gộp cả `Preferences-v4.plist` (Core) + `backup.plist` + `<bid>.plist` (`NSUserDefaults`), đồng thời ghi thẳng ngược lại `Preferences-v4.plist` khi gạt switch trong `ZSSuite`.\n- **Fix tận gốc Shopee trắng tab \"Tôi\" khi Jailbreak**:\n- Loại bỏ `com.apple.UIKit` khỏi `Misaki.plist` (vốn inject `Misaki.dylib` vào Shopee và hook `UITabBar` / `UINavigationBar` / `UIScrollView`).\n- Khôi phục đầy đủ 4 hook `_dyld_*` (`count`, `name`, `header`, `slide`) trong `ZAHideJail.m` kèm `ZAIsAnyCallerFromTweak`.\n- **Nâng cấp chẩn đoán sâu cho cảnh báo thiếu file (như `AppList.plist`) trong `Dữ liệu phân tích++`**:\n- Phân tích sâu đường dẫn `.plist`/`.dylib`, gói sở hữu trong `dpkg/info/*.list`, `Filter Bundles/Executables`, và nhận diện riêng trường hợp `AppList.plist` thừa vô hại khi máy đã dùng `AltList`/`libapplist`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để crash `ZAIO_Profiler.dylib` trên `TrollDecrypt` và mọi app (`ZAProfiler.m`)**:\n- Chuyển toàn bộ `ZAProfilerStartIfConfigured()` ra khỏi `dyld` constructor bằng `dispatch_async(dispatch_get_main_queue(), ...)` để không chạm bất kỳ Objective-C / Foundation (`NSPathStore2`) nào trước `main()`.\n- **Fix lỗi bấm nút `✕` ở trình đọc Ghi chú (`Notes`) bị dính nút `Flow` đằng sau**:\n- Chỉ cho phép `gZAMsgActiveFlowBtn` nhận chạm khi `win.rootViewController.presentedViewController == nil`.\n- **Hiển thị rõ số lượng hội thoại đã lưu cache** khi bấm `Quét nội dung tin chưa đọc (ẩn danh)` trong `Flow (Messenger)`.\n- **Siết chuẩn `Immortalizer` (`ZAImmortalSnap.m` & `SpamGuard.m`)**:\n- Chỉ chụp khi `activationState == UISceneActivationStateForegroundActive` (`scale = 1.0`) và chỉ phủ ảnh lên `SBAppSwitcherReusableSnapshotView` khi `bounds >= 20pt`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.73 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix crash `ZAIO_Profiler.dylib` làm văng `TrollDecrypt` và nhiều app khác (`ZAProfilerCore.h`)**:\n- Bỏ gọi `CFNotificationCenterAddObserver` trực tiếp trong `__attribute__((constructor))` (`dyld`) gây `EXC_BREAKPOINT SIGTRAP` (`pointer authentication trap DA`), chuyển toàn bộ sang `dispatch_async(dispatch_get_main_queue(), ...)` sau khi app khởi tạo xong.\n- **Sửa triệt để chạm Ghi chú (`Notes`) trên Messenger `570.0.0` bị nhảy vào chat**:\n- Chặn trực tiếp ở tầng `ZAMsgWinSendEvent` (`UIWindow sendEvent:`) khi chạm vào dải Notes tray phía trên avatar (`140pt <= y <= 295pt`) và mở `ZANoteViewerViewController` (OLED đen, vuốt xuống để tắt).\n- **An toàn hóa `Quét nội dung tin chưa đọc (ẩn danh)`**:\n- Gỡ bỏ `dlopen(libsqlite3)` đọc trực tiếp DB của `LightSpeedEngine` (tránh `SIGBUS`), chuyển sang lấy thông báo đang có trong `UNUserNotificationCenter` (`getDeliveredNotificationsWithCompletionHandler:`) để nạp `za_msg_snippets.plist` không gửi Đã xem.",
           "useSpacing": true
         },
         {
