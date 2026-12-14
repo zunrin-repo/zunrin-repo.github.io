@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.0",
+          "title": "A-ZunrinAIO 1.3.1",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.0"
+          "text": "1.3.1"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.0)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.1)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.1 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Vá triệt để lỗi Jetsam tràn RAM `SpringBoard` (tự Respring) & Safe Mode khi vuốt/kéo Màn hình khóa**:\n- **`ZAWeatherLSLayout`**: Thêm cache RAM 4s + Darwin observer `com.BIENVANNHAT.weatherls/PrefsChanged`, bỏ reset `transform` mỗi frame khi chữ ký `bounds/center/rev` chưa đổi để chặn vòng lặp `layoutSubviews` 60–120 FPS; thay `valueForKey:` bằng `ZAObjPropSafe`.\n- **`ZALayoutBAView` (Bubble Apps)**: Thêm cache RAM 5s, cờ chống tái nhập `gZAInBALayout`, xóa `[baView.superview layoutIfNeeded]` đồng bộ bên trong `layoutSubviews`, thay `setValue:forKey:@\"originalFrame\"` bằng `objc_msgSend`.\n- **`ZAEnsureSecondaryLabelVisible` (Thông báo Màn hình khóa)**: Thay toàn bộ `valueForKey:` bằng `ZAObjPropSafe`, bọc `@autoreleasepool` trong `ZANCSeamlessLayout`/`ZANCContentLayout`, chỉ gọi `setNeedsLayout` 1 lần.\n- **`ZAImmCaptureScreenNow` (Immortalizer)**: Giảm kích thước ảnh xuống `0.5x` (giảm 75% RAM `SpringBoard`), giới hạn tối đa 3 ảnh trong `gZAImmortalLiveSnaps`, giãn timer 6.0s và tự xả toàn bộ cache khi nhận `UIApplicationDidReceiveMemoryWarningNotification`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Biên dịch lại `SpamGuard.dylib` & tự động chạy `build.sh` trong `build_aio.py`**:\n- Sửa 3 lỗi biên dịch `-Werror` (`ZASwipeBackSettingsController` `initWithStyle` → `init`, forward declaration `ZAMsgScanUnreadSQLiteSnippets`, `__attribute__((unused))` cho `ZATikTokBridgeInstall`) và cấu hình `build_aio.py` tự biên dịch lại `SpamGuard.dylib` bất cứ khi nào `src/*.m`, `preferences/*.m`, `resources/SpamGuard.plist`, hoặc `control` thay đổi.\n- **Fix dứt điểm `SwipeLeft (Vuốt 2 Chiều)` hết đen màn & vuốt được trên mọi app**:\n- Thêm `init` cho `ZASwipeBackSettingsController` + `chmod 0666` cho `com.zunrin.aio.swipeback.plist`.\n- Viết `ZASwipeFindActiveNav` duyệt sâu qua `presentedViewController`, `UITabBarController`, `UISplitViewController`, `UINavigationController` lồng nhau và `childViewControllers` đang hiển thị; hỗ trợ nhận đồng thời với `UIScrollView`, kiểm tra hướng/độ dài vuốt `translationInView:`, loại trừ chạm trên `UISlider`/`UISwitch`, và hook thêm `UIWindow.makeKeyAndVisible`.\n- Bổ sung `ZAIsHideJailTargetApp` chặn sớm ngay tại `SGInitialize`/`SGInstallHooks` cho các app trong danh sách `HideJail` (như Shopee) dù `SpamGuard.plist` đã mở rộng `com.apple.UIKit`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.89 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix `SwipeLeft` đen màn trong ZAIO, tự gỡ bản cũ ở Sileo & chạy mọi app**:\n- Đăng ký `ZASwipeBackSettingsController` vào `ZAPSListDidSelect` (hết lỗi đen thui khi bấm `SwipeLeft` trong ZAIO).\n- Bổ sung `com.bvn.swipelefttoback.rootless`, `com.bvn.swipelefttoback`, `com.25mao.leftpanprefs`, `com.25mao.leftpan` vào `Replaces`/`Conflicts` để Sileo tự động gỡ tweak `SwipeLeft` cũ khi nâng cấp.\n- Thêm `com.apple.UIKit` vào `SpamGuard.plist` nhưng cô lập chỉ chạy `ZASwipeBackInstallHooks` trên các app ngoài, không chạm vào hook khác.\n- **Tách `ZTTok++` khỏi `ZSSuite` để dùng riêng độc lập**:\n- Xóa mục `TikTok` khỏi `ZSSuite` và bỏ nhúng `TikTokPlusPlus` khỏi `ZAIO` (cũng bỏ `com.zunrin.tiktokplusplus` khỏi `Replaces`/`Conflicts`) để dùng `Zunrin TikTok++` riêng trên repo ổn định như trước.\n- **Messenger (`ZMSen`) & `X`**:\n- Mở `clipsToBounds = NO` và dịch nút `ZMSen` sang phải `8pt`, tách hẳn nút Compose.\n- Chia sẻ cache tin nhắn từ `Senri` (`com.zunrin.aio.senri_snippets.plist`) cho nút **Quét nội dung tin chưa đọc (ẩn danh)** bên trong Messenger.\n- Hook thêm `TFNButton` / `T1StatusInlineActionButton` trong `X` (`com.atebits.Tweetie2`).",
           "useSpacing": true
         },
         {
