@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.93",
+          "title": "A-ZunrinAIO 1.2.94",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.93"
+          "text": "1.2.94"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.93)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.94)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.94 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Gỡ triệt để `com.apple.UIKit` khỏi `ZAIO_SwipeDual.plist`, hết 100% đơ Respring**:\n- Đổi `ZAIO_SwipeDual.plist` sang Whitelist Bundle IDs cụ thể (34 app hệ thống người dùng & App Store như Safari, Settings, ZAIO, Sileo, Messenger, Facebook, X, TikTok, Instagram, Threads, YouTube, Telegram, Zalo, Reddit, Discord, Spotify, Filza...), tuyệt đối không tiêm vào `SpringBoard` / system UIKit daemons / Shopee.\n- Mở rộng `ZASwipeDualInit` cho phép thêm `/Applications/` & `/var/jb/Applications/` (trừ `.appex/`, `SpringBoard`, `backboardd`) để vuốt cả 2 chiều chạy được cả trên Safari, Settings, Sileo và mọi app đã whitelist.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix xung đột Shopee + Crane trong `ZAHideJail.m` (`ZAIO_HideJail.dylib`)**:\n- Thêm `ZAIsAnyCallerFromTweak()` kiểm tra stack frame (`backtrace`) khi đường dẫn chạm `/var/jb` hay `Crane`, cho phép `Crane.dylib` / `CraneSupport.dylib` đọc ghi file/thuộc tính/thư mục bình thường bên trong Shopee mà không bị `HideJail++` chặn nhầm, đồng thời vẫn ẩn hoàn toàn dấu vết jailbreak khỏi code Shopee.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.82 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Dữ liệu phân tích++**:\n- Tab đầu (`Phân tích++`) tự động hiển thị cảnh báo `[Lỗi Tweak / Daemon]` ở trên cùng **chỉ khi phát hiện có lỗi thật** (như `CraneSupport.dylib` chưa nạp vào `apsd` cần `ldrestart`, hoặc tweak có `.plist` mà thiếu `.dylib`).\n- Sửa lỗi hiển thị nghi phạm dài ngoằng (`A ↔ B ↔ C...` tới 9-16 dylib): giới hạn tối đa 3 dylib gần frame crash nhất.\n- **ZTTok++ trong `ZSSuite`**:\n- Bổ sung thêm các công tắc còn thiếu (`Ngày đăng & số tim lưới Hồ sơ`, `Hiện/Đổi quốc gia`, `Luôn hiện Progress Bar`, `Xác nhận Like/Follow/Comment` -> tổng 50 công tắc).\n- Đồng bộ **2 chiều**: khi mở `TikTok (ZTTok++)` trong `ZSSuite`, tự động đọc file prefs trong sandbox TikTok (nếu mới hơn) để hiển thị đúng những chức năng đang bật bên trong menu ZTTok++ của TikTok; ngược lại khi gạt ở ZSSuite thì đẩy sang TikTok.\n- **Immortalizer**: tối ưu chu kỳ chụp ảnh ổn định lên `3.5s` để giảm tải pin/CPU.",
           "useSpacing": true
         },
         {
