@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.83",
+          "title": "A-ZunrinAIO 1.2.84",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.83"
+          "text": "1.2.84"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.83)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.84)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.84 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix Shopee bị trắng tab \"Tôi\" khi có jailbreak (`ZAHideJail.m`)**:\n- Bỏ hook `_dyld_image_count` / `_dyld_get_image_header` / `_dyld_get_image_vmaddr_slide` (vốn làm lệch chỉ số index dyld khiến WebKit/RN trong tab \"Tôi\" Shopee không nạp được); chỉ giữ `hook_dyld_get_image_name` thay tên image jailbreak bằng đường dẫn hệ thống.\n- **ZTTok++ trong `ZSSuite` đủ ~96 công tắc & đồng bộ 2 chiều hoàn chỉnh**:\n- Bổ sung ~46 công tắc của `TikTokPlusPlusCore.dylib` (`Tải video không watermark`, `Auto Scroll`, `Chặn quảng cáo`, `Ẩn LIVE`, `Tin nhắn ẩn danh/chống thu hồi`, `Story`, `Hồ sơ`, `Tích xanh cục bộ`...) vào `TikTok.plist` của `ZSSuite`.\n- Sửa `ZASyncZTTokFromSandboxToShared()` đọc gộp **cả `Preferences-v4.plist` (Core) lẫn `<bundleID>.plist` (`NSUserDefaults`)** và gọi đồng bộ ngay trong `ZAPSListReadPref` khi `ZSSuite` vẽ từng công tắc.\n- Sửa `ZATTApplySharedPrefs()` bên trong TikTok ghi đồng bộ vào **cả `NSUserDefaults` lẫn `Preferences-v4.plist`**.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix crash `ZAIO_Profiler.dylib` làm văng `TrollDecrypt` và nhiều app khác (`ZAProfilerCore.h`)**:\n- Bỏ gọi `CFNotificationCenterAddObserver` trực tiếp trong `__attribute__((constructor))` (`dyld`) gây `EXC_BREAKPOINT SIGTRAP` (`pointer authentication trap DA`), chuyển toàn bộ sang `dispatch_async(dispatch_get_main_queue(), ...)` sau khi app khởi tạo xong.\n- **Sửa triệt để chạm Ghi chú (`Notes`) trên Messenger `570.0.0` bị nhảy vào chat**:\n- Chặn trực tiếp ở tầng `ZAMsgWinSendEvent` (`UIWindow sendEvent:`) khi chạm vào dải Notes tray phía trên avatar (`140pt <= y <= 295pt`) và mở `ZANoteViewerViewController` (OLED đen, vuốt xuống để tắt).\n- **An toàn hóa `Quét nội dung tin chưa đọc (ẩn danh)`**:\n- Gỡ bỏ `dlopen(libsqlite3)` đọc trực tiếp DB của `LightSpeedEngine` (tránh `SIGBUS`), chuyển sang lấy thông báo đang có trong `UNUserNotificationCenter` (`getDeliveredNotificationsWithCompletionHandler:`) để nạp `za_msg_snippets.plist` không gửi Đã xem.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.72 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm `Immortalizer` cập nhật ảnh xem trước liên tục khi app ở foreground (`ZAImmortalSnap.m`)** + **Phối hợp `Senri` ép nhận đầy đủ thông báo**:\n- Chụp ảnh nền nhẹ mỗi `1.4s` (`scale = 0.5`) **chỉ khi app đang Active** (tự dừng hoàn toàn khi rời app -> 0% tốn pin nền), đảm bảo lúc vuốt mở Đa nhiệm luôn có khung hình mới nhất.\n- Phối hợp `Senri` (`ZAShouldForceNotifForImmortalApp`): mọi app đang bật trong `Immortalizer` (như `Messenger`) được ép bật `effDest = 14`, `alwaysLS = YES`, đánh thức màn hình & bỏ qua ức chế foreground của `SpringBoard` để không bao giờ bị mất hay trễ thông báo.\n- **Nâng cấp trình đọc Ghi chú (`ZANoteViewerViewController`)**: chạm vào Ghi chú phía trên avatar mở màn hình đọc nền đen OLED (chống nhảy vào chat), hỗ trợ vuốt dọc xuống để đóng nhanh và nút `Mở đoạn chat`.\n- **Quét động SQLite cục bộ Messenger (`ZAMsgScanUnreadSQLiteSnippets`)**: quét tự động cả App Sandbox lẫn App Group `group.com.facebook.Messenger` theo schema bảng/cột động và tự làm mới nhãn `\"X tin nhắn mới\"` ngay trên Inbox mà không gửi Đã xem.",
           "useSpacing": true
         },
         {
