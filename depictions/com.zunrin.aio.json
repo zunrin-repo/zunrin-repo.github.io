@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.79",
+          "title": "A-ZunrinAIO 1.2.80",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.79"
+          "text": "1.2.80"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.79)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.80)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.80 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **`ZSSuite` hiện lại mục `TikTok (ZTTok++)`**: bản 1.2.77+ đã gỡ mục TikTok khỏi menu nên bà không thấy; giờ mục này hiển thị trạng thái tích hợp (các công tắc `SocialTikTok` cũ đã bỏ vì không điều khiển được ZTTok++).\n- **`Dữ liệu phân tích++`**: thêm mục `CHẨN ĐOÁN TWEAK NHẮM DAEMON` trong báo cáo: so thời điểm khởi động của daemon (vd `apsd`) với thời điểm cài dylib (vd `CraneSupport`), cảnh báo khi tweak cài sau daemon, hoặc có plist mà thiếu dylib.\n- **Immortalizer**: chỉ chụp ảnh trước đa nhiệm 1 lần mỗi 2 giây; các lần gọi sau trong cùng animation (app đang thu nhỏ) không ghi đè nữa.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm `Immortalizer` chụp ảnh gần nhất qua Darwin Notification 2 chiều (`ZAImmortalSnap.dylib` ↔ `SpringBoard`)**:\n- `SpringBoard` bắn `com.zunrin.aio.immortal.snapnow` ngay khi vào/thoát Đa nhiệm -> app đang bật trong `Immortalizer` tự chụp `keyWindow` bằng `drawViewHierarchyInRect:` (fallback `layer renderInContext:`) lưu vào `<Caches>/za_imm_snap.jpg` và bắn `com.zunrin.aio.immortal.snapdone` để `SpringBoard` nạp ngay lên thẻ Đa nhiệm (không đọc prefs ngoài sandbox trong app, không phụ thuộc `UIApplicationWillResignActiveNotification`).\n- **Fix toàn diện `Flow (Messenger)` trong ZAIO & Messenger**:\n- Sửa lỗi nút `Flow` đè lên nút `X` đóng Ghi chú (`Notes`) gây kẹt màn hình: chỉ gắn nút `Flow` đúng trên thanh header Inbox (`messenger` / `Đoạn chat`) ở mép phải, gắn `UIButton` overlay + bắt chạm trực tiếp ở `UIWindow sendEvent:` để bấm ăn ngay 100%, và mặc định tắt `FlowFixNoteTap` để giữ nguyên trình xem Ghi chú gốc.\n- Đồng bộ 2 chiều giữa ZAIO và Messenger qua hook `MsngrUserDefaults` (`registerDefaults:`, `setBool:forKey:`, `setObject:forKey:` + quét `dictionaryRepresentation`) và `za_flow_live_state.plist`.\n- Hỗ trợ thay `\"X tin nhắn mới\"` bằng snippet tin nhắn từ cache thông báo trên cả `UILabel.setAttributedText:`, `ASTextNode.setAttributedText:` và `CATextLayer.setString:`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.68 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix khẩn cấp lỗi đen màn hình khi Respring ở `1.2.67`**:\n- Gỡ bỏ `com.apple.UIKit` khỏi `ZAImmortalSnap.plist` (vốn khiến `ZAImmortalSnap.dylib` nạp vào hàng loạt daemon hệ thống trong lúc khởi động `SpringBoard`), chuyển sang danh sách `Bundles` chỉ định thẳng các app người dùng (`TikTok`, `Facebook`, `Messenger`, `YouTube`, `Safari`, `Zalo`, `Telegram`, `Instagram`, `Discord`, `Threads`, `X`, `Spotify`, `Chrome`, `Netflix`, `CapCut`) + kiểm tra `_NSGetExecutablePath` và hoãn đăng ký observer lên `dispatch_get_main_queue()`.",
           "useSpacing": true
         },
         {
