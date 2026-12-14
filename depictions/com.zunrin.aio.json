@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.81",
+          "title": "A-ZunrinAIO 1.2.82",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.81"
+          "text": "1.2.82"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.81)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.82)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.82 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Dữ liệu phân tích++**:\n- Tab đầu (`Phân tích++`) tự động hiển thị cảnh báo `[Lỗi Tweak / Daemon]` ở trên cùng **chỉ khi phát hiện có lỗi thật** (như `CraneSupport.dylib` chưa nạp vào `apsd` cần `ldrestart`, hoặc tweak có `.plist` mà thiếu `.dylib`).\n- Sửa lỗi hiển thị nghi phạm dài ngoằng (`A ↔ B ↔ C...` tới 9-16 dylib): giới hạn tối đa 3 dylib gần frame crash nhất.\n- **ZTTok++ trong `ZSSuite`**:\n- Bổ sung thêm các công tắc còn thiếu (`Ngày đăng & số tim lưới Hồ sơ`, `Hiện/Đổi quốc gia`, `Luôn hiện Progress Bar`, `Xác nhận Like/Follow/Comment` -> tổng 50 công tắc).\n- Đồng bộ **2 chiều**: khi mở `TikTok (ZTTok++)` trong `ZSSuite`, tự động đọc file prefs trong sandbox TikTok (nếu mới hơn) để hiển thị đúng những chức năng đang bật bên trong menu ZTTok++ của TikTok; ngược lại khi gạt ở ZSSuite thì đẩy sang TikTok.\n- **Immortalizer**: tối ưu chu kỳ chụp ảnh ổn định lên `3.5s` để giảm tải pin/CPU.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp chụp ảnh `Immortalizer` trước khi vuốt mở Đa nhiệm (`ZAImmortalSnap.m`)**:\n- Bắt cú chạm ở cạnh dưới màn hình (`pt.y > sh - 65pt`) và 1.5s sau khi mở app để lưu sẵn `za_imm_snap.jpg` trước khi animation Đa nhiệm bắt đầu, đồng thời tra `dataContainerURL` qua cả `SBApplicationController` lẫn `LSApplicationProxy` trong `SpringBoard`.\n- **Thiết kế lại nút `Flow` tối giản & đồng bộ UI Messenger**: bỏ viền/nền hộp, dùng chữ `Flow` (`15.5pt Semibold`, `UIColor.labelColor`) ngang hàng gọn đẹp với nút Soạn tin nhắn.\n- **Hỗ trợ vuốt dọc từ trên xuống để đóng nhanh màn hình xem Ghi chú (`Notes`)** trong Messenger (`dy > 75pt`).\n- **Thêm nút `Quét nội dung tin chưa đọc (ẩn danh)`** trong `Flow (Messenger)` của ZAIO: mở các DB SQLite cục bộ của Messenger ở chế độ chỉ đọc (`SQLITE_OPEN_READONLY`) để nạp tin nhắn gần nhất thay thế cho `\"X tin nhắn mới\"` mà tuyệt đối không gửi Đã xem.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.70 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm lỗi `ZAImmortalizerActiveBundleIDs()` trả rỗng khi bật Immortalizer bằng 3D Touch / Control Center**:\n- Đọc thêm khóa `ImmortalForegroundBundleIDs` từ `NSUserDefaults.standardUserDefaults` (`com.apple.springboard.plist` ở `/var/mobile` và `/var/jb/var/mobile`), giúp `SpringBoard` thực sự gửi lệnh `com.zunrin.aio.immortal.snapnow` tới app đang chạy và áp ảnh `za_imm_snap.jpg` lên thẻ Đa nhiệm.\n- **Tinh chỉnh nút `Flow` trong Messenger**:\n- Chặn mở chồng 2 lần bảng cài đặt (`flowBtn.userInteractionEnabled = NO` + debounce `0.55s` + kiểm tra nếu `SettingsViewController` / `ZAFlowSettingsController` đang mở thì bỏ qua).\n- Thiết kế lại pill `Flow` `44x26` đồng bộ màu xanh nhạt viền mảnh trên header Inbox.\n- **Bổ sung bắt thông báo Messenger từ `NCNotificationDispatcher`**:\n- Gọi `ZACacheMessengerSnippetFromNCRequest` trong `ZANCDispatcherPost` và `ZANCDispatcherModify` để lưu đầy đủ nội dung tin nhắn đến làm nguồn thay thế cho `\"X tin nhắn mới\"`.",
           "useSpacing": true
         },
         {
