@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.5",
+          "title": "A-ZunrinAIO 1.3.6",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.5"
+          "text": "1.3.6"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.5)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.6)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.6 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để lỗi trục Y WeatherLS chui xuống & đè vào Bubble Apps + Dọn gọn menu**:\n- Thêm `ZACoverSheetOriginY` tính tọa độ thật của `SBFLockScreenDateView` (`~96pt`) và `ZALatestBAView` bên trong trang CoverSheet, chuyển biên `minY`/`maxY` về đúng hệ tọa độ màn hình thật (`minY = 52.0 - dateOriginY`) để `anchorTop` mặc định không còn bị ép tụt xuống `+54pt` gây che/mất 2 dòng ngày & thời tiết dưới khung Bubble Apps.\n- Thêm chế độ **Tự cân bằng phía trên Bubble Apps** (`zaAvoidBubbleApps`, mặc định bật): tự động đẩy `maxY` lên trên mép trên Bubble Apps ít nhất `12pt` và tự gọi `setNeedsLayout` cho WeatherLS mỗi khi khung Bubble Apps đổi chiều cao/vị trí.\n- Xóa bỏ mục `\"Mở giao diện gốc WeatherLS\"` và công tắc `\"Bật tùy chỉnh nâng cao ZAIO\"` rườm rà trong `ZAWeatherLSPrefsController`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp `SwipeLeft` áp dụng TOÀN BỘ APP + An toàn Respring theo mẫu `ZAProfiler`**:\n- Biên dịch `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`) chỉ link `Foundation` + `CoreFoundation` (0 link `UIKit`/`QuartzCore`, constructor chỉ kiểm tra C thuần + `dispatch_async(dispatch_get_main_queue())`), cho phép dùng `com.apple.UIKit` an toàn 100% khi Respring như `ZAIO_Profiler.dylib`.\n- Hỗ trợ back 4 tầng cho toàn bộ app: `UINavigationController`, custom navigation controller (`Telegram`, `Facebook`, `TikTok`...), `WKWebView.goBack`, modal dismiss & tìm nút Back góc trên-trái.\n- **Thêm Bàn phím tối OLED (Đen tuyền `#000000`) ngay tại mục `Hệ Thống` (Màn hình chính ZAIO)**:\n- Thêm công tắc ON/OFF `Bàn phím tối OLED (Đen tuyền)` (`OLEDKeyboardEnabled`, bật mặc định) ở ngay mục `Hệ Thống` và trong `Bàn phím (Laban Key & Emoji)`.\n- Ép nền `UIKBBackdropView`, `UIKeyboardDockView` (thanh DockX), `UIInputSetHostView`, `TUISystemInputAssistantView` (thanh gợi ý) và keyboard extension (`LabanKey`) sang đen tuyền `#000000` thay vì màu xám.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.94 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Gỡ triệt để `com.apple.UIKit` khỏi `ZAIO_SwipeDual.plist`, hết 100% đơ Respring**:\n- Đổi `ZAIO_SwipeDual.plist` sang Whitelist Bundle IDs cụ thể (34 app hệ thống người dùng & App Store như Safari, Settings, ZAIO, Sileo, Messenger, Facebook, X, TikTok, Instagram, Threads, YouTube, Telegram, Zalo, Reddit, Discord, Spotify, Filza...), tuyệt đối không tiêm vào `SpringBoard` / system UIKit daemons / Shopee.\n- Mở rộng `ZASwipeDualInit` cho phép thêm `/Applications/` & `/var/jb/Applications/` (trừ `.appex/`, `SpringBoard`, `backboardd`) để vuốt cả 2 chiều chạy được cả trên Safari, Settings, Sileo và mọi app đã whitelist.",
           "useSpacing": true
         },
         {
