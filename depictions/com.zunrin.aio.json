@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.76",
+          "title": "A-ZunrinAIO 1.2.77",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.76"
+          "text": "1.2.77"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.76)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.77)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.77 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tự viết lại `Immortalizer` (`SpamGuard.m` + `ZAImmortalSnap.dylib`)**:\n- Loại bỏ `Immortalizer.dylib` gốc khỏi gói cài đặt, thay bằng `ZAImmortalizerSyncKeepAliveAssertions()` dùng `BKSProcessAssertion` trực tiếp trong SpringBoard để giữ tiến trình chạy nền mà không chặn hệ thống cập nhật snapshot switcher.\n- **Hoàn thiện `ZSSuite` & `ZMSen` trên Messenger**:\n- Scrub toàn bộ nhãn `BVN` / `Social Suite` -> `Zunrin` / `ZSSuite` ngay cả trên banner góc trái dưới và mọi controller con của `SocialSuite`.\n- Hiển thị nút **`ZMSen`** ngay khi mở Messenger và mở đầy đủ toàn bộ ~25 công tắc của `ZSSuite -> ZMSen (Messenger)` (bao gồm `SocialSubtitleSwitchCell`).\n- **Tích hợp đầy đủ `Zunrin TikTok++ 1.2.83` (`ZSSuiteTikTok.dylib`) vào `ZSSuite`**:\n- Đóng gói `TikTokPlusPlus.dylib` (`1.2.83`) thành `ZSSuiteTikTok.dylib` trong `ZSSuite` (không xung đột file với gói `Zunrin TikTok++` riêng trên repo).\n- **Gia cố `X` (`com.atebits.Tweetie2`)**:\n- Mở rộng hook cho cả `UIControl` custom button, bắt tap chuẩn vào nút Download video (`tag 99513`), và chặn `UIPanGestureRecognizer` lỡ tay vuốt thoát video khi đang kéo thanh Progress Bar.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tích hợp `Flow cho Messenger` (`vn.bvn.flow` v1.0) vào mục `TWEAK` của ZAIO**: đóng gói `Flow.dylib`, `Flow.plist`, `Flow.bundle`, giữ nguyên 100% dữ liệu cấu hình cũ bên trong app Messenger và thêm nút truy cập nhanh trong ZAIO.\n- **Nâng cấp `Tải xuống file DEB` trên Sileo**: thêm phản hồi rung tức thì + pill trạng thái tiến trình (`Đang tìm & tải...` / `Đang trích xuất...`), hook `NSURLSession` bắt link `.deb` khi Sileo tải về và báo rõ ngay ở lần bấm đầu tiên nếu gói chưa cài.\n- **Cải tiến `Immortalizer` chụp ảnh gần nhất trước khi mở Đa nhiệm**: đọc đủ prefs cả `/var/mobile` lẫn `/var/jb/var/mobile`, cấu hình đủ `FBSceneSnapshotContext` (`frame`, `scale`, `opaque`), lưu `XBApplicationSnapshot` qua `saveSnapshotForSceneHandle:context:completion:` khi rời app và đặt `zPosition = 999` trên thẻ đa nhiệm.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.65 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm lỗi `Immortalizer` rơi về splash đen trên App Switcher khi chuyển sang app khác (như Facebook/Safari) rồi mới mở Đa nhiệm**:\n- Chụp trực tiếp GPU framebuffer bằng `UICreateScreenImage` (qua `dlsym`, scale 1x cực nhẹ) **ngay trước khi transition thu nhỏ app đang bật Immortalizer** (`fromMode == 3`), giúp bắt được 100% khung hình thật của các app dùng Metal/Video như TikTok và giữ nguyên ảnh live khi mở Đa nhiệm từ bất kỳ app nào khác (0 timer nền, không hao pin).",
           "useSpacing": true
         },
         {
