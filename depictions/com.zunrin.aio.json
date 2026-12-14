@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.96",
+          "title": "A-ZunrinAIO 1.2.97",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.96"
+          "text": "1.2.97"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.96)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.97)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.97 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix crash Messenger (`ZAIO_SwipeDual.dylib`)**:\n- Xóa `objc_copyClassList` (vốn kích hoạt `realizeAllClasses()` làm lỗi `LightSpeedCore` trong Messenger `570.0.0`), thay bằng truy vấn trực tiếp `NSClassFromString(@\"DXCollectionView\")` và `NSClassFromString(@\"DXHelper\")`.\n- **Đặt `Bàn phím tối OLED (Đen tuyền)` vào đúng đề mục con `Màn hình chính`**:\n- Chuyển công tắc `OLEDKeyboardEnabled` từ ngoài sảnh chính vào bên trong mục `Hệ Thống -> Màn hình chính` (`HS_FakeX.plist`) theo đúng cấu trúc yêu cầu.\n- **Nâng cấp `Dữ liệu phân tích++` phát hiện Kẹt / Đơ màn hình Respring**:\n- Thêm cơ chế `bootCompleted` sentinel cho `SpringBoard` (nếu lần respring/jailbreak trước không hoàn tất sau 12s sẽ tự động ghi sự kiện `Kẹt / Đơ màn hình Respring` kèm các dylib mới sửa gần thời điểm đó) và nhận diện thêm log `stacks+SpringBoard` / `watchdogd-`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Đồng bộ 2 chiều `ZSSuite ↔ TikTok (ZTTok++)` qua `SpringBoard` (vượt sandbox `Preferences.app`)**:\n- Trước đó `Preferences.app` không có quyền đọc trực tiếp container của app TikTok nên không lấy được trạng thái ON/OFF thật từ TikTok. Giờ `SpringBoard` (unsandboxed) đảm nhận đọc gộp `Preferences-v4.plist` + `<bundleID>.plist` qua `SBApplicationController` mỗi khi TikTok mở/ẩn hoặc khi `ZSSuite` gửi `sync_request`, rồi cập nhật thẳng vào `com.zunrin.aio.zttok.plist` và ghi ngược vào sandbox TikTok khi gạt công tắc ở `ZSSuite`.\n- Gom toàn bộ công tắc `ZTTok++` trong `ZSSuite -> TikTok (ZTTok++)` về đúng **9 nhóm chuẩn** y hệt menu bên trong app TikTok (`Video & Bảng tin`, `Live`, `Tin nhắn`, `Story & Bình luận`, `Hồ sơ & Quyền riêng tư`, `Giao diện & Phông chữ`, `Đăng tải & Khu vực`, `Xác nhận & Tiện ích`, `Hiển thị hồ sơ cục bộ`).\n- **Fix Shopee (`com.beeasy.shopee.vn`)**:\n- Bỏ 3 hook `_dyld_image_count` / `_dyld_get_image_header` / `_dyld_get_image_vmaddr_slide` làm lệch index dyld của WebKit/RN tab \"Tôi\", giữ `hook_dyld_get_image_name` thay tên dylib tweak, và không khởi chạy `ZAProfiler` từ `ZAIO_HideJail` bên trong Shopee.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.85 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix tận gốc đồng bộ `ZTTok++` trong `ZSSuite` (nhận đúng công tắc đang bật bên trong TikTok)**:\n- Phát hiện `SocialSuiteBaseListController` override `readPreferenceValue:` / `setPreferenceValue:specifier:` (bỏ qua hook trên `PSListController`), nên các công tắc `com.zunrin.aio.zttok` (cũng như `com.zunrin.aio.x` và `com.zunrin.aio.flow`) trước đó bị đọc nhầm sang domain `com.bvn.socialsuite`.\n- Hook trực tiếp `SocialSuiteBaseListController` (`ZASocialReadPref` / `ZASocialSetPref`) và chuyển sang `ZAContainerPathForBundleID` (ưu tiên `com.ss.iphone.ugc.Ame`, có `MCMAppDataContainer` + fallback scan `/var/mobile/Containers/Data/Application/`), đọc gộp cả `Preferences-v4.plist` (Core) + `backup.plist` + `<bid>.plist` (`NSUserDefaults`), đồng thời ghi thẳng ngược lại `Preferences-v4.plist` khi gạt switch trong `ZSSuite`.\n- **Fix tận gốc Shopee trắng tab \"Tôi\" khi Jailbreak**:\n- Loại bỏ `com.apple.UIKit` khỏi `Misaki.plist` (vốn inject `Misaki.dylib` vào Shopee và hook `UITabBar` / `UINavigationBar` / `UIScrollView`).\n- Khôi phục đầy đủ 4 hook `_dyld_*` (`count`, `name`, `header`, `slide`) trong `ZAHideJail.m` kèm `ZAIsAnyCallerFromTweak`.\n- **Nâng cấp chẩn đoán sâu cho cảnh báo thiếu file (như `AppList.plist`) trong `Dữ liệu phân tích++`**:\n- Phân tích sâu đường dẫn `.plist`/`.dylib`, gói sở hữu trong `dpkg/info/*.list`, `Filter Bundles/Executables`, và nhận diện riêng trường hợp `AppList.plist` thừa vô hại khi máy đã dùng `AltList`/`libapplist`.",
           "useSpacing": true
         },
         {
