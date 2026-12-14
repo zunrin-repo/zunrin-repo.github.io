@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.6",
+          "title": "A-ZunrinAIO 1.3.7",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.6"
+          "text": "1.3.7"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.6)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.7)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.7 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Backup 2 bản hiện tại lên repo (`repo/debs/`)**:\n- `com.zunrin.aio.backup_1.3.6_iphoneos-arm64.deb` (`A-ZunrinAIO (Backup) 1.3.6`) & `com.zunrin.tiktokplusplus.backup_1.2.83_iphoneos-arm64.deb` (`Zunrin Tiktok++ (Backup) 1.2.83`).\n- **Fix lỗi mảng đen bàn phím che nửa dưới app khác & sửa nút Globe DockX (`ZAIO_SwipeDual.dylib`)**:\n- Xóa hoàn toàn hook `UIInputSetHostView` (`ZAKBHostLayout`) và chặn tô đen `UIInputSetHostView`/`UIInputSetContainerView`/`UIWindow` cùng mọi view đang ẩn (`isHidden` hoặc `alpha < 0.05`) để chuyển sang app khác không bao giờ bị kẹt mảng đen bàn phím.\n- Làm sạch `ZADockXGlobeAction` chỉ gọi duy nhất 1 API đổi bàn phím chuẩn (`setKeyboardInputModeFromSwitcher:` hoặc `setInputMode:userInitiated:`), tránh xung đột chuyển chế độ.\n- **Nâng cấp giữ chiều cao Emoji bằng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Hỗ trợ delta có dấu 2 chiều `[-90, +120]` (`ZA_EmojiExtraDeltaSet`), bỏ fallback đoán mò `+32pt`, bổ sung 2 hook `UIKeyboard` (`sizeForInterfaceOrientation:` & `sizeForInterfaceOrientation:ignoreInputView:`) và `invalidateIntrinsicContentSize` để cân khớp 1:1 theo máy thật.\n- **Cải tiến `zunrin-helper` Font Snowboard trong mục `Sileo`**:\n- Mở rộng thêm `ShareSheetExtension`, `Sharing.AirDrop`, `MobileSlideShow` (tránh thêm `com.apple.UIKit` vào plist `sb.plist`), dọn thêm cache `CoreText`/`UIStatusBar` và tách `killall -9` từng tiến trình một.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để Safe Mode (gỡ `com.apple.UIKit`) & tự động phủ 100% app qua `postinst`**:\n- Chuyển `ZAIO_SwipeDual.plist` về Whitelist Bundle IDs (60+ app phổ biến & hệ thống an toàn, tuyệt đối không dùng `com.apple.UIKit` gây Safe Mode khi Respring).\n- Thêm cờ `--update-swipedual-plist` vào `ZunrinAIO` để trong `DEBIAN/postinst` tự động quét mọi ứng dụng đang cài trong `/var/containers/Bundle/Application/` (và extension `LabanKey` cho bàn phím OLED, trừ Shopee & HideJail) ghi vào `ZAIO_SwipeDual.plist` ngay khi Sileo cài xong.\n- **Fix nút `Globe` (Quả cầu) trên thanh `DockX` đổi qua lại 2 bàn phím (`Laban Key` ↔ `Emoji`)**:\n- Hook `UIKeyboardInputModeController.activeInputModes` lọc bỏ bàn phím iOS cơ bản khi bật `DisableBasicIOSKeyboard` (giữ bàn phím mặc định iOS khi nhập Mật khẩu/OTP nếu bật `AllowIOSKeyboardSecureOrPad`).\n- Hook trực tiếp `globeAction:` trên class `DX*` của `ADockX.dylib` để ép chuyển qua lại trực tiếp giữa `Laban Key` và `Emoji`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.95 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp `SwipeLeft` áp dụng TOÀN BỘ APP + An toàn Respring theo mẫu `ZAProfiler`**:\n- Biên dịch `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`) chỉ link `Foundation` + `CoreFoundation` (0 link `UIKit`/`QuartzCore`, constructor chỉ kiểm tra C thuần + `dispatch_async(dispatch_get_main_queue())`), cho phép dùng `com.apple.UIKit` an toàn 100% khi Respring như `ZAIO_Profiler.dylib`.\n- Hỗ trợ back 4 tầng cho toàn bộ app: `UINavigationController`, custom navigation controller (`Telegram`, `Facebook`, `TikTok`...), `WKWebView.goBack`, modal dismiss & tìm nút Back góc trên-trái.\n- **Thêm Bàn phím tối OLED (Đen tuyền `#000000`) ngay tại mục `Hệ Thống` (Màn hình chính ZAIO)**:\n- Thêm công tắc ON/OFF `Bàn phím tối OLED (Đen tuyền)` (`OLEDKeyboardEnabled`, bật mặc định) ở ngay mục `Hệ Thống` và trong `Bàn phím (Laban Key & Emoji)`.\n- Ép nền `UIKBBackdropView`, `UIKeyboardDockView` (thanh DockX), `UIInputSetHostView`, `TUISystemInputAssistantView` (thanh gợi ý) và keyboard extension (`LabanKey`) sang đen tuyền `#000000` thay vì màu xám.",
           "useSpacing": true
         },
         {
