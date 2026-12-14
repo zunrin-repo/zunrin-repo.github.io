@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.2",
+          "title": "A-ZunrinAIO 1.3.3",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.2"
+          "text": "1.3.3"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.2)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.3 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Khôi phục chỉnh kích thước & vị trí `WeatherLS` realtime an toàn tuyệt đối (không dùng `transform`, không vòng lặp `layoutSubviews`)**:\n- `ZAWeatherLSApplySafeOverrides` áp dụng đồng bộ trên `layoutSubviews` (`ZAWeatherLSLayoutSafe`) và `applyCurrentStyle` (`ZAWeatherLSApplyStyleHook`): giữ `wv.transform = Identity` và không đụng `iconIV.transform` (tránh xung đột animation scale của `WeatherLS` & phình bounds gây Jetsam).\n- Chỉnh cỡ chữ (`zaHourScale`, `zaDateScale`, `zaWeatherScale`) qua font + nới nhẹ `timeLbl.frame` khi dùng frame-based layout; chỉnh cỡ icon (`zaIconScale`) qua Width/Height constraint hoặc `iconIV.bounds`; chỉnh vị trí X/Y (`zaXRatio`, `zaYRatio`) qua `wv.frame.origin` (không đổi `size`, chỉ gán khi lệch > 1.5pt) kèm reset `xOffset = 0, yOffset = 0`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tích hợp nguyên bản `SwipeLeft` (`leftPan.dylib` + `leftPanPrefs.bundle`) ổn định như các tweak trước, hết hẳn đơ Respring**:\n- Xóa hoàn toàn `ZASwipeBack.m`/`ZASwipeBack.plist` (`ZAIO_SwipeBack.dylib`) vốn gắn `com.apple.UIKit` + gọi `NSBundle.mainBundle` trong constructor gây đơ Respring ở `1.2.91`.\n- Đóng gói nguyên bản `leftPan.dylib`, `leftPan.plist` và `leftPanPrefs.bundle` (từ `com.bvn.Swipelefttoback.rootless`), đăng ký `LeftPanRootListController` trong `ZAPSListDidSelect` (kèm `AltList` & `libroot`), giữ nguyên dữ liệu cấu hình `com.25mao.leftPanPrefs` cũ và giao diện tiếng Việt.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.91 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix đen màn khi Respring (`com.apple.UIKit` khỏi `ZAIO_ZunrinCore`)**:\n- Gỡ bỏ `com.apple.UIKit` (và 4 bundle TikTok cũ) khỏi `ZAIO_ZunrinCore.plist` (`resources/SpamGuard.plist`) để không tiêm dylib `2.1 MB` vào các system UIKit daemons/XPC services khi Respring.\n- **Tách `SwipeLeft (Vuốt 2 Chiều)` thành dylib siêu nhẹ riêng biệt (`ZAIO_SwipeBack.dylib`)**:\n- Biên dịch `src/ZASwipeBack.m` + `resources/ZASwipeBack.plist` thành `ZAIO_SwipeBack.dylib` riêng biệt: chỉ kích hoạt trong app người dùng (`/var/containers/Bundle/Application/...`, `/Applications/`, `/var/jb/Applications/`), bỏ qua `.appex`, `SpringBoard`, system daemons và app bật `HideJail` (như Shopee); hook `UINavigationController.viewDidAppear:` sau khi `UIApplicationDidFinishLaunchingNotification` và tìm nav lồng sâu qua `ZASwipeFindActiveNav`.",
           "useSpacing": true
         },
         {
