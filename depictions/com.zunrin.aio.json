@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.97",
+          "title": "A-ZunrinAIO 1.2.98",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.97"
+          "text": "1.2.98"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.97)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.98)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.98 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Làm phẳng các đề mục con trong ZAIO (`Màn hình chính`, `Màn hình khóa`, `Thư mục`, `Đa nhiệm`, `Trung tâm điều khiển`, `Thanh trạng thái`, `Thông báo`, ...)**:\n- Tự động trải thẳng các nhóm chức năng từ sub-plist vào màn hình chính của từng mục để bấm vào là thấy ngay toàn bộ nút gạt/thanh trượt không cần qua thêm tầng đề mục con.\n- **Thêm công cụ hỗ trợ Font Snowboard & Userspace Reboot vào mục `Sileo`**:\n- Bổ sung nút `Áp dụng triệt để Font Snowboard` (dọn cache Font/Icon `SnowBoard`, `UIKit`, `CoreText`, `IconServices`, chạy `uicache -a`, gửi thông báo reload và khởi động lại `fontd` + `iconservicesagent` + `Sharesheet` để bảng Chia sẻ / `Lưu vào Tệp` nhận đúng Font mới) và nút `Userspace Reboot`.\n- **Giữ chiều cao bàn phím Emoji bằng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Đặt ngay dưới `Bàn phím tối OLED (Đen tuyền)` trong `Màn hình chính` & `Bàn phím`; tự động ghi nhớ chiều cao Laban Key và giữ `UIInputSetHostView` ở mức tương ứng khi chuyển sang Emoji để khung chat không bị tụt xuống (chỉ chạy trong app user, an toàn 0% Safe Mode).\n- **Đổi tên `SwipeLeft` thành `SwipeLeftRight` & hoàn thiện Tiếng Việt + Respring**:\n- Chuyển sang `SwipeLeftRight.plist` 100% Tiếng Việt (`Cả 2 chiều`, `Chỉ Trái → Phải`, `Chỉ Phải → Trái`, `Danh sách đen/trắng`, `ZAHJAppPickerController`, độ nhạy, rung Haptic, nút `Áp dụng & Respring ngay`).\n- Nâng cấp `ZASwipeDual.m` nhận đồng thời với gesture app khác và hỗ trợ bấm nút Back dạng `UIView`/`UITapGestureRecognizer` góc trên trái.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Giao diện `ZAZTTokSettingsController` (9 nhóm chuẩn + badge `X/Y bật`) thay thế `SocialTikTokListController` trong `ZSSuite`**:\n- Thay vì để `SocialSubtitleSwitchCell` tự đọc nhầm `com.bvn.socialsuite.plist`, khi bấm `TikTok (ZTTok++)` trong `ZSSuite`, hệ thống mở `ZAZTTokSettingsController` hiển thị đúng 9 nhóm giống menu trong app TikTok kèm nút **Đồng bộ** và số công tắc đang bật (`X/Y bật`).\n- Sửa lỗi logic `sharedMtime` trong `SpringBoard`: `ZASyncZTTokFromSandboxToShared` chỉ ghi file từ `SpringBoard` (unsandboxed), lắng nghe `com.bvn.tiktokplusplus.standalone.v4/ReloadPrefs` từ TikTok để đẩy ngược lên `ZSSuite`, và bắn lại `ReloadPrefs` khi gạt từ `ZSSuite` để `TikTokPlusPlusCore` áp dụng ngay.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.86 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Đồng bộ 2 chiều `ZSSuite ↔ TikTok (ZTTok++)` qua `SpringBoard` (vượt sandbox `Preferences.app`)**:\n- Trước đó `Preferences.app` không có quyền đọc trực tiếp container của app TikTok nên không lấy được trạng thái ON/OFF thật từ TikTok. Giờ `SpringBoard` (unsandboxed) đảm nhận đọc gộp `Preferences-v4.plist` + `<bundleID>.plist` qua `SBApplicationController` mỗi khi TikTok mở/ẩn hoặc khi `ZSSuite` gửi `sync_request`, rồi cập nhật thẳng vào `com.zunrin.aio.zttok.plist` và ghi ngược vào sandbox TikTok khi gạt công tắc ở `ZSSuite`.\n- Gom toàn bộ công tắc `ZTTok++` trong `ZSSuite -> TikTok (ZTTok++)` về đúng **9 nhóm chuẩn** y hệt menu bên trong app TikTok (`Video & Bảng tin`, `Live`, `Tin nhắn`, `Story & Bình luận`, `Hồ sơ & Quyền riêng tư`, `Giao diện & Phông chữ`, `Đăng tải & Khu vực`, `Xác nhận & Tiện ích`, `Hiển thị hồ sơ cục bộ`).\n- **Fix Shopee (`com.beeasy.shopee.vn`)**:\n- Bỏ 3 hook `_dyld_image_count` / `_dyld_get_image_header` / `_dyld_get_image_vmaddr_slide` làm lệch index dyld của WebKit/RN tab \"Tôi\", giữ `hook_dyld_get_image_name` thay tên dylib tweak, và không khởi chạy `ZAProfiler` từ `ZAIO_HideJail` bên trong Shopee.",
           "useSpacing": true
         },
         {
