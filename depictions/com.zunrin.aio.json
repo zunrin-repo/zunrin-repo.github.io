@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.87",
+          "title": "A-ZunrinAIO 1.2.88",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.87"
+          "text": "1.2.88"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.87)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.88)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.88 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Giao diện `ZAZTTokSettingsController` chuẩn dark card `Zunrin TikTok++` & Single Source of Truth `com.zunrin.aio.zttok.plist`**:\n- Thiết kế lại toàn bộ `ZAZTTokSettingsController` và `ZAZTTokGroupController` trong `ZSSuite` theo phong cách dark card (`#0B0B0F` / `#16161C`, icon gradient bo góc `36x36`, mô tả nhóm, badge `X/Y bật` dạng pill) giống menu gốc trong TikTok.\n- Cập nhật `TikTokPlusPlus.dylib` (`tpp_zssuiteSharedDict`) đọc trực tiếp `/var/jb/var/mobile/Library/Preferences/com.zunrin.aio.zttok.plist` làm nguồn ưu tiên #1 (giống `SocialSuite` gốc), bảo đảm mọi nút gạt trong `ZSSuite -> TikTok` áp dụng đồng bộ vào TikTok.\n- **Tích hợp & nâng cấp `SwipeLeft` (Vuốt 2 Chiều Back Mọi App)**:\n- Đóng gói `leftPan.dylib` + `leftPan.plist` + `leftPanPrefs.bundle` vào `ZAIO` và thêm mục **SwipeLeft (Vuốt 2 Chiều)** vào phần `Tweak`.\n- Bổ sung `ZASwipeBackInstallHooks` hỗ trợ vuốt cả cạnh trái lẫn cạnh phải (+ tùy chọn vuốt giữa màn hình & rung Haptic) tác động sâu vào `UINavigationController` (kể cả khi ẩn navbar), `WKWebView.goBack`, và modal controller.\n- **Messenger (`ZMSen`)**:\n- Dịch nút `ZMSen` gọn sang mép phải (`w=48`, `x=ctrl.width-w+6`, `font=13pt`) tách xa hẳn nút Compose (`Tạo tin nhắn mới`).\n- Nâng cấp `ZAMsgScanUnreadSQLiteSnippets` quét thêm SQLite database nội bộ của Messenger (read-only) song song với `UNUserNotificationCenter` và hiển thị báo cáo chi tiết hội thoại đã quét được khi bấm nút quét.\n- **Fix `X` (`com.atebits.Tweetie2`)**:\n- Đồng bộ `com.bvn.socialsuite.x.plist` vào `NSUserDefaults` (`ZAXSyncSocialXToUserDefaults`), mở rộng nhận diện player (`TAVPlayer`, `T1Video`, `AVSampleBufferDisplayLayer`) và kích hoạt hook `UIPanGestureRecognizer.touchesBegan:withEvent:` (`ZAXPanTouchesBegan`) cho thanh Progress Bar.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tự viết lại `Immortalizer` (`SpamGuard.m` + `ZAImmortalSnap.dylib`)**:\n- Loại bỏ `Immortalizer.dylib` gốc khỏi gói cài đặt, thay bằng `ZAImmortalizerSyncKeepAliveAssertions()` dùng `BKSProcessAssertion` trực tiếp trong SpringBoard để giữ tiến trình chạy nền mà không chặn hệ thống cập nhật snapshot switcher.\n- **Hoàn thiện `ZSSuite` & `ZMSen` trên Messenger**:\n- Scrub toàn bộ nhãn `BVN` / `Social Suite` -> `Zunrin` / `ZSSuite` ngay cả trên banner góc trái dưới và mọi controller con của `SocialSuite`.\n- Hiển thị nút **`ZMSen`** ngay khi mở Messenger và mở đầy đủ toàn bộ ~25 công tắc của `ZSSuite -> ZMSen (Messenger)` (bao gồm `SocialSubtitleSwitchCell`).\n- **Tích hợp đầy đủ `Zunrin TikTok++ 1.2.83` (`ZSSuiteTikTok.dylib`) vào `ZSSuite`**:\n- Đóng gói `TikTokPlusPlus.dylib` (`1.2.83`) thành `ZSSuiteTikTok.dylib` trong `ZSSuite` (không xung đột file với gói `Zunrin TikTok++` riêng trên repo).\n- **Gia cố `X` (`com.atebits.Tweetie2`)**:\n- Mở rộng hook cho cả `UIControl` custom button, bắt tap chuẩn vào nút Download video (`tag 99513`), và chặn `UIPanGestureRecognizer` lỡ tay vuốt thoát video khi đang kéo thanh Progress Bar.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.76 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Đổi tên `Social Suite` -> `ZSSuite` & loại bỏ hoàn toàn nhãn `BVN`**:\n- Gỡ bỏ `Bật 120HZ`, `Hiển thị Server FPS`, `Giả mạo vị trí`, 2 mục `THÔNG TIN`, và `Safari` (`SocialHighFPS`, `SocialLocationFaker`, `SocialSafari`, `SocialSafariSpringBoard`).\n- Đổi nút góc phải trên Messenger thành **`ZMSen`** và mở thẳng menu **`ZMSen`** (`ZAZMSenSettingsController` đồng bộ 2 chiều với `ZSSuite -> ZMSen (Messenger)`).\n- Thêm mục đồng bộ **`TikTok (ZTTok)`** trong `ZSSuite`.\n- Bổ sung 3 tính năng mới cho **`X` (`com.atebits.Tweetie2`)** (`ZAXInstallHooks`): `Ẩn nút đăng lại (Repost)`, `Đổi nút đăng lại trên video thành Download`, và `Tối ưu thanh Progress Bar video` chống văng video.\n- **Fix dứt điểm crash `ZAIO_Profiler.dylib` trên `TrollDecrypt` (`ZAProfilerCore.h`)**: kiểm tra `stat()` bằng pure C trước khi chạm bất kỳ Objective-C / Foundation (`NSPathStore2`) nào.\n- **Gia cố `Immortalizer` trên `SBAppSwitcherReusableSnapshotView`**: hook thêm `didAddSubview:` + `zPosition = 9999` để giữ ảnh live luôn nổi trên cùng.",
           "useSpacing": true
         },
         {
