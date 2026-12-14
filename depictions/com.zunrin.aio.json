@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.99",
+          "title": "A-ZunrinAIO 1.3.0",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.99"
+          "text": "1.3.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.99)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.0)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.0 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Chống lặp Safe Mode không thoát được (`BVNVideoWall.dylib` ↔ `GraphitePlugin.dylib`)**:\n- Qua phân tích `SpringBoard-2026-12-14-203450.ips` và `202919.ips`: `BVNVideoWall.dylib` gọi `-[SpringBoard isShowingHomescreen]` trong lúc `+[SBMainSwitcherViewController sharedInstance]` đang chạy `dispatch_once`, gây đệ quy deadlock `_dispatch_once_wait` (`EXC_BREAKPOINT / SIGTRAP`).\n- Bổ sung `ZAInstallSBDeadlockGuardEarly()` hook sớm ngay trong `__attribute__((constructor))` của `SpringBoard` cho `+[SBMainSwitcherViewController sharedInstance]` và `-[SpringBoard isShowingHomescreen]` với biến bảo vệ độ sâu khởi tạo `gZASBMainSwitcherInitDepth` để ngắt vòng đệ quy khi khởi tạo.\n- **Sửa lỗi spam hàng loạt dòng `respring_stuck` trong `Dữ liệu phân tích++`**:\n- Bọc `ZACheckSpringBoardBootEvent` bằng `dispatch_once` và kiểm tra crash `.ips` / `intentional_respring` trước khi ghi nhận `respring_stuck` (chỉ ghi 1 lần khi thực sự kẹt boot không có `.ips`).\n- **Mở rộng `zunrin-helper` cho `AAAASnowBoardFontsSB.plist`**:\n- Bổ sung `ShareUI` và `SharingViewService` vào danh sách process/executable được mở rộng & làm mới trong `--fix-snowboard-fonts`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix `SwipeLeft` đen màn trong ZAIO, tự gỡ bản cũ ở Sileo & chạy mọi app**:\n- Đăng ký `ZASwipeBackSettingsController` vào `ZAPSListDidSelect` (hết lỗi đen thui khi bấm `SwipeLeft` trong ZAIO).\n- Bổ sung `com.bvn.swipelefttoback.rootless`, `com.bvn.swipelefttoback`, `com.25mao.leftpanprefs`, `com.25mao.leftpan` vào `Replaces`/`Conflicts` để Sileo tự động gỡ tweak `SwipeLeft` cũ khi nâng cấp.\n- Thêm `com.apple.UIKit` vào `SpamGuard.plist` nhưng cô lập chỉ chạy `ZASwipeBackInstallHooks` trên các app ngoài, không chạm vào hook khác.\n- **Tách `ZTTok++` khỏi `ZSSuite` để dùng riêng độc lập**:\n- Xóa mục `TikTok` khỏi `ZSSuite` và bỏ nhúng `TikTokPlusPlus` khỏi `ZAIO` (cũng bỏ `com.zunrin.tiktokplusplus` khỏi `Replaces`/`Conflicts`) để dùng `Zunrin TikTok++` riêng trên repo ổn định như trước.\n- **Messenger (`ZMSen`) & `X`**:\n- Mở `clipsToBounds = NO` và dịch nút `ZMSen` sang phải `8pt`, tách hẳn nút Compose.\n- Chia sẻ cache tin nhắn từ `Senri` (`com.zunrin.aio.senri_snippets.plist`) cho nút **Quét nội dung tin chưa đọc (ẩn danh)** bên trong Messenger.\n- Hook thêm `TFNButton` / `T1StatusInlineActionButton` trong `X` (`com.atebits.Tweetie2`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.88 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Giao diện `ZAZTTokSettingsController` chuẩn dark card `Zunrin TikTok++` & Single Source of Truth `com.zunrin.aio.zttok.plist`**:\n- Thiết kế lại toàn bộ `ZAZTTokSettingsController` và `ZAZTTokGroupController` trong `ZSSuite` theo phong cách dark card (`#0B0B0F` / `#16161C`, icon gradient bo góc `36x36`, mô tả nhóm, badge `X/Y bật` dạng pill) giống menu gốc trong TikTok.\n- Cập nhật `TikTokPlusPlus.dylib` (`tpp_zssuiteSharedDict`) đọc trực tiếp `/var/jb/var/mobile/Library/Preferences/com.zunrin.aio.zttok.plist` làm nguồn ưu tiên #1 (giống `SocialSuite` gốc), bảo đảm mọi nút gạt trong `ZSSuite -> TikTok` áp dụng đồng bộ vào TikTok.\n- **Tích hợp & nâng cấp `SwipeLeft` (Vuốt 2 Chiều Back Mọi App)**:\n- Đóng gói `leftPan.dylib` + `leftPan.plist` + `leftPanPrefs.bundle` vào `ZAIO` và thêm mục **SwipeLeft (Vuốt 2 Chiều)** vào phần `Tweak`.\n- Bổ sung `ZASwipeBackInstallHooks` hỗ trợ vuốt cả cạnh trái lẫn cạnh phải (+ tùy chọn vuốt giữa màn hình & rung Haptic) tác động sâu vào `UINavigationController` (kể cả khi ẩn navbar), `WKWebView.goBack`, và modal controller.\n- **Messenger (`ZMSen`)**:\n- Dịch nút `ZMSen` gọn sang mép phải (`w=48`, `x=ctrl.width-w+6`, `font=13pt`) tách xa hẳn nút Compose (`Tạo tin nhắn mới`).\n- Nâng cấp `ZAMsgScanUnreadSQLiteSnippets` quét thêm SQLite database nội bộ của Messenger (read-only) song song với `UNUserNotificationCenter` và hiển thị báo cáo chi tiết hội thoại đã quét được khi bấm nút quét.\n- **Fix `X` (`com.atebits.Tweetie2`)**:\n- Đồng bộ `com.bvn.socialsuite.x.plist` vào `NSUserDefaults` (`ZAXSyncSocialXToUserDefaults`), mở rộng nhận diện player (`TAVPlayer`, `T1Video`, `AVSampleBufferDisplayLayer`) và kích hoạt hook `UIPanGestureRecognizer.touchesBegan:withEvent:` (`ZAXPanTouchesBegan`) cho thanh Progress Bar.",
           "useSpacing": true
         },
         {
