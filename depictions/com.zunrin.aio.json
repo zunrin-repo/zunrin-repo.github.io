@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.82",
+          "title": "A-ZunrinAIO 1.2.83",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.82"
+          "text": "1.2.83"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.82)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.83)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.83 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix xung đột Shopee + Crane trong `ZAHideJail.m` (`ZAIO_HideJail.dylib`)**:\n- Thêm `ZAIsAnyCallerFromTweak()` kiểm tra stack frame (`backtrace`) khi đường dẫn chạm `/var/jb` hay `Crane`, cho phép `Crane.dylib` / `CraneSupport.dylib` đọc ghi file/thuộc tính/thư mục bình thường bên trong Shopee mà không bị `HideJail++` chặn nhầm, đồng thời vẫn ẩn hoàn toàn dấu vết jailbreak khỏi code Shopee.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm `Immortalizer` cập nhật ảnh xem trước liên tục khi app ở foreground (`ZAImmortalSnap.m`)** + **Phối hợp `Senri` ép nhận đầy đủ thông báo**:\n- Chụp ảnh nền nhẹ mỗi `1.4s` (`scale = 0.5`) **chỉ khi app đang Active** (tự dừng hoàn toàn khi rời app -> 0% tốn pin nền), đảm bảo lúc vuốt mở Đa nhiệm luôn có khung hình mới nhất.\n- Phối hợp `Senri` (`ZAShouldForceNotifForImmortalApp`): mọi app đang bật trong `Immortalizer` (như `Messenger`) được ép bật `effDest = 14`, `alwaysLS = YES`, đánh thức màn hình & bỏ qua ức chế foreground của `SpringBoard` để không bao giờ bị mất hay trễ thông báo.\n- **Nâng cấp trình đọc Ghi chú (`ZANoteViewerViewController`)**: chạm vào Ghi chú phía trên avatar mở màn hình đọc nền đen OLED (chống nhảy vào chat), hỗ trợ vuốt dọc xuống để đóng nhanh và nút `Mở đoạn chat`.\n- **Quét động SQLite cục bộ Messenger (`ZAMsgScanUnreadSQLiteSnippets`)**: quét tự động cả App Sandbox lẫn App Group `group.com.facebook.Messenger` theo schema bảng/cột động và tự làm mới nhãn `\"X tin nhắn mới\"` ngay trên Inbox mà không gửi Đã xem.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.71 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp chụp ảnh `Immortalizer` trước khi vuốt mở Đa nhiệm (`ZAImmortalSnap.m`)**:\n- Bắt cú chạm ở cạnh dưới màn hình (`pt.y > sh - 65pt`) và 1.5s sau khi mở app để lưu sẵn `za_imm_snap.jpg` trước khi animation Đa nhiệm bắt đầu, đồng thời tra `dataContainerURL` qua cả `SBApplicationController` lẫn `LSApplicationProxy` trong `SpringBoard`.\n- **Thiết kế lại nút `Flow` tối giản & đồng bộ UI Messenger**: bỏ viền/nền hộp, dùng chữ `Flow` (`15.5pt Semibold`, `UIColor.labelColor`) ngang hàng gọn đẹp với nút Soạn tin nhắn.\n- **Hỗ trợ vuốt dọc từ trên xuống để đóng nhanh màn hình xem Ghi chú (`Notes`)** trong Messenger (`dy > 75pt`).\n- **Thêm nút `Quét nội dung tin chưa đọc (ẩn danh)`** trong `Flow (Messenger)` của ZAIO: mở các DB SQLite cục bộ của Messenger ở chế độ chỉ đọc (`SQLITE_OPEN_READONLY`) để nạp tin nhắn gần nhất thay thế cho `\"X tin nhắn mới\"` mà tuyệt đối không gửi Đã xem.",
           "useSpacing": true
         },
         {
