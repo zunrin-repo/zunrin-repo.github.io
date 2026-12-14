@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.92",
+          "title": "A-ZunrinAIO 1.2.93",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.92"
+          "text": "1.2.93"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.92)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.93)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.93 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp `SwipeLeft` hỗ trợ vuốt cả 2 chiều (trái ↔ phải) mọi app nhưng tuyệt đối an toàn Respring (`ZAIO_SwipeDual.dylib`)**:\n- Giữ nguyên bộ `leftPan.dylib` + `leftPanPrefs.bundle` từ `1.2.92` và bổ sung `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`).\n- Lọc C thuần `_NSGetExecutablePath` ngay đầu constructor (chỉ chạy trong `/var/containers/Bundle/Application/...`, bỏ qua mọi tiến trình hệ thống/daemon/`.appex/` lúc Respring); đọc trực tiếp cấu hình `com.25mao.leftPanPrefs` (Blacklist/Whitelist, độ nhạy, Haptic) và `HideJail`.\n- Hỗ trợ vuốt cạnh trái → phải & cạnh phải → trái qua `ZASwipeDualFindActiveNav` (duyệt sâu navigation lồng nhau, nhận đồng thời `UIScrollView`, `WKWebView.goBack`, modal dismiss, chống pop đúp với `leftPan`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Dữ liệu phân tích++**:\n- Tab đầu (`Phân tích++`) tự động hiển thị cảnh báo `[Lỗi Tweak / Daemon]` ở trên cùng **chỉ khi phát hiện có lỗi thật** (như `CraneSupport.dylib` chưa nạp vào `apsd` cần `ldrestart`, hoặc tweak có `.plist` mà thiếu `.dylib`).\n- Sửa lỗi hiển thị nghi phạm dài ngoằng (`A ↔ B ↔ C...` tới 9-16 dylib): giới hạn tối đa 3 dylib gần frame crash nhất.\n- **ZTTok++ trong `ZSSuite`**:\n- Bổ sung thêm các công tắc còn thiếu (`Ngày đăng & số tim lưới Hồ sơ`, `Hiện/Đổi quốc gia`, `Luôn hiện Progress Bar`, `Xác nhận Like/Follow/Comment` -> tổng 50 công tắc).\n- Đồng bộ **2 chiều**: khi mở `TikTok (ZTTok++)` trong `ZSSuite`, tự động đọc file prefs trong sandbox TikTok (nếu mới hơn) để hiển thị đúng những chức năng đang bật bên trong menu ZTTok++ của TikTok; ngược lại khi gạt ở ZSSuite thì đẩy sang TikTok.\n- **Immortalizer**: tối ưu chu kỳ chụp ảnh ổn định lên `3.5s` để giảm tải pin/CPU.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.81 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZTTok++ có đầy đủ công tắt ngay trong `ZSSuite` -> `TikTok (ZTTok++)`**: plist sinh tự động từ nguồn ZTTok (nhãn + khóa thật), nhóm theo Bảng tin / Tìm kiếm / Shop / Hồ sơ / Bình luận & Copy / Vibetok. Giá trị ghi vào `com.zunrin.aio.zttok`, `SpamGuard.dylib` được nạp thêm vào TikTok (cầu nối `ZATikTokBridgeInstall`) để đẩy vào `NSUserDefaults` của TikTok khi mở/quay lại app hoặc nhận thông báo thay đổi.\n- **Immortalizer**: SpringBoard chụp ảnh \"ổn định\" mỗi 2 giây khi app Immortalizer đang ở trước và không chuyển cảnh; mở đa nhiệm dùng ảnh này thay vì chụp lúc app đang thu nhỏ (lỗi \"app lồng trong thẻ\").",
           "useSpacing": true
         },
         {
