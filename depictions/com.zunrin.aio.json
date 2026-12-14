@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.80",
+          "title": "A-ZunrinAIO 1.2.81",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.80"
+          "text": "1.2.81"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.80)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.81)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.81 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZTTok++ có đầy đủ công tắt ngay trong `ZSSuite` -> `TikTok (ZTTok++)`**: plist sinh tự động từ nguồn ZTTok (nhãn + khóa thật), nhóm theo Bảng tin / Tìm kiếm / Shop / Hồ sơ / Bình luận & Copy / Vibetok. Giá trị ghi vào `com.zunrin.aio.zttok`, `SpamGuard.dylib` được nạp thêm vào TikTok (cầu nối `ZATikTokBridgeInstall`) để đẩy vào `NSUserDefaults` của TikTok khi mở/quay lại app hoặc nhận thông báo thay đổi.\n- **Immortalizer**: SpringBoard chụp ảnh \"ổn định\" mỗi 2 giây khi app Immortalizer đang ở trước và không chuyển cảnh; mở đa nhiệm dùng ảnh này thay vì chụp lúc app đang thu nhỏ (lỗi \"app lồng trong thẻ\").",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm lỗi `ZAImmortalizerActiveBundleIDs()` trả rỗng khi bật Immortalizer bằng 3D Touch / Control Center**:\n- Đọc thêm khóa `ImmortalForegroundBundleIDs` từ `NSUserDefaults.standardUserDefaults` (`com.apple.springboard.plist` ở `/var/mobile` và `/var/jb/var/mobile`), giúp `SpringBoard` thực sự gửi lệnh `com.zunrin.aio.immortal.snapnow` tới app đang chạy và áp ảnh `za_imm_snap.jpg` lên thẻ Đa nhiệm.\n- **Tinh chỉnh nút `Flow` trong Messenger**:\n- Chặn mở chồng 2 lần bảng cài đặt (`flowBtn.userInteractionEnabled = NO` + debounce `0.55s` + kiểm tra nếu `SettingsViewController` / `ZAFlowSettingsController` đang mở thì bỏ qua).\n- Thiết kế lại pill `Flow` `44x26` đồng bộ màu xanh nhạt viền mảnh trên header Inbox.\n- **Bổ sung bắt thông báo Messenger từ `NCNotificationDispatcher`**:\n- Gọi `ZACacheMessengerSnippetFromNCRequest` trong `ZANCDispatcherPost` và `ZANCDispatcherModify` để lưu đầy đủ nội dung tin nhắn đến làm nguồn thay thế cho `\"X tin nhắn mới\"`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.69 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm `Immortalizer` chụp ảnh gần nhất qua Darwin Notification 2 chiều (`ZAImmortalSnap.dylib` ↔ `SpringBoard`)**:\n- `SpringBoard` bắn `com.zunrin.aio.immortal.snapnow` ngay khi vào/thoát Đa nhiệm -> app đang bật trong `Immortalizer` tự chụp `keyWindow` bằng `drawViewHierarchyInRect:` (fallback `layer renderInContext:`) lưu vào `<Caches>/za_imm_snap.jpg` và bắn `com.zunrin.aio.immortal.snapdone` để `SpringBoard` nạp ngay lên thẻ Đa nhiệm (không đọc prefs ngoài sandbox trong app, không phụ thuộc `UIApplicationWillResignActiveNotification`).\n- **Fix toàn diện `Flow (Messenger)` trong ZAIO & Messenger**:\n- Sửa lỗi nút `Flow` đè lên nút `X` đóng Ghi chú (`Notes`) gây kẹt màn hình: chỉ gắn nút `Flow` đúng trên thanh header Inbox (`messenger` / `Đoạn chat`) ở mép phải, gắn `UIButton` overlay + bắt chạm trực tiếp ở `UIWindow sendEvent:` để bấm ăn ngay 100%, và mặc định tắt `FlowFixNoteTap` để giữ nguyên trình xem Ghi chú gốc.\n- Đồng bộ 2 chiều giữa ZAIO và Messenger qua hook `MsngrUserDefaults` (`registerDefaults:`, `setBool:forKey:`, `setObject:forKey:` + quét `dictionaryRepresentation`) và `za_flow_live_state.plist`.\n- Hỗ trợ thay `\"X tin nhắn mới\"` bằng snippet tin nhắn từ cache thông báo trên cả `UILabel.setAttributedText:`, `ASTextNode.setAttributedText:` và `CATextLayer.setString:`.",
           "useSpacing": true
         },
         {
