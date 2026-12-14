@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.94",
+          "title": "A-ZunrinAIO 1.2.95",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.94"
+          "text": "1.2.95"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.94)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.95)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.95 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp `SwipeLeft` áp dụng TOÀN BỘ APP + An toàn Respring theo mẫu `ZAProfiler`**:\n- Biên dịch `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`) chỉ link `Foundation` + `CoreFoundation` (0 link `UIKit`/`QuartzCore`, constructor chỉ kiểm tra C thuần + `dispatch_async(dispatch_get_main_queue())`), cho phép dùng `com.apple.UIKit` an toàn 100% khi Respring như `ZAIO_Profiler.dylib`.\n- Hỗ trợ back 4 tầng cho toàn bộ app: `UINavigationController`, custom navigation controller (`Telegram`, `Facebook`, `TikTok`...), `WKWebView.goBack`, modal dismiss & tìm nút Back góc trên-trái.\n- **Thêm Bàn phím tối OLED (Đen tuyền `#000000`) ngay tại mục `Hệ Thống` (Màn hình chính ZAIO)**:\n- Thêm công tắc ON/OFF `Bàn phím tối OLED (Đen tuyền)` (`OLEDKeyboardEnabled`, bật mặc định) ở ngay mục `Hệ Thống` và trong `Bàn phím (Laban Key & Emoji)`.\n- Ép nền `UIKBBackdropView`, `UIKeyboardDockView` (thanh DockX), `UIInputSetHostView`, `TUISystemInputAssistantView` (thanh gợi ý) và keyboard extension (`LabanKey`) sang đen tuyền `#000000` thay vì màu xám.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix Shopee bị trắng tab \"Tôi\" khi có jailbreak (`ZAHideJail.m`)**:\n- Bỏ hook `_dyld_image_count` / `_dyld_get_image_header` / `_dyld_get_image_vmaddr_slide` (vốn làm lệch chỉ số index dyld khiến WebKit/RN trong tab \"Tôi\" Shopee không nạp được); chỉ giữ `hook_dyld_get_image_name` thay tên image jailbreak bằng đường dẫn hệ thống.\n- **ZTTok++ trong `ZSSuite` đủ ~96 công tắc & đồng bộ 2 chiều hoàn chỉnh**:\n- Bổ sung ~46 công tắc của `TikTokPlusPlusCore.dylib` (`Tải video không watermark`, `Auto Scroll`, `Chặn quảng cáo`, `Ẩn LIVE`, `Tin nhắn ẩn danh/chống thu hồi`, `Story`, `Hồ sơ`, `Tích xanh cục bộ`...) vào `TikTok.plist` của `ZSSuite`.\n- Sửa `ZASyncZTTokFromSandboxToShared()` đọc gộp **cả `Preferences-v4.plist` (Core) lẫn `<bundleID>.plist` (`NSUserDefaults`)** và gọi đồng bộ ngay trong `ZAPSListReadPref` khi `ZSSuite` vẽ từng công tắc.\n- Sửa `ZATTApplySharedPrefs()` bên trong TikTok ghi đồng bộ vào **cả `NSUserDefaults` lẫn `Preferences-v4.plist`**.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.83 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix xung đột Shopee + Crane trong `ZAHideJail.m` (`ZAIO_HideJail.dylib`)**:\n- Thêm `ZAIsAnyCallerFromTweak()` kiểm tra stack frame (`backtrace`) khi đường dẫn chạm `/var/jb` hay `Crane`, cho phép `Crane.dylib` / `CraneSupport.dylib` đọc ghi file/thuộc tính/thư mục bình thường bên trong Shopee mà không bị `HideJail++` chặn nhầm, đồng thời vẫn ẩn hoàn toàn dấu vết jailbreak khỏi code Shopee.",
           "useSpacing": true
         },
         {
