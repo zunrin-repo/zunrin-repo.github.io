@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.4",
+          "title": "A-ZunrinAIO 1.3.5",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.4"
+          "text": "1.3.5"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.4)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.5)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.5 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp toàn diện `WeatherLS` chuẩn pure-frame theo kiến trúc gốc `BVNLockInfoView` (`WeatherLS.dylib`)**:\n- **Sửa triệt để lỗi Safe Mode / tự Respring & giật khi kéo CoverSheet**: không sửa `wv.frame`/`wv.bounds`/`wv.transform`/`iconImageView.transform` hay gọi `convertRect:fromView:window`; chỉ tính & gán `frame` trực tiếp (`ZASetFrameIfNeeded`) cho 7 subview (`timeLabel`, `solarLabel`, `lunarLabel`, `dividerView`, `iconImageView`, `cityTempLabel`, `descLabel`) trong `layoutSubviews` + xả cache tức thì trên `bvn_preferencesDidChange:`.\n- **Không cắt chữ / không lẹm ở mọi kích cỡ & kéo đúng chiều icon**: dùng `sizeThatFits:` đo từng dòng, tự cân độ rộng cột trái/phải và giữ cỡ icon thuận chiều (`44 * zaIconScale`, kéo phải to lên / kéo trái nhỏ lại), kèm lưu màu chuẩn `#RRGGBB` 6 ký tự tương thích `WeatherLS.dylib`.\n- **Mở rộng tùy chỉnh sâu + Preview 1:1 realtime & giao diện gốc**: thêm chỉnh cỡ tổng thể (`scale`), cỡ riêng từng mục (`zaHourScale`, `zaDateScale`, `zaWeatherScale`, `zaIconScale`), khoảng cách 2 cột (`zaGapScale`), khóa vị trí tự do theo màn hình (`zaXRatio`, `zaYRatio`, kéo trực tiếp trên preview), bật/tắt Âm lịch (`zaShowLunar`), mô tả (`zaShowDesc`), vạch phân cách (`zaShowDivider`), độ đậm số giờ (`zaHourWeight`), độ trong suốt (`zaOpacity`), công tắc tắt/bật tùy chỉnh ZAIO (`zaCustomEnabled`) và nút mở thẳng giao diện gốc `WeatherLSPrefsRootListController`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Gỡ triệt để `com.apple.UIKit` khỏi `ZAIO_SwipeDual.plist`, hết 100% đơ Respring**:\n- Đổi `ZAIO_SwipeDual.plist` sang Whitelist Bundle IDs cụ thể (34 app hệ thống người dùng & App Store như Safari, Settings, ZAIO, Sileo, Messenger, Facebook, X, TikTok, Instagram, Threads, YouTube, Telegram, Zalo, Reddit, Discord, Spotify, Filza...), tuyệt đối không tiêm vào `SpringBoard` / system UIKit daemons / Shopee.\n- Mở rộng `ZASwipeDualInit` cho phép thêm `/Applications/` & `/var/jb/Applications/` (trừ `.appex/`, `SpringBoard`, `backboardd`) để vuốt cả 2 chiều chạy được cả trên Safari, Settings, Sileo và mọi app đã whitelist.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.93 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp `SwipeLeft` hỗ trợ vuốt cả 2 chiều (trái ↔ phải) mọi app nhưng tuyệt đối an toàn Respring (`ZAIO_SwipeDual.dylib`)**:\n- Giữ nguyên bộ `leftPan.dylib` + `leftPanPrefs.bundle` từ `1.2.92` và bổ sung `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`).\n- Lọc C thuần `_NSGetExecutablePath` ngay đầu constructor (chỉ chạy trong `/var/containers/Bundle/Application/...`, bỏ qua mọi tiến trình hệ thống/daemon/`.appex/` lúc Respring); đọc trực tiếp cấu hình `com.25mao.leftPanPrefs` (Blacklist/Whitelist, độ nhạy, Haptic) và `HideJail`.\n- Hỗ trợ vuốt cạnh trái → phải & cạnh phải → trái qua `ZASwipeDualFindActiveNav` (duyệt sâu navigation lồng nhau, nhận đồng thời `UIScrollView`, `WKWebView.goBack`, modal dismiss, chống pop đúp với `leftPan`).",
           "useSpacing": true
         },
         {
