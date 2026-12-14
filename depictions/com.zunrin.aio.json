@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.90",
+          "title": "A-ZunrinAIO 1.2.91",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.90"
+          "text": "1.2.91"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.90)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.91)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.91 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix đen màn khi Respring (`com.apple.UIKit` khỏi `ZAIO_ZunrinCore`)**:\n- Gỡ bỏ `com.apple.UIKit` (và 4 bundle TikTok cũ) khỏi `ZAIO_ZunrinCore.plist` (`resources/SpamGuard.plist`) để không tiêm dylib `2.1 MB` vào các system UIKit daemons/XPC services khi Respring.\n- **Tách `SwipeLeft (Vuốt 2 Chiều)` thành dylib siêu nhẹ riêng biệt (`ZAIO_SwipeBack.dylib`)**:\n- Biên dịch `src/ZASwipeBack.m` + `resources/ZASwipeBack.plist` thành `ZAIO_SwipeBack.dylib` riêng biệt: chỉ kích hoạt trong app người dùng (`/var/containers/Bundle/Application/...`, `/Applications/`, `/var/jb/Applications/`), bỏ qua `.appex`, `SpringBoard`, system daemons và app bật `HideJail` (như Shopee); hook `UINavigationController.viewDidAppear:` sau khi `UIApplicationDidFinishLaunchingNotification` và tìm nav lồng sâu qua `ZASwipeFindActiveNav`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **`ZSSuite` hiện lại mục `TikTok (ZTTok++)`**: bản 1.2.77+ đã gỡ mục TikTok khỏi menu nên bà không thấy; giờ mục này hiển thị trạng thái tích hợp (các công tắc `SocialTikTok` cũ đã bỏ vì không điều khiển được ZTTok++).\n- **`Dữ liệu phân tích++`**: thêm mục `CHẨN ĐOÁN TWEAK NHẮM DAEMON` trong báo cáo: so thời điểm khởi động của daemon (vd `apsd`) với thời điểm cài dylib (vd `CraneSupport`), cảnh báo khi tweak cài sau daemon, hoặc có plist mà thiếu dylib.\n- **Immortalizer**: chỉ chụp ảnh trước đa nhiệm 1 lần mỗi 2 giây; các lần gọi sau trong cùng animation (app đang thu nhỏ) không ghi đè nữa.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.79 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZTTok++ trong ZSSuite lấy thẳng từ deb trên repo** (`repo/debs/com.zunrin.tiktokplusplus_*.deb`): bản 1.2.78 đóng nhầm `TikTokPlusPlusCore.dylib` thô (1.439 MB, chưa ký/strip) trong `dist/` thay vì bản trong deb (1.400 MB) nên TikTok không nạp được.\n- **Immortalizer**: SpringBoard tự chụp ảnh app ngay trước khi mở đa nhiệm (`UICreateScreenImage`, chỉ app đang ở trước) và ưu tiên hơn file `za_imm_snap.jpg` cũ nếu mới hơn (trước đây file cũ luôn thắng).",
           "useSpacing": true
         },
         {
