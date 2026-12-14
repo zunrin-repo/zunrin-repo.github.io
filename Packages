@@ -18,7 +18,7 @@ SHA256: 26251cca674ad732fc9b784f44fe57c8bb41848311ec2ed6bb1b266e7c2238b5
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.2.78
+Version: 1.2.79
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.tiktokplusplus, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite
@@ -29,10 +29,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.2.78_iphoneos-arm64.deb
-Size: 16872928
-MD5sum: 355892f410e7bf55c66cb529d96bfbe9
-SHA256: 10d60dd6a5aa35c00ef817e8a3814d8245d4e912c4cb08bd07de8ddcb78aace9
+Filename: ./debs/com.zunrin.aio_1.2.79_iphoneos-arm64.deb
+Size: 16849356
+MD5sum: 6501b523878e416a2763aadd2d66c59f
+SHA256: 1d0965379b4ed68f8079a67fc868de937b18f73de2321005fc9b8eba3ef06a44
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)

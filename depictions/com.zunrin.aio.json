@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.78",
+          "title": "A-ZunrinAIO 1.2.79",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.78"
+          "text": "1.2.79"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.78)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.79)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.79 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZTTok++ trong ZSSuite lấy thẳng từ deb trên repo** (`repo/debs/com.zunrin.tiktokplusplus_*.deb`): bản 1.2.78 đóng nhầm `TikTokPlusPlusCore.dylib` thô (1.439 MB, chưa ký/strip) trong `dist/` thay vì bản trong deb (1.400 MB) nên TikTok không nạp được.\n- **Immortalizer**: SpringBoard tự chụp ảnh app ngay trước khi mở đa nhiệm (`UICreateScreenImage`, chỉ app đang ở trước) và ưu tiên hơn file `za_imm_snap.jpg` cũ nếu mới hơn (trước đây file cũ luôn thắng).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix khẩn cấp lỗi đen màn hình khi Respring ở `1.2.67`**:\n- Gỡ bỏ `com.apple.UIKit` khỏi `ZAImmortalSnap.plist` (vốn khiến `ZAImmortalSnap.dylib` nạp vào hàng loạt daemon hệ thống trong lúc khởi động `SpringBoard`), chuyển sang danh sách `Bundles` chỉ định thẳng các app người dùng (`TikTok`, `Facebook`, `Messenger`, `YouTube`, `Safari`, `Zalo`, `Telegram`, `Instagram`, `Discord`, `Threads`, `X`, `Spotify`, `Chrome`, `Netflix`, `CapCut`) + kiểm tra `_NSGetExecutablePath` và hoãn đăng ký observer lên `dispatch_get_main_queue()`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-13 — A-ZunrinAIO 1.2.67 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm `Immortalizer` ảnh xem trước đa nhiệm (`ZAImmortalSnap.dylib`)**:\n- Chuyển sang cơ chế **app tự chụp cửa sổ (`drawViewHierarchyInRect:`)** ngay lúc sắp rời app (`UIApplicationWillResignActiveNotification` / `DidEnterBackground`) lưu vào `<AppContainer>/Library/Caches/za_imm_snap.jpg`, và `SpringBoard` đọc thẳng qua `LSApplicationProxy.dataContainerURL` để phủ lên thẻ đa nhiệm (vượt qua giới hạn entitlement `UICreateScreenImage` & Metal/AVPlayer trên iOS 15, hoạt động ổn định cả với Đa nhiệm kiểu iPad, 0 timer nền).\n- Các app không bật trong `Immortalizer` sẽ thoát ngay trong constructor với **0 hook / 0 observer** (an toàn 100% cho Shopee/MoMo).\n- **Nâng cấp `Flow (Messenger)` tích hợp trực tiếp vào `A-ZunrinAIO`**:\n- Thêm giao diện cài đặt **`Flow (Messenger)`** ngay trong mục `TWEAK` của `ZAIO` (`ZAFlowSettingsController`), tự đồng bộ cấu hình sang Messenger.\n- Đổi nút icon **Facebook (`f`)** ở góc phải trên Messenger thành nút **`Flow`** để mở nhanh bảng cài đặt `Flow` ngay trong Messenger.\n- Bổ sung **hiển thị nội dung tin nhắn thay cho `\"X tin nhắn mới\"`** (lưu nội dung tin nhắn đến từ thông báo vào `za_msg_snippets.plist`) mà vẫn giữ nguyên trạng thái **tắt Đã xem (`ReadAnonymously`)**.\n- **Sửa lỗi bấm vào Ghi chú (Notes)** phía trên avatar trên Inbox Messenger bị nhảy vào đoạn chat: bắt đúng vùng chạm phía trên avatar và mở hộp thoại đọc trọn vẹn nội dung Ghi chú (có nút tùy chọn `Mở đoạn chat` khi muốn trả lời).",
           "useSpacing": true
         },
         {
