@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.95",
+          "title": "A-ZunrinAIO 1.2.96",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.95"
+          "text": "1.2.96"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.95)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.96)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.96 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để Safe Mode (gỡ `com.apple.UIKit`) & tự động phủ 100% app qua `postinst`**:\n- Chuyển `ZAIO_SwipeDual.plist` về Whitelist Bundle IDs (60+ app phổ biến & hệ thống an toàn, tuyệt đối không dùng `com.apple.UIKit` gây Safe Mode khi Respring).\n- Thêm cờ `--update-swipedual-plist` vào `ZunrinAIO` để trong `DEBIAN/postinst` tự động quét mọi ứng dụng đang cài trong `/var/containers/Bundle/Application/` (và extension `LabanKey` cho bàn phím OLED, trừ Shopee & HideJail) ghi vào `ZAIO_SwipeDual.plist` ngay khi Sileo cài xong.\n- **Fix nút `Globe` (Quả cầu) trên thanh `DockX` đổi qua lại 2 bàn phím (`Laban Key` ↔ `Emoji`)**:\n- Hook `UIKeyboardInputModeController.activeInputModes` lọc bỏ bàn phím iOS cơ bản khi bật `DisableBasicIOSKeyboard` (giữ bàn phím mặc định iOS khi nhập Mật khẩu/OTP nếu bật `AllowIOSKeyboardSecureOrPad`).\n- Hook trực tiếp `globeAction:` trên class `DX*` của `ADockX.dylib` để ép chuyển qua lại trực tiếp giữa `Laban Key` và `Emoji`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix tận gốc đồng bộ `ZTTok++` trong `ZSSuite` (nhận đúng công tắc đang bật bên trong TikTok)**:\n- Phát hiện `SocialSuiteBaseListController` override `readPreferenceValue:` / `setPreferenceValue:specifier:` (bỏ qua hook trên `PSListController`), nên các công tắc `com.zunrin.aio.zttok` (cũng như `com.zunrin.aio.x` và `com.zunrin.aio.flow`) trước đó bị đọc nhầm sang domain `com.bvn.socialsuite`.\n- Hook trực tiếp `SocialSuiteBaseListController` (`ZASocialReadPref` / `ZASocialSetPref`) và chuyển sang `ZAContainerPathForBundleID` (ưu tiên `com.ss.iphone.ugc.Ame`, có `MCMAppDataContainer` + fallback scan `/var/mobile/Containers/Data/Application/`), đọc gộp cả `Preferences-v4.plist` (Core) + `backup.plist` + `<bid>.plist` (`NSUserDefaults`), đồng thời ghi thẳng ngược lại `Preferences-v4.plist` khi gạt switch trong `ZSSuite`.\n- **Fix tận gốc Shopee trắng tab \"Tôi\" khi Jailbreak**:\n- Loại bỏ `com.apple.UIKit` khỏi `Misaki.plist` (vốn inject `Misaki.dylib` vào Shopee và hook `UITabBar` / `UINavigationBar` / `UIScrollView`).\n- Khôi phục đầy đủ 4 hook `_dyld_*` (`count`, `name`, `header`, `slide`) trong `ZAHideJail.m` kèm `ZAIsAnyCallerFromTweak`.\n- **Nâng cấp chẩn đoán sâu cho cảnh báo thiếu file (như `AppList.plist`) trong `Dữ liệu phân tích++`**:\n- Phân tích sâu đường dẫn `.plist`/`.dylib`, gói sở hữu trong `dpkg/info/*.list`, `Filter Bundles/Executables`, và nhận diện riêng trường hợp `AppList.plist` thừa vô hại khi máy đã dùng `AltList`/`libapplist`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.84 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix Shopee bị trắng tab \"Tôi\" khi có jailbreak (`ZAHideJail.m`)**:\n- Bỏ hook `_dyld_image_count` / `_dyld_get_image_header` / `_dyld_get_image_vmaddr_slide` (vốn làm lệch chỉ số index dyld khiến WebKit/RN trong tab \"Tôi\" Shopee không nạp được); chỉ giữ `hook_dyld_get_image_name` thay tên image jailbreak bằng đường dẫn hệ thống.\n- **ZTTok++ trong `ZSSuite` đủ ~96 công tắc & đồng bộ 2 chiều hoàn chỉnh**:\n- Bổ sung ~46 công tắc của `TikTokPlusPlusCore.dylib` (`Tải video không watermark`, `Auto Scroll`, `Chặn quảng cáo`, `Ẩn LIVE`, `Tin nhắn ẩn danh/chống thu hồi`, `Story`, `Hồ sơ`, `Tích xanh cục bộ`...) vào `TikTok.plist` của `ZSSuite`.\n- Sửa `ZASyncZTTokFromSandboxToShared()` đọc gộp **cả `Preferences-v4.plist` (Core) lẫn `<bundleID>.plist` (`NSUserDefaults`)** và gọi đồng bộ ngay trong `ZAPSListReadPref` khi `ZSSuite` vẽ từng công tắc.\n- Sửa `ZATTApplySharedPrefs()` bên trong TikTok ghi đồng bộ vào **cả `NSUserDefaults` lẫn `Preferences-v4.plist`**.",
           "useSpacing": true
         },
         {
