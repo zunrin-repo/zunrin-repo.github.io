@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.98",
+          "title": "A-ZunrinAIO 1.2.99",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.98"
+          "text": "1.2.99"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.98)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.99)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.99 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để chiều cao bàn phím Emoji bằng đúng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Lưu chiều cao đo được từ `UIKeyboardDidShowNotification`/`UIKeyboardDidChangeFrameNotification` bằng `NSUserDefaults` ngay trong app sandbox (`ZA_LabanKBVisibleH`, `ZA_EmojiExtraDelta`) thay cho `CFPreferences` xuyên sandbox bị iOS chặn.\n- Hook trực tiếp vào nguồn tính kích thước UIKit (`+[UIKeyboard defaultSizeForInterfaceOrientation:]`, `+[UIKeyboardImpl defaultSizeForInterfaceOrientation:]`, `+[UIKeyboard sizeForInterfaceOrientation:includingAssistantBar:]`, `-[UIKeyboard intrinsicContentSize]`, `-[UIKeyboardAutomatic intrinsicContentSize]`) kèm guard đệ quy `gZAKBSizeHookDepth` để `UIKeyboardWillChangeFrameNotification` báo đúng chiều cao Laban Key, giữ khung nhập chat không bị tụt xuống.\n- **Tạo root helper `zunrin-helper` (setuid `4755 root:wheel`) cho mục `Sileo`**:\n- `Áp dụng triệt để Font Snowboard`: tự động sao lưu và mở rộng filter của `*SnowBoard*Font*.plist` sang `sharingd` / `SharingUIService` / `ShareSheet` / `iconservicesagent`, dọn sạch cache Font/Icon quyền root (bao gồm `SystemGroup` caches), gửi reload SnowBoard, restart `sharingd`/`fontd`/`iconservicesagent` và chạy `uicache -a` để chữ trong bảng Chia sẻ (`Lưu vào Tệp`, tên app...) nhận 100% Font mới.\n- `Userspace Reboot` chạy trực tiếp `launchctl reboot userspace` với quyền root thật, kèm nút `Khôi phục cấu hình Font Snowboard gốc`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Giao diện `ZAZTTokSettingsController` chuẩn dark card `Zunrin TikTok++` & Single Source of Truth `com.zunrin.aio.zttok.plist`**:\n- Thiết kế lại toàn bộ `ZAZTTokSettingsController` và `ZAZTTokGroupController` trong `ZSSuite` theo phong cách dark card (`#0B0B0F` / `#16161C`, icon gradient bo góc `36x36`, mô tả nhóm, badge `X/Y bật` dạng pill) giống menu gốc trong TikTok.\n- Cập nhật `TikTokPlusPlus.dylib` (`tpp_zssuiteSharedDict`) đọc trực tiếp `/var/jb/var/mobile/Library/Preferences/com.zunrin.aio.zttok.plist` làm nguồn ưu tiên #1 (giống `SocialSuite` gốc), bảo đảm mọi nút gạt trong `ZSSuite -> TikTok` áp dụng đồng bộ vào TikTok.\n- **Tích hợp & nâng cấp `SwipeLeft` (Vuốt 2 Chiều Back Mọi App)**:\n- Đóng gói `leftPan.dylib` + `leftPan.plist` + `leftPanPrefs.bundle` vào `ZAIO` và thêm mục **SwipeLeft (Vuốt 2 Chiều)** vào phần `Tweak`.\n- Bổ sung `ZASwipeBackInstallHooks` hỗ trợ vuốt cả cạnh trái lẫn cạnh phải (+ tùy chọn vuốt giữa màn hình & rung Haptic) tác động sâu vào `UINavigationController` (kể cả khi ẩn navbar), `WKWebView.goBack`, và modal controller.\n- **Messenger (`ZMSen`)**:\n- Dịch nút `ZMSen` gọn sang mép phải (`w=48`, `x=ctrl.width-w+6`, `font=13pt`) tách xa hẳn nút Compose (`Tạo tin nhắn mới`).\n- Nâng cấp `ZAMsgScanUnreadSQLiteSnippets` quét thêm SQLite database nội bộ của Messenger (read-only) song song với `UNUserNotificationCenter` và hiển thị báo cáo chi tiết hội thoại đã quét được khi bấm nút quét.\n- **Fix `X` (`com.atebits.Tweetie2`)**:\n- Đồng bộ `com.bvn.socialsuite.x.plist` vào `NSUserDefaults` (`ZAXSyncSocialXToUserDefaults`), mở rộng nhận diện player (`TAVPlayer`, `T1Video`, `AVSampleBufferDisplayLayer`) và kích hoạt hook `UIPanGestureRecognizer.touchesBegan:withEvent:` (`ZAXPanTouchesBegan`) cho thanh Progress Bar.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.87 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Giao diện `ZAZTTokSettingsController` (9 nhóm chuẩn + badge `X/Y bật`) thay thế `SocialTikTokListController` trong `ZSSuite`**:\n- Thay vì để `SocialSubtitleSwitchCell` tự đọc nhầm `com.bvn.socialsuite.plist`, khi bấm `TikTok (ZTTok++)` trong `ZSSuite`, hệ thống mở `ZAZTTokSettingsController` hiển thị đúng 9 nhóm giống menu trong app TikTok kèm nút **Đồng bộ** và số công tắc đang bật (`X/Y bật`).\n- Sửa lỗi logic `sharedMtime` trong `SpringBoard`: `ZASyncZTTokFromSandboxToShared` chỉ ghi file từ `SpringBoard` (unsandboxed), lắng nghe `com.bvn.tiktokplusplus.standalone.v4/ReloadPrefs` từ TikTok để đẩy ngược lên `ZSSuite`, và bắn lại `ReloadPrefs` khi gạt từ `ZSSuite` để `TikTokPlusPlusCore` áp dụng ngay.",
           "useSpacing": true
         },
         {
