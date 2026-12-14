@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.2.89",
+          "title": "A-ZunrinAIO 1.2.90",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.2.89"
+          "text": "1.2.90"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.89)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.2.90)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.2.90 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Biên dịch lại `SpamGuard.dylib` & tự động chạy `build.sh` trong `build_aio.py`**:\n- Sửa 3 lỗi biên dịch `-Werror` (`ZASwipeBackSettingsController` `initWithStyle` → `init`, forward declaration `ZAMsgScanUnreadSQLiteSnippets`, `__attribute__((unused))` cho `ZATikTokBridgeInstall`) và cấu hình `build_aio.py` tự biên dịch lại `SpamGuard.dylib` bất cứ khi nào `src/*.m`, `preferences/*.m`, `resources/SpamGuard.plist`, hoặc `control` thay đổi.\n- **Fix dứt điểm `SwipeLeft (Vuốt 2 Chiều)` hết đen màn & vuốt được trên mọi app**:\n- Thêm `init` cho `ZASwipeBackSettingsController` + `chmod 0666` cho `com.zunrin.aio.swipeback.plist`.\n- Viết `ZASwipeFindActiveNav` duyệt sâu qua `presentedViewController`, `UITabBarController`, `UISplitViewController`, `UINavigationController` lồng nhau và `childViewControllers` đang hiển thị; hỗ trợ nhận đồng thời với `UIScrollView`, kiểm tra hướng/độ dài vuốt `translationInView:`, loại trừ chạm trên `UISlider`/`UISwitch`, và hook thêm `UIWindow.makeKeyAndVisible`.\n- Bổ sung `ZAIsHideJailTargetApp` chặn sớm ngay tại `SGInitialize`/`SGInstallHooks` cho các app trong danh sách `HideJail` (như Shopee) dù `SpamGuard.plist` đã mở rộng `com.apple.UIKit`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZTTok++ trong ZSSuite lấy thẳng từ deb trên repo** (`repo/debs/com.zunrin.tiktokplusplus_*.deb`): bản 1.2.78 đóng nhầm `TikTokPlusPlusCore.dylib` thô (1.439 MB, chưa ký/strip) trong `dist/` thay vì bản trong deb (1.400 MB) nên TikTok không nạp được.\n- **Immortalizer**: SpringBoard tự chụp ảnh app ngay trước khi mở đa nhiệm (`UICreateScreenImage`, chỉ app đang ở trước) và ưu tiên hơn file `za_imm_snap.jpg` cũ nếu mới hơn (trước đây file cũ luôn thắng).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.78 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix crash `X` (`com.atebits.Tweetie2`)**: log `ZAXBtnLayout + 160` đệ quy vô hạn (hook `UIButton` + `UIControl.layoutSubviews` gọi lại nhau) -> tách `ZAXCtrlLayout` chỉ gọi hàm gốc; bỏ hook `UIPanGestureRecognizer` rủi ro.\n- **Fix SpringBoard safe mode (`subarrayWithRange` trong `_updateSnapshotCache`)**: tắt purge/reload cache snapshot switcher và bỏ `BKSProcessAssertion` tự viết; khôi phục `Immortalizer.dylib` gốc để giữ app chạy nền, ảnh switcher vẫn do `ZAImmortalSnap` vẽ.\n- **Fix nút `ZMSen` Messenger bị chồng 2 lần & vẫn lộ icon Facebook**: chỉ gắn 1 nút/cửa sổ, ẩn đệ quy mọi subview/sublayer cũ.\n- **`ZTTok++` đầy đủ trong `ZSSuite`**: đóng gói cả `TikTokPlusPlus.dylib` + `TikTokPlusPlusCore.dylib` (bản 1.2.77 thiếu Core nên không chạy), thay hẳn `SocialTikTok`, gói này `Replaces/Conflicts com.zunrin.tiktokplusplus` để không nạp trùng.",
           "useSpacing": true
         },
         {
