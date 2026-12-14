@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.7",
+          "title": "A-ZunrinAIO 1.3.8",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.7"
+          "text": "1.3.8"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.7)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.8)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-14 — A-ZunrinAIO 1.3.8 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để lỗi giật hình & nhảy trục Y (26px) khi đổi Laban Key ↔ Emoji (`ZAIO_SwipeDual.dylib`)**:\n- Tắt thanh dự đoán rỗng phía trên Emoji/Laban Key (`showsCandidateBar` & `shouldShowCandidateBar` trên `UIKeyboardImpl`), chấm dứt hoàn toàn cảnh thanh dự đoán rỗng `42px` chồng lên thanh gợi ý Laban Key lúc chuyển về từ Emoji làm nhảy khung chat Messenger và xô bàn phím.\n- Bọc thao tác chuyển bàn phím DockX Globe & tự cân chỉnh layout bằng `+[UIView performWithoutAnimation:]` để chuyển mượt tức thì không giật frame.\n- Thêm debounce đo chiều cao `0.18s` (`gZAKBMeasureGen`) kèm khóa cache mới `ZA_EmojiDeltaV2`/`ZA_EmojiDeltaV2Set` tránh đo nhầm khung hình chuyển cảnh trung gian.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix crash Messenger (`ZAIO_SwipeDual.dylib`)**:\n- Xóa `objc_copyClassList` (vốn kích hoạt `realizeAllClasses()` làm lỗi `LightSpeedCore` trong Messenger `570.0.0`), thay bằng truy vấn trực tiếp `NSClassFromString(@\"DXCollectionView\")` và `NSClassFromString(@\"DXHelper\")`.\n- **Đặt `Bàn phím tối OLED (Đen tuyền)` vào đúng đề mục con `Màn hình chính`**:\n- Chuyển công tắc `OLEDKeyboardEnabled` từ ngoài sảnh chính vào bên trong mục `Hệ Thống -> Màn hình chính` (`HS_FakeX.plist`) theo đúng cấu trúc yêu cầu.\n- **Nâng cấp `Dữ liệu phân tích++` phát hiện Kẹt / Đơ màn hình Respring**:\n- Thêm cơ chế `bootCompleted` sentinel cho `SpringBoard` (nếu lần respring/jailbreak trước không hoàn tất sau 12s sẽ tự động ghi sự kiện `Kẹt / Đơ màn hình Respring` kèm các dylib mới sửa gần thời điểm đó) và nhận diện thêm log `stacks+SpringBoard` / `watchdogd-`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.96 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix triệt để Safe Mode (gỡ `com.apple.UIKit`) & tự động phủ 100% app qua `postinst`**:\n- Chuyển `ZAIO_SwipeDual.plist` về Whitelist Bundle IDs (60+ app phổ biến & hệ thống an toàn, tuyệt đối không dùng `com.apple.UIKit` gây Safe Mode khi Respring).\n- Thêm cờ `--update-swipedual-plist` vào `ZunrinAIO` để trong `DEBIAN/postinst` tự động quét mọi ứng dụng đang cài trong `/var/containers/Bundle/Application/` (và extension `LabanKey` cho bàn phím OLED, trừ Shopee & HideJail) ghi vào `ZAIO_SwipeDual.plist` ngay khi Sileo cài xong.\n- **Fix nút `Globe` (Quả cầu) trên thanh `DockX` đổi qua lại 2 bàn phím (`Laban Key` ↔ `Emoji`)**:\n- Hook `UIKeyboardInputModeController.activeInputModes` lọc bỏ bàn phím iOS cơ bản khi bật `DisableBasicIOSKeyboard` (giữ bàn phím mặc định iOS khi nhập Mật khẩu/OTP nếu bật `AllowIOSKeyboardSecureOrPad`).\n- Hook trực tiếp `globeAction:` trên class `DX*` của `ADockX.dylib` để ép chuyển qua lại trực tiếp giữa `Laban Key` và `Emoji`.",
           "useSpacing": true
         },
         {
