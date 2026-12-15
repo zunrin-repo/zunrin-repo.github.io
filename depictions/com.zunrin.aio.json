@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.27",
+          "title": "A-ZunrinAIO 1.3.28",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.27"
+          "text": "1.3.28"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.27)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.28)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.28 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.97 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZFB++ (`SpamGuard.m`)**:\n- Đổi toàn bộ nút `UISwitch` sang màu xanh lá chuẩn (`UISwitch.onTintColor = UIColor.systemGreenColor`).\n- Giảm lag giật Reels: kiểm tra `vel.x`/`tr.x` trước khi duyệt cây VC/View; giới hạn quét clutter/smooth tối đa `0.35s/lần` và chỉ chạy khi bật công tắc tương ứng.\n- Sửa bảng Bookmark không bị cắt nửa chữ (`expandBottomSheetAnimated:YES` trực tiếp trên `FBBottomSheet`) và hook đủ tất cả class Toast (`FBToastPresenter`, `_FBToastPresenter`, `FBToastContainerView`, `_FBToastContainerView`, `BKToastViewController`, `FBConfirmationToastViewController`, `_FBConfirmationToastViewController`).\n- Chặn Double-Tap thích video Reels khi bật **`Xác nhận Thích (Like)`** (`feedLike`), hiển thị hộp thoại xác nhận trước khi thả tim.\n- **Zunrin TikTok++ `1.2.97` (`TikTokPlusPlusUnified.m`)**:\n- Thêm công tắc **`Ẩn video Quan hệ đối tác trả phí`** (`kPrefHidePaidPartnership`) trong mục Bảng tin / Feed.\n- Mở rộng vùng chạm `AWEFeedPlayerBottomProgressBar -pointInside:withEvent:` (`±18pt` dọc) và nhường 100% gesture từ `UIScrollView` khi chạm vùng ProgressBar để tua nhạy không mất tín hiệu.\n- Siết khóa vuốt ngang chuyển tab top bar (`14` responder steps & hạ ngưỡng `vel.x > 12 / tr.x > 2`) để vuốt mạnh trái -> phải không nhảy qua tab lân cận.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Backup repo (`repo/debs/`)**: sao lưu **`com.zunrin.aio.backup_1.3.15_iphoneos-arm64.deb`** & **`com.zunrin.tiktokplusplus.backup_1.2.90_iphoneos-arm64.deb`**; giữ nguyên toàn bộ lớp bảo vệ chống crash `TrollDecrypt` & app ngoài.\n- **Sửa triệt để lỗi đơ ShareSheet & App Tệp trên mọi app (`ZAShareFont.m`, `helper.m`, `SpamGuard.m`)**: bỏ `CTFontManagerRegisterFontsForURL` và hook `UIFont` trong constructor; bỏ `killall -9 SharingViewService SharingUIService ShareSheet` và chỉ `killall -9 sharingd` khi thực sự copy font mới; sửa `ZASyncSnowboardBridge` so sánh theo tên file để không kích hoạt `--sync-share-fonts` liên tục.\n- **Zunrin TikTok++ `1.2.91` (`TikTokPlusPlusUnified.m`)**:\n- Thêm công tắc **`Ẩn khảo sát \"Video hữu ích không?\"`** (`kPrefHideUsefulVideoSurvey`) trong mục **Bảng tin (Feed)**.\n- Thêm công tắc **`Avatar vòng xanh: Vào Hồ sơ (Feed)`** (`kPrefFeedAvatarOpenProfile`) hook `AWEPlayInteractionUserAvatarElementViewModel` (`withStoryAvatar:NO` ở Feed; bấm avatar lớn trong Hồ sơ vẫn mở Story).\n- **FacebookPlus nâng cấp từ IPA `581.0.0` (`SpamGuard.m`)**: thêm 8 công tắc vào đúng 3 mục **Reels** (`zaReelsKeepComments`, `zaReelsBetterProgressBar`, `zaReelsBlockSwipeLeft`, `zaReelsBlockSwipeRight`, `zaReelsDisableLongPressShare`, `zaReelsBookmarkFullSheet`), **Xác nhận** (`zaConfirmBookmark` + tự căn giữa bảng xác nhận Thích), và **Menu bên** (`zaHideSettingsMetaUpgradeHelp` ẩn Cũng từ Meta / Nâng cấp / Trợ giúp & hỗ trợ).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.15 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.90 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Giữ nguyên 100% lớp bảo vệ chống crash `TrollDecrypt` & app ngoài của `1.3.14` (`main.m`, `ZAIO_Profiler.plist`, `ZAIO_SwipeDual.plist`, `ADockX.plist`, `verify.py`)**.\n- **Zunrin TikTok++ `1.2.90` (`TikTokPlusPlusUnified.m`)**:\n- Sửa crash đệ quy trên `AWEFeedPlayerBottomProgressBar` (subclass của `AWEDemaciaPlayerProgressSlider`) bằng cách tách riêng `static IMP` từng base class + hook `limitTapArea`, `parallelGestureEnabled` & `allowsDraggableProgressbar`; xóa `[win hitTest:pt withEvent:nil]` trong `tpp_isTouchInProgressBarZone`.\n- Siết chống vuốt ngang nhận nhầm thành vuốt dọc trên `UIScrollView` (`fabs(vel.x) > fabs(vel.y) * 0.80`).\n- Chặn bật bàn phím khi nhấn giữ copy bình luận/mô tả bằng hook `[UITextView becomeFirstResponder]`, `[UITextField becomeFirstResponder]`, `AWECommentPanelBaseCell` (`handleLongPress:`, `onLongPressComment`) và `shouldBeRequiredToFailByGestureRecognizer:` cho cả `UITapGestureRecognizer`.\n- **Senri Records (`SpamGuard.m`)**: cách ly `NotificationRecordsViewController` & `NotificationCell` khỏi `ZAIsZAIOPrefsController`/`ZADecorateListCell`/`ZAApplyUniformCellStyle`; hook cả `_TtC20SenriPreferencesHook16NotificationCell`; bù chiều cao font đậm SnowBoard (`+3pt`) & khóa thứ tự trên/dưới theo tọa độ Y gốc / `specifier.name`.\n- **Emoji → Laban Key hết giật khung (`ZAIO_SwipeDual.dylib`)**: theo dõi cửa sổ chuyển `Emoji → Laban` `0.50s` (`UIKeyboardImpl`), khóa cứng `preferredContentSize`, `UIInputSetHostView setFrame:` và `UIKeyboardWillChangeFrameNotification` về chiều cao Laban đã đo tránh tụt khung trung gian.\n- **Font SnowBoard đồng bộ ShareSheet Photos & mọi app (`helper.m`, `ZAIO_ShareFont.dylib`, `SpamGuard.m`)**: quét đủ key SnowBoard 1.5.x + cầu nối `SpringBoard`, nạp qua `CTFontManagerCreateFontDescriptorsFromURL`, hook thêm `CTFontCreateCopyWithAttributes`, `CTFontCreateCopyWithSymbolicTraits` và `UIFont` class methods.",
           "useSpacing": true
         },
         {
