@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.35",
+          "title": "A-ZunrinAIO 1.3.36",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.35"
+          "text": "1.3.36"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.35)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.36)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.36 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Filza & Bàn phím Full App + Chặn Swipe ở Reels (`src/ZASwipeDual.m`)**:\n- Sửa `ZASwipeDualInit` kiểm tra `strstr(path, \".app/\")` thay cho các đường dẫn cứng bị trượt qua symlink `/private/preboot/.../procursus/Applications/Filza.app/Filza` trên Dopamine.\n- Thêm `ZASyncDockXPrefsForRootAppIfNeeded()` đồng bộ prefs `com.udevs.dockx` sang `/var/root/Library/Preferences/` cho app chạy `uid=0` như Filza.\n- Nâng cấp `ZASDIsFacebookReelsActive` (BFS 600 views + `childViewControllers`) và bỏ điều kiện vị trí mù góc trái trong `ZASwipeDualTryTapBackButtonInWindow` (từ chối nút `menu`/`sidebar`/`drawer`/`navigation`) để không bấm nhầm mở Sidebar khi đang xem Facebook Reels.\n- **Chống Safe Mode & Fix công tắc tổng Lynx/Misaki/DockX (`src/SpamGuard.m`)**:\n- Đẩy `ZASyncLynxPrefsFiles()` khỏi constructor đồng bộ của `SpringBoard` sang `dispatch_after(0.8s, QOS_CLASS_UTILITY)` cùng `ZASyncMisakiPrefsFiles()` & `ZASyncDockXPrefsFiles()`.\n- Sửa thứ tự merge trong `ZAMergePrefsNewestFirst`: ưu tiên file mới hơn theo `NSFileModificationDate` và `CFPreferences` sau cùng; đồng bộ cả `enabled` & `isEnabled` cho Lynx.\n- **ZFB++: Fix Toast FDSToast, Xác nhận Thích/Bỏ thích & Lưu/Bỏ lưu, Shopee (`src/SpamGuard.m`)**:\n- Quét & hook mọi class implement `displayFDSToastWithCoordinator:typeofCollection:rightAddonTapAction:isSave:`, `enqueueFDSToast:`, `shouldPresentInstantFeedback:` để chặn triệt để toast `\"Đã lưu.\" [Xem]` / `\"Đã bỏ lưu\"`.\n- Hook `CKComponentActionControlForwarder -handleControlEventFromSender:withEvent:` chặn xác nhận cả khi **Thích / Bỏ thích** và **Lưu / Bỏ lưu**.\n- Hook `_TtC34FBShortsViewerOverlayComponentView34FBShortsViewerOverlayComponentView` ẩn thẻ Shopee / Hoa hồng / Khảo sát trên Reels và mở rộng `zaHideShopeePhpComments` quét comment `.php` / Shopee.\n- **Fix SnowBoard Fonts & Nâng cấp Tab Pin (`app/helper.m`, `src/SpamGuard.m`)**:\n- Quét thêm thư mục `ANEMFontsOverride` trong `syncShareFontsToLibrary`, sửa `com.apple.mobileslideshow` + photopicker + PhotosFileProvider và xóa `/var/mobile/Library/Caches/com.apple.Sharing`.\n- Thêm chi tiết % tiêu hao khi chạm từng tweak ở Tab 4 `Pin & Hao`, hiển thị `% đóng góp` trong `ZABatteryAnalyticsViewController`, và xuất duy nhất 1 file `.txt` sạch (`extraFileURL: nil` ở `SGCrashDetailController`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Bàn phím OLED + DockX cho app thường (`main.m`, `build_aio.py`)**: gỡ `vn.com.vng.zingalo` / `vn.com.vng.zalo` khỏi blacklist cứng khi chưa bật HideJail, đồng bộ luôn danh sách app an toàn vào `ADockX.plist` cùng với `ZAIO_SwipeDual.plist`.\n- **ZFB++ Reels (`SpamGuard.m`)**:\n- Thêm 3 công tắc mới trong mục `Reels`: **`Ẩn bảng hỏi khảo sát trong Reels`** (`zaHideReelsSurvey`), **`Ẩn thẻ sản phẩm Shopee / Hoa hồng`** (`zaHideReelsAffiliateProduct`), **`Tối ưu phát Reels mượt (giảm giật)`** (`zaReelsSmoothPlayback`).\n- Khắc phục giật lag Reels bằng cách bỏ qua quét BFS Feed card trên cell cao > 72% màn hình; ẩn mượt `reelsHideOverlay` ngay từ `layoutSubviews` đầu tiên.\n- Hook `didMoveToWindow` + `layer.opacity = 1.0` giữ ProgressBar hiện ngay từ video đầu tiên; khóa luôn `UIScrollView` cha bọc ngoài `FBShorts` khi bật khóa vuốt trái/phải.\n- Bung hết chiều cao bảng Bookmark (`expandBottomSheet`, `expandBottomSheetView`, `expandBottomSheetAnimated:`) và ẩn Toast lưu/bỏ lưu ngay khi `UIWindow -didAddSubview:`.\n- **ZFB++ Menu chuẩn `Zunrin TikTok++` (`SpamGuard.m`)**: nền `#000000`, card `#1C1C1E` bo góc `16pt`, chip đếm số tính năng đang bật ở header và hỗ trợ vuốt phải đóng/back.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.24 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZFB++ Sidebar không còn đè lẹm lên nhau (`SpamGuard.m`)**: bỏ `+ 8.0` cứng trong `ZAFBPHookDynLayoutAttrs`, thay bằng đo `gap` thực tế giữa 2 item liên tiếp cùng cột để `Đã lưu` không đè vào `Avatar`.\n- **ZFB++ Menu chuẩn `Zunrin TikTok++` (`SpamGuard.m`)**: bổ sung Header Card nổi bật (`ZFB++ · Facebook 581.0.0`), nền `#0A0A0F`, card `#14141C` viền mảnh và rút gọn mô tả cell 1 dòng sắc nét.\n- **ZFB++ Reels (`SpamGuard.m`)**: thêm công tắc **`Ẩn thông báo nhỏ khi Lưu / Bỏ lưu`** (`zaHideSaveToast` hook `FBToastPresenter` + `FBToastContainerView`), bổ sung `FBShortsPersistentScrubberView` + giữ các `superview` Scrubber luôn hiện liên tục, thêm `UIControl -sendAction:to:forEvent:` xác nhận nút Lưu/Bookmark, và hook thêm `viewDidLayoutSubviews` + restore tới `1.5s` cho bình luận Reels.",
           "useSpacing": true
         },
         {
