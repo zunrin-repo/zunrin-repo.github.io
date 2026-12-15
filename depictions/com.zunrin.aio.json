@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.17",
+          "title": "A-ZunrinAIO 1.3.18",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.17"
+          "text": "1.3.18"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.17)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.18)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.18 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.93 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Phục hồi sạch từ nền `A-ZunrinAIO 1.3.15` & `Zunrin TikTok++ 1.2.90`** (giữ nguyên `ZAIO_ShareFont` đã gỡ bỏ để ShareSheet & App Tệp không đơ và giữ nguyên bản vá `TrollDecrypt`).\n- **Zunrin TikTok++ `1.2.93`**: sửa lỗi crash khi bấm vào avatar tác giả (`AWEPlayInteractionUserAvatarElementViewModel` dùng đúng `id` thay vì `BOOL` + hook `currentStoryAvatarEntrance` trả `nil`), hook thêm `TIKTOKFeedSurveyManager` chặn khảo sát `\"Video này có hữu ích với bạn không?\"`, giữ thanh ProgressBar không bị nhân đôi & kéo tua mượt.\n- **FacebookPlus (`SpamGuard.m`)**: hook thẳng `FBPSettingsDetailController` (`viewDidLoad`, `reloadCurrentCategory`, `rowsInSection:`, `initWithCategory:`) và `FBPSettingsMenuController` (`rebuild`, `rebuildSearchResults`) để chèn trực tiếp đủ 8 công tắc mới vào `_sections` trong menu **FacebookPlus** bên trong app Facebook (Reels / Xác nhận / Menu bên).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để lỗi trục Y WeatherLS chui xuống & đè vào Bubble Apps + Dọn gọn menu**:\n- Thêm `ZACoverSheetOriginY` tính tọa độ thật của `SBFLockScreenDateView` (`~96pt`) và `ZALatestBAView` bên trong trang CoverSheet, chuyển biên `minY`/`maxY` về đúng hệ tọa độ màn hình thật (`minY = 52.0 - dateOriginY`) để `anchorTop` mặc định không còn bị ép tụt xuống `+54pt` gây che/mất 2 dòng ngày & thời tiết dưới khung Bubble Apps.\n- Thêm chế độ **Tự cân bằng phía trên Bubble Apps** (`zaAvoidBubbleApps`, mặc định bật): tự động đẩy `maxY` lên trên mép trên Bubble Apps ít nhất `12pt` và tự gọi `setNeedsLayout` cho WeatherLS mỗi khi khung Bubble Apps đổi chiều cao/vị trí.\n- Xóa bỏ mục `\"Mở giao diện gốc WeatherLS\"` và công tắc `\"Bật tùy chỉnh nâng cao ZAIO\"` rườm rà trong `ZAWeatherLSPrefsController`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.3.5 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp toàn diện `WeatherLS` chuẩn pure-frame theo kiến trúc gốc `BVNLockInfoView` (`WeatherLS.dylib`)**:\n- **Sửa triệt để lỗi Safe Mode / tự Respring & giật khi kéo CoverSheet**: không sửa `wv.frame`/`wv.bounds`/`wv.transform`/`iconImageView.transform` hay gọi `convertRect:fromView:window`; chỉ tính & gán `frame` trực tiếp (`ZASetFrameIfNeeded`) cho 7 subview (`timeLabel`, `solarLabel`, `lunarLabel`, `dividerView`, `iconImageView`, `cityTempLabel`, `descLabel`) trong `layoutSubviews` + xả cache tức thì trên `bvn_preferencesDidChange:`.\n- **Không cắt chữ / không lẹm ở mọi kích cỡ & kéo đúng chiều icon**: dùng `sizeThatFits:` đo từng dòng, tự cân độ rộng cột trái/phải và giữ cỡ icon thuận chiều (`44 * zaIconScale`, kéo phải to lên / kéo trái nhỏ lại), kèm lưu màu chuẩn `#RRGGBB` 6 ký tự tương thích `WeatherLS.dylib`.\n- **Mở rộng tùy chỉnh sâu + Preview 1:1 realtime & giao diện gốc**: thêm chỉnh cỡ tổng thể (`scale`), cỡ riêng từng mục (`zaHourScale`, `zaDateScale`, `zaWeatherScale`, `zaIconScale`), khoảng cách 2 cột (`zaGapScale`), khóa vị trí tự do theo màn hình (`zaXRatio`, `zaYRatio`, kéo trực tiếp trên preview), bật/tắt Âm lịch (`zaShowLunar`), mô tả (`zaShowDesc`), vạch phân cách (`zaShowDivider`), độ đậm số giờ (`zaHourWeight`), độ trong suốt (`zaOpacity`), công tắc tắt/bật tùy chỉnh ZAIO (`zaCustomEnabled`) và nút mở thẳng giao diện gốc `WeatherLSPrefsRootListController`.",
           "useSpacing": true
         },
         {
