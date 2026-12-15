@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.12",
+          "title": "A-ZunrinAIO 1.3.13",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.12"
+          "text": "1.3.13"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.12)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.13)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.13 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.88 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Emoji → Laban Key hết giật thật sự (`ZAIO_SwipeDual.dylib`)**: gỡ bỏ các hook ép animation/ghi đè kích thước thừa ở `v1.3.12` gây khựng khung; chuyển sang quan sát thụ động `preferredContentSize` thật của Laban Key (`ZA_LabanRemotePrefH_v1`) khi đã nạp để điền sẵn đúng chiều cao placeholder lúc wake-up mà không làm rung layout.\n- **Senri Records tự cân đối bố cục (`SpamGuard.dylib`)**: thêm `ZASenriBalancedCardHeight` đo theo `lineHeight` thực tế của font hệ thống/SnowBoard + cỡ icon, buộc `SGSenriHeightForRow` / `SGSenriEstimatedHeightForRow` / `ZASenriApplyTablePrefs` và Live Preview luôn trả về `balancedH + rowGap` (tăng khoảng cách không bao giờ làm bóp/cắt chữ đáy); gắn nhãn vai trò `ZASenriLabelRoleKey` theo KVC + style gốc để tiêu đề và nội dung không bao giờ đảo vị trí.\n- **Diệt tận gốc crash `TrollDecrypt` & app ngoài (`ZAProfiler.plist`, `ADockX.plist`, `zunrin-helper`, `build_aio.py`, `verify.py`)**: loại bỏ hoàn toàn filter `com.apple.UIKit` khỏi cả `ZAIO_Profiler.plist` (mặc định chỉ `com.zunrin.aio.app`, khi Profiler chạy mới cấp quyền tạm cho đúng app mục tiêu qua `zunrin-helper --profiler-target <bundleID>`) và `ADockX.plist` (khoanh vùng vào các app gõ phím an toàn, loại trừ `TrollDecrypt`/`Shopee`).\n- **Đồng bộ Font SnowBoard cho mọi ShareSheet (`ZAIO_ShareFont.dylib`, `zunrin-helper`)**: tạo dylib `ZAShareFont.m` siêu nhẹ (chỉ tiêm `sharingd`, `ShareSheet`, `SharingViewService`, `SharingUIService`, `SaveToFiles`) hook `CTFontCreateUIFontForLanguage`, `CTFontCreateWithFontDescriptor` & `CTFontCreateWithName` theo trọng số `wght` biến thiên để các hàng Out-of-Process (`AirDrop`, tên app `Reza`/`ES File Explorer`/`Discord`, `Lưu vào Tệp` trong Ảnh) đồng bộ 100% cùng font SnowBoard.\n- **Zunrin TikTok++ 1.2.88 (`TikTokPlusPlusUnified.m`)**: tách sạch vuốt ngang vs `UIScrollView` dọc trên Feed, mở rộng vùng chạm chuẩn `44pt` (`pointInside:withEvent:`) + khóa toàn bộ `UIScrollView` / `AWESlidingScrollView` / chuyển trang khi chạm vào ProgressBar (`tpp_isTouchInProgressBarZone`) kèm tự căn chiều cao theo `UITabBar` khi xem trong Hồ sơ/Chi tiết, và chặn tuyệt đối bật bàn phím khi nhấn giữ copy bình luận/mô tả (`cancelsTouchesInView = YES` + `UITextView`/`UITextField becomeFirstResponder`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Gỡ bỏ hoàn toàn hook `layoutSubviews` của `WeatherLS` (`ZAWeatherLSLayout`) gây tự Respring / Safe Mode khi kéo Màn hình khóa**:\n- Xác định `WeatherLS.dylib` (`BVNLockInfoView`) dùng `setFrame:` kết hợp `CAKeyframeAnimation` `transform.scale` trên `iconImageView`; việc hook `layoutSubviews` + sửa `wv.transform` / `iconIV.transform` gây phình `bounds` và vòng lặp layout khiến `SpringBoard` bị Jetsam/crash khi vuốt mở Màn hình khóa từ trên xuống.\n- Chuyển sang hook `applyCurrentStyle` và `applyAnchorTop:inset:` (`ZAWeatherLSApplySafeOverrides`), chỉ chỉnh font label + constraint kích thước icon và đặt `center` an toàn 1 lần sau `dispatch_async`, không đụng `layoutSubviews`, `transform` hay tắt AutoLayout constraint.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.3.1 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Vá triệt để lỗi Jetsam tràn RAM `SpringBoard` (tự Respring) & Safe Mode khi vuốt/kéo Màn hình khóa**:\n- **`ZAWeatherLSLayout`**: Thêm cache RAM 4s + Darwin observer `com.BIENVANNHAT.weatherls/PrefsChanged`, bỏ reset `transform` mỗi frame khi chữ ký `bounds/center/rev` chưa đổi để chặn vòng lặp `layoutSubviews` 60–120 FPS; thay `valueForKey:` bằng `ZAObjPropSafe`.\n- **`ZALayoutBAView` (Bubble Apps)**: Thêm cache RAM 5s, cờ chống tái nhập `gZAInBALayout`, xóa `[baView.superview layoutIfNeeded]` đồng bộ bên trong `layoutSubviews`, thay `setValue:forKey:@\"originalFrame\"` bằng `objc_msgSend`.\n- **`ZAEnsureSecondaryLabelVisible` (Thông báo Màn hình khóa)**: Thay toàn bộ `valueForKey:` bằng `ZAObjPropSafe`, bọc `@autoreleasepool` trong `ZANCSeamlessLayout`/`ZANCContentLayout`, chỉ gọi `setNeedsLayout` 1 lần.\n- **`ZAImmCaptureScreenNow` (Immortalizer)**: Giảm kích thước ảnh xuống `0.5x` (giảm 75% RAM `SpringBoard`), giới hạn tối đa 3 ảnh trong `gZAImmortalLiveSnaps`, giãn timer 6.0s và tự xả toàn bộ cache khi nhận `UIApplicationDidReceiveMemoryWarningNotification`.",
           "useSpacing": true
         },
         {

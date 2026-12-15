@@ -18,7 +18,7 @@ SHA256: d40f7df1c1f94aeadd3e199f0d02a50ffdfce3d85e8149410b2f462394f2ecd7
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.3.12
+Version: 1.3.13
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.hitori.misaki, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus
@@ -29,10 +29,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.3.12_iphoneos-arm64.deb
-Size: 17332648
-MD5sum: 12b339d37010f6fdc75502f3eb3c9c2f
-SHA256: 8cb86cbba06a3f5d7d2f756553fb769f0eb20841c11c2b090e6676d658b7d96e
+Filename: ./debs/com.zunrin.aio_1.3.13_iphoneos-arm64.deb
+Size: 17306528
+MD5sum: 0905c2c25fe1b30cafd33dd07760fd01
+SHA256: 752b219beb538627f3e91c516950cdd30d886be066d8a31d5f929566620c3981
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
@@ -70,7 +70,7 @@ SHA256: 076de6c3f2edd65999034347957109ba7f6609f554cd2c1ac9c1e9415855aab9
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.87
+Version: 1.2.88
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -80,8 +80,8 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.87_iphoneos-arm64.deb
-Size: 538788
-MD5sum: 259806225527ab97e2183e2fa9b86fa9
-SHA256: d573a633a5296ae6d5066cfe43665a1d64fb8834fd1aadde731813f99b37866e
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.88_iphoneos-arm64.deb
+Size: 541996
+MD5sum: 0d18856cbe9b93c3da79f0b11979eb8d
+SHA256: 9f8b46631d111f67e1c0600b5947c05bc62723c57dd3ba6a5bcdcbba55268826
 
