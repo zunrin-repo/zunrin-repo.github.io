@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.19",
+          "title": "A-ZunrinAIO 1.3.20",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.19"
+          "text": "1.3.20"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.19)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.20)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.20 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Sửa nguyên nhân gốc khiến mọi tính năng mới của `ZFB++` không hoạt động (`SpamGuard.m`)**: `FBPPrefs` lưu cấu hình theo suite `com.shajon.fbplus` (không nằm ở `NSUserDefaults.standardUserDefaults`), nên sửa `ZAFBPZunrinBool()` và `ZAFBPExportCurrentPrefsState()` gọi thẳng `[[FBPPrefs shared] boolForKey:]` để đọc & đồng bộ đúng 100% trạng thái bật/tắt.\n- **Mở rộng hook Reels Facebook `581.0.0`**: bổ sung hook `FBShortsSwiftPersistentScrubberView`, `FBShortsScrubberCustomSlider`, `FBShortsScrubberGestureForwarderView` cho thanh ProgressBar Reels, và chặn `UILongPressGestureRecognizer` vùng giữa video Reels cho tính năng tắt nhấn giữ chia sẻ.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để lỗi giật hình & nhảy trục Y (26px) khi đổi Laban Key ↔ Emoji (`ZAIO_SwipeDual.dylib`)**:\n- Tắt thanh dự đoán rỗng phía trên Emoji/Laban Key (`showsCandidateBar` & `shouldShowCandidateBar` trên `UIKeyboardImpl`), chấm dứt hoàn toàn cảnh thanh dự đoán rỗng `42px` chồng lên thanh gợi ý Laban Key lúc chuyển về từ Emoji làm nhảy khung chat Messenger và xô bàn phím.\n- Bọc thao tác chuyển bàn phím DockX Globe & tự cân chỉnh layout bằng `+[UIView performWithoutAnimation:]` để chuyển mượt tức thì không giật frame.\n- Thêm debounce đo chiều cao `0.18s` (`gZAKBMeasureGen`) kèm khóa cache mới `ZA_EmojiDeltaV2`/`ZA_EmojiDeltaV2Set` tránh đo nhầm khung hình chuyển cảnh trung gian.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.3.7 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Backup 2 bản hiện tại lên repo (`repo/debs/`)**:\n- `com.zunrin.aio.backup_1.3.6_iphoneos-arm64.deb` (`A-ZunrinAIO (Backup) 1.3.6`) & `com.zunrin.tiktokplusplus.backup_1.2.83_iphoneos-arm64.deb` (`Zunrin Tiktok++ (Backup) 1.2.83`).\n- **Fix lỗi mảng đen bàn phím che nửa dưới app khác & sửa nút Globe DockX (`ZAIO_SwipeDual.dylib`)**:\n- Xóa hoàn toàn hook `UIInputSetHostView` (`ZAKBHostLayout`) và chặn tô đen `UIInputSetHostView`/`UIInputSetContainerView`/`UIWindow` cùng mọi view đang ẩn (`isHidden` hoặc `alpha < 0.05`) để chuyển sang app khác không bao giờ bị kẹt mảng đen bàn phím.\n- Làm sạch `ZADockXGlobeAction` chỉ gọi duy nhất 1 API đổi bàn phím chuẩn (`setKeyboardInputModeFromSwitcher:` hoặc `setInputMode:userInitiated:`), tránh xung đột chuyển chế độ.\n- **Nâng cấp giữ chiều cao Emoji bằng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Hỗ trợ delta có dấu 2 chiều `[-90, +120]` (`ZA_EmojiExtraDeltaSet`), bỏ fallback đoán mò `+32pt`, bổ sung 2 hook `UIKeyboard` (`sizeForInterfaceOrientation:` & `sizeForInterfaceOrientation:ignoreInputView:`) và `invalidateIntrinsicContentSize` để cân khớp 1:1 theo máy thật.\n- **Cải tiến `zunrin-helper` Font Snowboard trong mục `Sileo`**:\n- Mở rộng thêm `ShareSheetExtension`, `Sharing.AirDrop`, `MobileSlideShow` (tránh thêm `com.apple.UIKit` vào plist `sb.plist`), dọn thêm cache `CoreText`/`UIStatusBar` và tách `killall -9` từng tiến trình một.",
           "useSpacing": true
         },
         {
