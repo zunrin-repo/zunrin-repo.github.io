@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.25",
+          "title": "A-ZunrinAIO 1.3.26",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.25"
+          "text": "1.3.26"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.25)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.26)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.26 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Làm lại sạch từ nền `1.3.24`**:\n- Gỡ bỏ `UIWindow -didAddSubview:` toàn cục và sửa `ZAFBPApplyReelsSmoothAndOverlayIfNeeded` để không ẩn nhầm Scrubber/PlayerControls khi bật `reelsHideOverlay`.\n- Siết `ZAFBPWindowHasActiveReelsScrubber` chỉ kích hoạt khi scrubber giao với `win.bounds` (`CGRectIntersectsRect`), tránh khóa nhầm vuốt ngang ở Feed/Profile.\n- Bổ sung hook `_showToast:inScope:animated:`, `BKToastViewController` & `FBConfirmationToastViewController` cho `zaHideSaveToast`.\n- Thêm sẵn `vn.com.vng.zingalo` / `vn.com.vng.zalo` vào `ZASwipeDual.plist` để vừa cài `.deb` là Zalo nhận ngay bàn phím OLED + DockX (khi chưa bật HideJail).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Rollback sạch từ `1.3.13` / `1.2.88` về nền `1.3.12` / `1.2.87` và sửa lại từ nguyên nhân gốc bằng binary/plist thật**:\n- **TrollDecrypt & App ngoài hết crash tận gốc (`main.m`, `ZASwipeDual.plist`, `ZAProfiler.plist`, `ADockX.plist`, `helper.m`, `verify.py`)**: sửa `ZAUpdateSwipeDualPlistOnDevice()` bỏ qua toàn bộ app cài qua `_TrollStore` (`com.fiore.trolldecrypt`, `com.opa334.*`, `Filza`, `Terminal`, `iCleaner`, `Choicy`, `Crane`, Shopee) và chủ động lọc sạch khỏi `ZAIO_SwipeDual.plist` lúc `postinst`; loại bỏ `com.apple.UIKit` khỏi cả `ZAIO_Profiler.plist` & `ADockX.plist`; `verify.py` xác minh 0 plist chứa `com.apple.UIKit` / `trolldecrypt` / `TrollStore`.\n- **Senri Records nạp hook lúc lazy-load & cân đối tự động (`SpamGuard.m`)**: phát hiện `SenriPreferenceBundle` nạp trễ khi bấm mở menu (`loadAndReturnError:`), thêm `ZAInstallSenriHooksIfNeeded()` gọi cả lúc mở Senri lẫn từ `ZANavPushVC` & `SGInstallHooks()`; ưu tiên `cell.textLabel`/`detailTextLabel` + khóa vai trò `ZASenriLabelRoleKey` chống đảo tiêu đề/nội dung; `ZASenriBalancedCardHeight` đo đúng `lineHeight` cộng thêm `rowGap` vào cả chiều cao bảng lẫn khung Live Preview.\n- **Emoji → Laban Key hết giật (`ZAIO_SwipeDual.dylib`)**: gỡ hook ép animation/guesswork ở `1.3.12`, bù chiều cao placeholder `~216pt` trong `ZAKBAdjustSize` ngay khi chuyển sang Laban Key bằng `ZA_LabanRemotePrefH_v1` / `ZA_EmojiDeltaV3`.\n- **Font SnowBoard đồng bộ trên ShareSheet Ảnh (`ZAIO_ShareFont.dylib`, `helper.m`, `postinst`)**: thêm `SharingXPCHelper`, nạp `libSandy` (`SnowBoard`), đồng bộ font sang `/var/jb/Library/Application Support/ZAShareFont/` ngay trong `postinst` & `--fix-snowboard-fonts`, hook đủ 5 hàm CoreText (`CTFontCreateUIFontForLanguage`, `CTFontCreateWithFontDescriptor*`, `CTFontCreateWithName*`) theo trọng số biến thiên `wght`.\n- **Zunrin TikTok++ `1.2.89` (`TikTokPlusPlusUnified.m`)**: tách sạch vuốt ngang khỏi `UIScrollView` dọc, mở rộng vùng chạm `48pt` cho mọi thanh ProgressBar (`AWEFeedPlayerBottomProgressBar`, `AWEDemaciaPlayerProgressSlider`, `TTKMediaDefaultProgressBarView`, `AWEFeedProgressSlider`, `Vibe*`) + khóa toàn bộ cuộn/chuyển trang trong vùng ProgressBar, và hook `[UIResponder becomeFirstResponder]` chặn bật bàn phím lúc nhấn giữ copy bình luận/mô tả.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.12 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.87 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix crash TrollDecrypt & app khác (`build_aio.py`, `ZAProfilerCore.h`)**: khoanh vùng `leftPan.plist` theo danh sách app của `ZASwipeDual.plist` (loại bỏ `com.apple.UIKit`, `TrollDecrypt`, `Filza`, `TrollStore`, `Terminal`); xóa toàn bộ hook bàn phím trùng ở `ZAProfilerCore.h`.\n- **Emoji → Laban Key hết giật (`ZAIO_SwipeDual.dylib`)**: bỏ gán sai `ZA_LabanKBVisibleH` vào `UIKeyboard` size, tách `ZA_LabanKBContentH`, hook `setInputMode:userInitiated:`, `setKeyboardInputModeFromSwitcher:`, `advanceToNextInputMode`, `setCurrentInputMode:`, `_UIRemoteInputViewController` / `UICompatibilityInputViewController` (`preferredContentSize` / `setPreferredContentSize:`), `UIInputWindowController`, và `UIInputViewSetNotificationInfo`.\n- **Tự sửa mất loa sau Userspace Reboot & nâng cấp Font SnowBoard (`zunrin-helper`, `SpamGuard.dylib`, `Sileo`)**: ghi cờ `com.zunrin.aio.pending_audio_fix` + tự phát hiện Userspace Reboot từ `SpringBoard`/`mediaserverd` (`sysctl`) để tự động chạy `--fix-audio` ngầm; mở rộng SnowBoard font sang `ShareSheetExtension` / `SharingViewService` / sandbox `PluginKitPlugin` & `chmod 755` cây `/var/jb/Library`.\n- **Senri Records Live Preview & Layout thật (`SpamGuard.dylib`)**: thêm `ZASenriLayoutEditorViewController` với khung Live Preview 2 thẻ mẫu và 5 slider realtime (`zaSenriRowHeight`, `zaSenriSideInset`, `zaSenriRowGap`, `zaSenriIconScale`, `zaSenriFontScale`), áp dụng trực tiếp vào `ZAPSHeightForRow` / `ZAPSEstimatedHeightForRow` / `ZAPSTableCellLayout` / `ZASenriConstrainCellIcon`.\n- **ZSSuite -> FacebookPlus (`build_aio.py`, `SpamGuard.dylib`)**: thêm nút **`Mở bảng Menu FacebookPlus`** mở đúng 11 danh mục `FacebookPlus v1.1.3` (`ZAFBPMenuViewController` / `ZAFBPDetailViewController`) kèm đồng bộ 2 chiều qua `com.zunrin.fbplus.sync.plist` & `com.zunrin.fbplus.state.plist`.\n- **Zunrin TikTok++ 1.2.87 (`TikTokPlusPlusUnified.m`)**: hook class/selector thật từ IPA `46.7.0` (`AWEFeedRootViewController`, `AWEFeedContainerTransitionController`, `AWESlidingViewController`, `AWESlidingScrollView`, `AWEPlayInteraction*Element`, `TTKECLiveSmallWindow*`, `AWEListDataController`) để khóa vuốt mở Hồ sơ, khóa vuốt Top Bar, chống bấm nhầm nút khi lướt, đưa Shop PiP lên góc phải trên, lọc video Ads/Quảng bá từ data, mở khóa tua Ảnh có âm thanh, reload ngay `kPrefGridInfoScale` và sửa dứt điểm vuốt lùi submenu.",
           "useSpacing": true
         },
         {
