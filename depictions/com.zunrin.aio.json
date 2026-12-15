@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.9",
+          "title": "A-ZunrinAIO 1.3.10",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.9"
+          "text": "1.3.10"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.9)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.10)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.10 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.85 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZSSuite -> FacebookPlus (`build_aio.py`, `SpamGuard.dylib`)**:\n- Đổi tên mục `Facebook` trong `Root.plist` & `Root.strings` của `SocialSuitePrefs.bundle` thành `FacebookPlus`.\n- Chuyển `Facebook.plist` về domain `com.bvn.socialsuite` (khớp `SocialFacebookListController`), bổ sung công tắc tổng `Bật FacebookPlus` (`fbpMasterEnabled`) ở đầu danh sách + 42 switch `PSSwitchCell` chuẩn key `FacebookPlus`.\n- Cập nhật `ZASyncFacebookPlusBridge` đọc hợp nhất `com.bvn.socialsuite.plist` & `com.zunrin.fbplus.plist`, lọc whitelist 42 key, hỗ trợ bật/tắt tổng qua `fbpMasterEnabled` và lắng nghe cả `com.bvn.socialsuite/ReloadPrefs`.\n- **Senri Records (`SpamGuard.dylib`)**: bỏ sửa `NSLayoutConstraint`/frame làm cắt nội dung row; dùng `CGAffineTransformMakeScale` (`0.74–0.82`) giữ nguyên layout chữ & thời gian.\n- **Bàn phím Emoji & Laban Key (`ZAIO_SwipeDual.dylib`)**: lưu timestamp `gZAKBLastGlobeTs` tắt animation ở cả chiều Emoji -> Laban Key và giữ chiều cao placeholder `gZAKBLabanVisibleH` trong `ZAKBAdjustSize` lúc UIKit wake-up.\n- **SnowBoard Fonts (`zunrin-helper`)**: bổ sung xóa cache `com.apple.FontRegistry`, thêm các bundle UIKit phổ biến (`MobileSlideShow`, `DocumentsApp`, `Preferences`, `springboard`) và chạy `snowboardutil refresh` (nếu có).\n- **Zunrin TikTok++ 1.2.85 (`TikTokPlusPlusUnified.m`)**:\n- Khóa cứng logic nhận diện quốc gia (`[LOCKED — DO NOT MODIFY ORDER]`).\n- Thêm `Tỉ lệ thông tin thumbnail` (`kPrefGridInfoScale`, 70%–140%) trong mục **Hồ sơ** chỉnh đồng bộ kích thước chữ/icon/pill trên lưới video tác giả.\n- Thêm 3 công tắc mới trong mục **Bảng tin (Feed)**: **Chống bấm nhầm nút khi lướt** (`kPrefAntiAccidentalFeedTap`), **Khóa vuốt ngang đổi tab Top Bar** (`kPrefLockFeedTopTabSwipe`) và **Khóa vuốt trái mở Hồ sơ** (`kPrefLockSwipeLeftToProfile`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để chiều cao bàn phím Emoji bằng đúng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Lưu chiều cao đo được từ `UIKeyboardDidShowNotification`/`UIKeyboardDidChangeFrameNotification` bằng `NSUserDefaults` ngay trong app sandbox (`ZA_LabanKBVisibleH`, `ZA_EmojiExtraDelta`) thay cho `CFPreferences` xuyên sandbox bị iOS chặn.\n- Hook trực tiếp vào nguồn tính kích thước UIKit (`+[UIKeyboard defaultSizeForInterfaceOrientation:]`, `+[UIKeyboardImpl defaultSizeForInterfaceOrientation:]`, `+[UIKeyboard sizeForInterfaceOrientation:includingAssistantBar:]`, `-[UIKeyboard intrinsicContentSize]`, `-[UIKeyboardAutomatic intrinsicContentSize]`) kèm guard đệ quy `gZAKBSizeHookDepth` để `UIKeyboardWillChangeFrameNotification` báo đúng chiều cao Laban Key, giữ khung nhập chat không bị tụt xuống.\n- **Tạo root helper `zunrin-helper` (setuid `4755 root:wheel`) cho mục `Sileo`**:\n- `Áp dụng triệt để Font Snowboard`: tự động sao lưu và mở rộng filter của `*SnowBoard*Font*.plist` sang `sharingd` / `SharingUIService` / `ShareSheet` / `iconservicesagent`, dọn sạch cache Font/Icon quyền root (bao gồm `SystemGroup` caches), gửi reload SnowBoard, restart `sharingd`/`fontd`/`iconservicesagent` và chạy `uicache -a` để chữ trong bảng Chia sẻ (`Lưu vào Tệp`, tên app...) nhận 100% Font mới.\n- `Userspace Reboot` chạy trực tiếp `launchctl reboot userspace` với quyền root thật, kèm nút `Khôi phục cấu hình Font Snowboard gốc`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.98 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Làm phẳng các đề mục con trong ZAIO (`Màn hình chính`, `Màn hình khóa`, `Thư mục`, `Đa nhiệm`, `Trung tâm điều khiển`, `Thanh trạng thái`, `Thông báo`, ...)**:\n- Tự động trải thẳng các nhóm chức năng từ sub-plist vào màn hình chính của từng mục để bấm vào là thấy ngay toàn bộ nút gạt/thanh trượt không cần qua thêm tầng đề mục con.\n- **Thêm công cụ hỗ trợ Font Snowboard & Userspace Reboot vào mục `Sileo`**:\n- Bổ sung nút `Áp dụng triệt để Font Snowboard` (dọn cache Font/Icon `SnowBoard`, `UIKit`, `CoreText`, `IconServices`, chạy `uicache -a`, gửi thông báo reload và khởi động lại `fontd` + `iconservicesagent` + `Sharesheet` để bảng Chia sẻ / `Lưu vào Tệp` nhận đúng Font mới) và nút `Userspace Reboot`.\n- **Giữ chiều cao bàn phím Emoji bằng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Đặt ngay dưới `Bàn phím tối OLED (Đen tuyền)` trong `Màn hình chính` & `Bàn phím`; tự động ghi nhớ chiều cao Laban Key và giữ `UIInputSetHostView` ở mức tương ứng khi chuyển sang Emoji để khung chat không bị tụt xuống (chỉ chạy trong app user, an toàn 0% Safe Mode).\n- **Đổi tên `SwipeLeft` thành `SwipeLeftRight` & hoàn thiện Tiếng Việt + Respring**:\n- Chuyển sang `SwipeLeftRight.plist` 100% Tiếng Việt (`Cả 2 chiều`, `Chỉ Trái → Phải`, `Chỉ Phải → Trái`, `Danh sách đen/trắng`, `ZAHJAppPickerController`, độ nhạy, rung Haptic, nút `Áp dụng & Respring ngay`).\n- Nâng cấp `ZASwipeDual.m` nhận đồng thời với gesture app khác và hỗ trợ bấm nút Back dạng `UIView`/`UITapGestureRecognizer` góc trên trái.",
           "useSpacing": true
         },
         {
