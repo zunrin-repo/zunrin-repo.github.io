@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.29",
+          "title": "A-ZunrinAIO 1.3.30",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.29"
+          "text": "1.3.30"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.29)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.30)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.30 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZFB++ Master Toggle độc lập từng đề mục (`SpamGuard.m`)**: thêm công tắc **`Kích hoạt đề mục này`** (`zaMaster_cat.*`, mặc định BẬT) hook thẳng `FBPPrefs -boolForKey:` & `ZAFBPZunrinBool()` — khi tắt sẽ ngắt toàn bộ tác động của đề mục đó (kể cả lõi `FacebookPlus.dylib`) mà **giữ nguyên 100% trạng thái On/Off của các nút con bên trong**.\n- **Tối ưu hết khựng hình Reels (`SpamGuard.m`)**: cache tĩnh kết quả `ZAFBPFastIsCellInMenu` trên từng `UICollectionViewCell`/`UITableViewCell` (loại bỏ hàng trăm lần duyệt `nextResponder` + `NSStringFromClass` mỗi frame khi phát Reels) và cache `dispatch_once` cho bundle check.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Phục hồi sạch từ nền `A-ZunrinAIO 1.3.15` & `Zunrin TikTok++ 1.2.90`** (giữ nguyên `ZAIO_ShareFont` đã gỡ bỏ để ShareSheet & App Tệp không đơ và giữ nguyên bản vá `TrollDecrypt`).\n- **Zunrin TikTok++ `1.2.93`**: sửa lỗi crash khi bấm vào avatar tác giả (`AWEPlayInteractionUserAvatarElementViewModel` dùng đúng `id` thay vì `BOOL` + hook `currentStoryAvatarEntrance` trả `nil`), hook thêm `TIKTOKFeedSurveyManager` chặn khảo sát `\"Video này có hữu ích với bạn không?\"`, giữ thanh ProgressBar không bị nhân đôi & kéo tua mượt.\n- **FacebookPlus (`SpamGuard.m`)**: hook thẳng `FBPSettingsDetailController` (`viewDidLoad`, `reloadCurrentCategory`, `rowsInSection:`, `initWithCategory:`) và `FBPSettingsMenuController` (`rebuild`, `rebuildSearchResults`) để chèn trực tiếp đủ 8 công tắc mới vào `_sections` trong menu **FacebookPlus** bên trong app Facebook (Reels / Xác nhận / Menu bên).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.17 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.92 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Gỡ hoàn toàn `ZAIO_ShareFont.dylib` chữa dứt điểm lỗi đơ Bảng chia sẻ & app Tệp (`build.sh`, `build_aio.py`, `verify.py`, `SpamGuard.m`)**: xóa dylib & plist khỏi `DynamicLibraries` và thư mục `Application Support/ZAShareFont` lúc `postinst`, restart sạch daemon ShareSheet (`sharingd`, `SharingXPCHelper`, `SharingViewService`, `SharingUIService`, `ShareSheet`).\n- **Zunrin TikTok++ `1.2.92` (`TikTokPlusPlusUnified.m`)**: gỡ `parallelGestureEnabled -> NO` và gỡ ép hiện `TTKMediaDefaultProgressBarView`; giới hạn ép hiện trên `AWEFeedPlayerBottomProgressBar` chính & chống vẽ đè `TPPAdProgressBarView` giúp hết hiển thị 2 ProgressBar và kéo tua mượt ngay.\n- **Làm lại trọn vẹn FacebookPlus (`SpamGuard.m`)**:\n- Chuyển đồng bộ plist sang `/var/jb/Library/Application Support/ZSSuiteFacebookPlus/sync/za_fbp_sync.plist` (`chmod 0644`) và đọc/ghi trực tiếp qua `NSUserDefaults`/`FBPPrefs` bên trong sandbox `com.facebook.Facebook`, bỏ lọc `za*` ở `ZAFBPExportCurrentPrefsState` để đồng bộ 2 chiều thật giữa app Facebook và ZAIO.\n- Hook `FBPSettingsMenuController -rebuild` & `FBPSettingsDetailController -initWithCategory:` tiêm trực tiếp đủ 8 công tắc mới vào đúng 3 đề mục (**Reels**, **Xác nhận**, **Menu bên**) trong menu **FacebookPlus** bên trong app Facebook.\n- Sửa căn giữa hộp xác nhận Thích (`FBPAlert`) & Lưu Bookmark (`zaConfirmBookmark`) bằng hook `FBPAlert -setCard:` + `FBPAlertWindow -layoutSubviews` (gỡ constraint đẩy lệch `card` và ép `centerX`/`centerY`); bổ sung đọc `accessibilityLabel`/`accessibilityValue` cho ComponentKit khi ẩn `Cũng từ Meta` / `Nâng cấp` / `Trợ giúp & hỗ trợ`.",
           "useSpacing": true
         },
         {
