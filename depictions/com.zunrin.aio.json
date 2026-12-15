@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.14",
+          "title": "A-ZunrinAIO 1.3.15",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.14"
+          "text": "1.3.15"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.14)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.15)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.15 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.90 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Giữ nguyên 100% lớp bảo vệ chống crash `TrollDecrypt` & app ngoài của `1.3.14` (`main.m`, `ZAIO_Profiler.plist`, `ZAIO_SwipeDual.plist`, `ADockX.plist`, `verify.py`)**.\n- **Zunrin TikTok++ `1.2.90` (`TikTokPlusPlusUnified.m`)**:\n- Sửa crash đệ quy trên `AWEFeedPlayerBottomProgressBar` (subclass của `AWEDemaciaPlayerProgressSlider`) bằng cách tách riêng `static IMP` từng base class + hook `limitTapArea`, `parallelGestureEnabled` & `allowsDraggableProgressbar`; xóa `[win hitTest:pt withEvent:nil]` trong `tpp_isTouchInProgressBarZone`.\n- Siết chống vuốt ngang nhận nhầm thành vuốt dọc trên `UIScrollView` (`fabs(vel.x) > fabs(vel.y) * 0.80`).\n- Chặn bật bàn phím khi nhấn giữ copy bình luận/mô tả bằng hook `[UITextView becomeFirstResponder]`, `[UITextField becomeFirstResponder]`, `AWECommentPanelBaseCell` (`handleLongPress:`, `onLongPressComment`) và `shouldBeRequiredToFailByGestureRecognizer:` cho cả `UITapGestureRecognizer`.\n- **Senri Records (`SpamGuard.m`)**: cách ly `NotificationRecordsViewController` & `NotificationCell` khỏi `ZAIsZAIOPrefsController`/`ZADecorateListCell`/`ZAApplyUniformCellStyle`; hook cả `_TtC20SenriPreferencesHook16NotificationCell`; bù chiều cao font đậm SnowBoard (`+3pt`) & khóa thứ tự trên/dưới theo tọa độ Y gốc / `specifier.name`.\n- **Emoji → Laban Key hết giật khung (`ZAIO_SwipeDual.dylib`)**: theo dõi cửa sổ chuyển `Emoji → Laban` `0.50s` (`UIKeyboardImpl`), khóa cứng `preferredContentSize`, `UIInputSetHostView setFrame:` và `UIKeyboardWillChangeFrameNotification` về chiều cao Laban đã đo tránh tụt khung trung gian.\n- **Font SnowBoard đồng bộ ShareSheet Photos & mọi app (`helper.m`, `ZAIO_ShareFont.dylib`, `SpamGuard.m`)**: quét đủ key SnowBoard 1.5.x + cầu nối `SpringBoard`, nạp qua `CTFontManagerCreateFontDescriptorsFromURL`, hook thêm `CTFontCreateCopyWithAttributes`, `CTFontCreateCopyWithSymbolicTraits` và `UIFont` class methods.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Khôi phục chỉnh kích thước & vị trí `WeatherLS` realtime an toàn tuyệt đối (không dùng `transform`, không vòng lặp `layoutSubviews`)**:\n- `ZAWeatherLSApplySafeOverrides` áp dụng đồng bộ trên `layoutSubviews` (`ZAWeatherLSLayoutSafe`) và `applyCurrentStyle` (`ZAWeatherLSApplyStyleHook`): giữ `wv.transform = Identity` và không đụng `iconIV.transform` (tránh xung đột animation scale của `WeatherLS` & phình bounds gây Jetsam).\n- Chỉnh cỡ chữ (`zaHourScale`, `zaDateScale`, `zaWeatherScale`) qua font + nới nhẹ `timeLbl.frame` khi dùng frame-based layout; chỉnh cỡ icon (`zaIconScale`) qua Width/Height constraint hoặc `iconIV.bounds`; chỉnh vị trí X/Y (`zaXRatio`, `zaYRatio`) qua `wv.frame.origin` (không đổi `size`, chỉ gán khi lệch > 1.5pt) kèm reset `xOffset = 0, yOffset = 0`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.3.2 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Gỡ bỏ hoàn toàn hook `layoutSubviews` của `WeatherLS` (`ZAWeatherLSLayout`) gây tự Respring / Safe Mode khi kéo Màn hình khóa**:\n- Xác định `WeatherLS.dylib` (`BVNLockInfoView`) dùng `setFrame:` kết hợp `CAKeyframeAnimation` `transform.scale` trên `iconImageView`; việc hook `layoutSubviews` + sửa `wv.transform` / `iconIV.transform` gây phình `bounds` và vòng lặp layout khiến `SpringBoard` bị Jetsam/crash khi vuốt mở Màn hình khóa từ trên xuống.\n- Chuyển sang hook `applyCurrentStyle` và `applyAnchorTop:inset:` (`ZAWeatherLSApplySafeOverrides`), chỉ chỉnh font label + constraint kích thước icon và đặt `center` an toàn 1 lần sau `dispatch_async`, không đụng `layoutSubviews`, `transform` hay tắt AutoLayout constraint.",
           "useSpacing": true
         },
         {
