@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.34",
+          "title": "A-ZunrinAIO 1.3.35",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.34"
+          "text": "1.3.35"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.34)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.35)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.35 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Filza & Bàn phím Full App + Chặn Swipe ở Reels (`resources/ZASwipeDual.plist`, `scripts/build_aio.py`, `src/ZASwipeDual.m`)**:\n- Bổ sung `com.tigisoftware.Filza` + `Executables: [Filza, Filza_]` (`Mode: Any`) vào `ADockX.plist` và `ZASwipeDual.plist`; không bao giờ chặn `Filza` trong `ZASwipeDualIsHideJailApp`.\n- Chặn `ZASwipeDualHandler` không xử lý cử chỉ vuốt cạnh phải/trái khi đang mở **Facebook Reels** (`ZASDIsFacebookReelsActive`), ngăn tình trạng vuốt mạnh mở lộ Sidebar trái làm mất khóa vuốt của ZFB++.\n- **Fix công tắc tổng Lynx / DockX tự bật lại sau Respring (`src/SpamGuard.m`)**:\n- Sửa `ZASyncLynxPrefsFiles` (bỏ dòng ép `merged[@\"enabled\"] = @(ZAMasterIsEnabled())`) và `ZASyncDockXPrefsFiles` (chỉ đặt mặc định khi `nil`), đồng thời ưu tiên file đĩa trước cache `cfprefsd`.\n- **ZFB++: Xác nhận Bỏ Thích / Bỏ Lưu, Ẩn Toast Bloks & Thẻ Shopee / `.php` (`src/SpamGuard.m`)**:\n- Hook thêm `BKToastManager`, `BKToastPresenter`, `BKToastPresenterWindow`, `FBAggregatedToastQueue` cho `zaHideSaveToast`.\n- Mở rộng `ZAFBPHideReelsClutterInViewIfNeeded` (450 nodes, đọc `accessibilityLabel`/`accessibilityValue`, nhận diện class `AffiliateLink`/`ProductTag`/`ProductExtensions`) và `zaHideShopeePhpComments` trên cả `UITableViewCell`.\n- Mở rộng `ZAFBPControlIsBookmarkButton` & thêm `ZAFBPControlIsLikeButton` để hộp xác nhận chạy cả lúc **Thích / Bỏ thích** và **Lưu / Bỏ lưu**.\n- **Fix Font `guicache` (`app/helper.m`) & Tab `Pin & Hao` (`src/SpamGuard.m`)**:\n- Kill thêm `ShareUI`, `ActivityViewService`, `DocumentManager`, `Files` và chạy `/var/jb/usr/bin/guicache` trước `uicache -a`.\n- Nâng cấp Tab 4 `Pin & Hao` chấm điểm & hiển thị % mức độ tác động chi tiết của từng Tweak (`.dylib`) theo CPU tiến trình thực tế + hook chậm + signature; bỏ tự động chép clipboard trong `ZAShareTextAsTXTFile` để xuất duy nhất 1 file `.txt`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZFB++ Sidebar không còn đè lẹm lên nhau (`SpamGuard.m`)**: bỏ `+ 8.0` cứng trong `ZAFBPHookDynLayoutAttrs`, thay bằng đo `gap` thực tế giữa 2 item liên tiếp cùng cột để `Đã lưu` không đè vào `Avatar`.\n- **ZFB++ Menu chuẩn `Zunrin TikTok++` (`SpamGuard.m`)**: bổ sung Header Card nổi bật (`ZFB++ · Facebook 581.0.0`), nền `#0A0A0F`, card `#14141C` viền mảnh và rút gọn mô tả cell 1 dòng sắc nét.\n- **ZFB++ Reels (`SpamGuard.m`)**: thêm công tắc **`Ẩn thông báo nhỏ khi Lưu / Bỏ lưu`** (`zaHideSaveToast` hook `FBToastPresenter` + `FBToastContainerView`), bổ sung `FBShortsPersistentScrubberView` + giữ các `superview` Scrubber luôn hiện liên tục, thêm `UIControl -sendAction:to:forEvent:` xác nhận nút Lưu/Bookmark, và hook thêm `viewDidLayoutSubviews` + restore tới `1.5s` cho bình luận Reels.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.23 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZFB++ Sidebar không còn khoảng trống đen (`SpamGuard.m`)**: hook động trực tiếp mọi `UICollectionViewLayout` class trong Menu/Sidebar (`ZAFBPEnsureLayoutClassHooked`) và `UITableViewDelegate` (`tableView:heightForRowAtIndexPath: -> 0.001` cho row ẩn) để tự dồn hàng/cột khít hoàn toàn.\n- **ZFB++ Reels ProgressBar hiện liên tục (`SpamGuard.m`)**: sửa điều kiện `Class c5` bị `nil` khiến 4 Swift Scrubber class chưa được hook, đồng thời hook `setHidden:` & `setAlpha:` giữ ProgressBar luôn hiển thị (`hidden = NO, alpha = 1.0`) khi bật `Tối ưu thanh tua ProgressBar`.\n- **ZFB++ Chặn nhấn giữ video Reels & Xác nhận Lưu Bookmark (`SpamGuard.m`)**: mở rộng nhận diện Reels qua `ZAFBPWindowHasActiveReelsScrubber` + 64 hops responder để chặn `UILongPressGestureRecognizer` vùng giữa video, và chặn tầng `presentViewController:` cho mọi Save sheet (`ZAFBPVCOrChildIsSaveSheet`) khi bật `Xác nhận Lưu (Bookmark)`.",
           "useSpacing": true
         },
         {
