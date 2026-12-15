@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.38",
+          "title": "A-ZunrinAIO 1.3.39",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.38"
+          "text": "1.3.39"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.38)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.39)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.39 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix dứt điểm crash Facebook khi khởi động (`src/SpamGuard.m`)**:\n- Xóa bỏ `objc_copyClassList` trong `ZAFBPInstallZunrinEnhancements` (nguyên nhân gây `realizeAllClasses` → `SIGSEGV 0x0` và watchdog `5.00s` trong log `060158`), thay bằng `NSClassFromString(...)` trực tiếp trên các class Toast của Facebook 581 (`FBSaveFlowManager`, `FDSToast`, `FDSInstantFeedback`, `FDSToastFromQueue`, `FDSInstantFeedbackFromQueue`).\n- **Fix crash bàn phím `vn.com.vng.labankey.keyboard` trên nhiều app (`resources/ZASwipeDual.plist`, `src/ZASwipeDual.m`, `app/main.m`)**:\n- Gỡ bỏ `vn.com.vng.labankey.keyboard` (`.appex`) khỏi `ZASwipeDual.plist` và `ZAUpdateSwipeDualPlistOnDevice` trong `app/main.m`; chặn mọi `.appex/` trong `ZASwipeDualInit` để không tiêm `ADockX` / `ZAIO_SwipeDual` làm crash extension bàn phím Laban Key.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZFB++ (`SpamGuard.m`)**:\n- Đổi toàn bộ nút `UISwitch` sang màu xanh lá chuẩn (`UISwitch.onTintColor = UIColor.systemGreenColor`).\n- Giảm lag giật Reels: kiểm tra `vel.x`/`tr.x` trước khi duyệt cây VC/View; giới hạn quét clutter/smooth tối đa `0.35s/lần` và chỉ chạy khi bật công tắc tương ứng.\n- Sửa bảng Bookmark không bị cắt nửa chữ (`expandBottomSheetAnimated:YES` trực tiếp trên `FBBottomSheet`) và hook đủ tất cả class Toast (`FBToastPresenter`, `_FBToastPresenter`, `FBToastContainerView`, `_FBToastContainerView`, `BKToastViewController`, `FBConfirmationToastViewController`, `_FBConfirmationToastViewController`).\n- Chặn Double-Tap thích video Reels khi bật **`Xác nhận Thích (Like)`** (`feedLike`), hiển thị hộp thoại xác nhận trước khi thả tim.\n- **Zunrin TikTok++ `1.2.97` (`TikTokPlusPlusUnified.m`)**:\n- Thêm công tắc **`Ẩn video Quan hệ đối tác trả phí`** (`kPrefHidePaidPartnership`) trong mục Bảng tin / Feed.\n- Mở rộng vùng chạm `AWEFeedPlayerBottomProgressBar -pointInside:withEvent:` (`±18pt` dọc) và nhường 100% gesture từ `UIScrollView` khi chạm vùng ProgressBar để tua nhạy không mất tín hiệu.\n- Siết khóa vuốt ngang chuyển tab top bar (`14` responder steps & hạ ngưỡng `vel.x > 12 / tr.x > 2`) để vuốt mạnh trái -> phải không nhảy qua tab lân cận.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.27 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix 3 lỗi báo cáo (`SpamGuard.m`)**:\n- **Khóa vuốt trái/phải Reels triệt để**: bổ sung `ZAFBPIsCurrentlyViewingReelsInWindow` + hook `UIPanGestureRecognizer -setState:` (bao gồm `UIScreenEdgePanGestureRecognizer` & custom pan) để chặn mọi thao tác vuốt ngang lệch khỏi thanh ProgressBar.\n- **Hết đúp 2 bảng xác nhận Bookmark**: thêm cờ `gZAFBPConfirmShowing` + cửa sổ bypass `gZAFBPBookmarkBypassUntil` (`2.5s`) để luôn chỉ hiện đúng 1 hộp xác nhận duy nhất.\n- **Hết lệch & tràn phải Banner `ZFB++`**: tự động căn lại kích thước `headerCard` theo `CGRectGetWidth(self.tableView.bounds)` trong `viewDidLayoutSubviews`.",
           "useSpacing": true
         },
         {
