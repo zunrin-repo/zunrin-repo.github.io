@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.30",
+          "title": "A-ZunrinAIO 1.3.31",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.30"
+          "text": "1.3.31"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.30)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.31)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.31 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn cấp đơ màn hình khởi động Facebook (`SpamGuard.m`)**: tách `ZAFBPMasterIndexForKey` ra khỏi `ZAFBPCategoriesCatalog()` (`UIColor`/UIKit) và thay kiểm tra Master Toggle bằng mảng C thuần `gZAFBPMasterFlags[8]` để `FBPPrefs -boolForKey:` không bao giờ bị deadlock/gọi lồng khi Facebook khởi động trên background thread.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Chặn crash Tệp (`com.apple.DocumentsApp`), Ảnh, Zalo, Grab, AppStore & app ngân hàng (`main.m`, `ZASwipeDual.plist`, `build_aio.py`)**: loại bỏ các bundle nhạy cảm khỏi `ZAIO_SwipeDual.plist`, `ADockX.plist` và `leftPan.plist` dựa theo log `ZunrinAIO_FullNgay_15122026_174108.txt` (`readClass pointer authentication trap`).\n- **Đổi tên `FacebookPlus` -> `ZFB++` & kích hoạt toàn bộ hook load trễ (`SpamGuard.m`, `build_aio.py`)**: tách cờ hook theo từng class (lắng nghe `NSBundleDidLoadNotification` & `UIApplicationDidBecomeActiveNotification`) để mọi class Reels/Comments/Save/BottomSheet của Facebook 581.0.0 đều được hook; bổ sung 2 công tắc ẩn thẻ khảo sát trải nghiệm trang web (`zaHideWebExperienceSurvey`) & gợi ý Hồ sơ hẹn hò (`zaHideDatingProfileCard`).\n- **Zunrin TikTok++ `1.2.94`**: xóa đoạn ép hiện `ProgressBar` phụ còn sót ở `tpp_adjustFeedFloatingButtonsInContainer` (giới hạn chỉ `AWEFeedPlayerBottomProgressBar` chính) để hết 2 chấm / 2 thanh ProgressBar và kéo tua được ngay.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.18 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.93 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Phục hồi sạch từ nền `A-ZunrinAIO 1.3.15` & `Zunrin TikTok++ 1.2.90`** (giữ nguyên `ZAIO_ShareFont` đã gỡ bỏ để ShareSheet & App Tệp không đơ và giữ nguyên bản vá `TrollDecrypt`).\n- **Zunrin TikTok++ `1.2.93`**: sửa lỗi crash khi bấm vào avatar tác giả (`AWEPlayInteractionUserAvatarElementViewModel` dùng đúng `id` thay vì `BOOL` + hook `currentStoryAvatarEntrance` trả `nil`), hook thêm `TIKTOKFeedSurveyManager` chặn khảo sát `\"Video này có hữu ích với bạn không?\"`, giữ thanh ProgressBar không bị nhân đôi & kéo tua mượt.\n- **FacebookPlus (`SpamGuard.m`)**: hook thẳng `FBPSettingsDetailController` (`viewDidLoad`, `reloadCurrentCategory`, `rowsInSection:`, `initWithCategory:`) và `FBPSettingsMenuController` (`rebuild`, `rebuildSearchResults`) để chèn trực tiếp đủ 8 công tắc mới vào `_sections` trong menu **FacebookPlus** bên trong app Facebook (Reels / Xác nhận / Menu bên).",
           "useSpacing": true
         },
         {
