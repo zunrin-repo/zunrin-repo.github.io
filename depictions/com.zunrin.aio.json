@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.26",
+          "title": "A-ZunrinAIO 1.3.27",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.26"
+          "text": "1.3.27"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.26)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.27)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.27 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix 3 lỗi báo cáo (`SpamGuard.m`)**:\n- **Khóa vuốt trái/phải Reels triệt để**: bổ sung `ZAFBPIsCurrentlyViewingReelsInWindow` + hook `UIPanGestureRecognizer -setState:` (bao gồm `UIScreenEdgePanGestureRecognizer` & custom pan) để chặn mọi thao tác vuốt ngang lệch khỏi thanh ProgressBar.\n- **Hết đúp 2 bảng xác nhận Bookmark**: thêm cờ `gZAFBPConfirmShowing` + cửa sổ bypass `gZAFBPBookmarkBypassUntil` (`2.5s`) để luôn chỉ hiện đúng 1 hộp xác nhận duy nhất.\n- **Hết lệch & tràn phải Banner `ZFB++`**: tự động căn lại kích thước `headerCard` theo `CGRectGetWidth(self.tableView.bounds)` trong `viewDidLayoutSubviews`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Giữ nguyên 100% lớp bảo vệ chống crash `TrollDecrypt` & app ngoài của `1.3.14` (`main.m`, `ZAIO_Profiler.plist`, `ZAIO_SwipeDual.plist`, `ADockX.plist`, `verify.py`)**.\n- **Zunrin TikTok++ `1.2.90` (`TikTokPlusPlusUnified.m`)**:\n- Sửa crash đệ quy trên `AWEFeedPlayerBottomProgressBar` (subclass của `AWEDemaciaPlayerProgressSlider`) bằng cách tách riêng `static IMP` từng base class + hook `limitTapArea`, `parallelGestureEnabled` & `allowsDraggableProgressbar`; xóa `[win hitTest:pt withEvent:nil]` trong `tpp_isTouchInProgressBarZone`.\n- Siết chống vuốt ngang nhận nhầm thành vuốt dọc trên `UIScrollView` (`fabs(vel.x) > fabs(vel.y) * 0.80`).\n- Chặn bật bàn phím khi nhấn giữ copy bình luận/mô tả bằng hook `[UITextView becomeFirstResponder]`, `[UITextField becomeFirstResponder]`, `AWECommentPanelBaseCell` (`handleLongPress:`, `onLongPressComment`) và `shouldBeRequiredToFailByGestureRecognizer:` cho cả `UITapGestureRecognizer`.\n- **Senri Records (`SpamGuard.m`)**: cách ly `NotificationRecordsViewController` & `NotificationCell` khỏi `ZAIsZAIOPrefsController`/`ZADecorateListCell`/`ZAApplyUniformCellStyle`; hook cả `_TtC20SenriPreferencesHook16NotificationCell`; bù chiều cao font đậm SnowBoard (`+3pt`) & khóa thứ tự trên/dưới theo tọa độ Y gốc / `specifier.name`.\n- **Emoji → Laban Key hết giật khung (`ZAIO_SwipeDual.dylib`)**: theo dõi cửa sổ chuyển `Emoji → Laban` `0.50s` (`UIKeyboardImpl`), khóa cứng `preferredContentSize`, `UIInputSetHostView setFrame:` và `UIKeyboardWillChangeFrameNotification` về chiều cao Laban đã đo tránh tụt khung trung gian.\n- **Font SnowBoard đồng bộ ShareSheet Photos & mọi app (`helper.m`, `ZAIO_ShareFont.dylib`, `SpamGuard.m`)**: quét đủ key SnowBoard 1.5.x + cầu nối `SpringBoard`, nạp qua `CTFontManagerCreateFontDescriptorsFromURL`, hook thêm `CTFontCreateCopyWithAttributes`, `CTFontCreateCopyWithSymbolicTraits` và `UIFont` class methods.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.14 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.89 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Rollback sạch từ `1.3.13` / `1.2.88` về nền `1.3.12` / `1.2.87` và sửa lại từ nguyên nhân gốc bằng binary/plist thật**:\n- **TrollDecrypt & App ngoài hết crash tận gốc (`main.m`, `ZASwipeDual.plist`, `ZAProfiler.plist`, `ADockX.plist`, `helper.m`, `verify.py`)**: sửa `ZAUpdateSwipeDualPlistOnDevice()` bỏ qua toàn bộ app cài qua `_TrollStore` (`com.fiore.trolldecrypt`, `com.opa334.*`, `Filza`, `Terminal`, `iCleaner`, `Choicy`, `Crane`, Shopee) và chủ động lọc sạch khỏi `ZAIO_SwipeDual.plist` lúc `postinst`; loại bỏ `com.apple.UIKit` khỏi cả `ZAIO_Profiler.plist` & `ADockX.plist`; `verify.py` xác minh 0 plist chứa `com.apple.UIKit` / `trolldecrypt` / `TrollStore`.\n- **Senri Records nạp hook lúc lazy-load & cân đối tự động (`SpamGuard.m`)**: phát hiện `SenriPreferenceBundle` nạp trễ khi bấm mở menu (`loadAndReturnError:`), thêm `ZAInstallSenriHooksIfNeeded()` gọi cả lúc mở Senri lẫn từ `ZANavPushVC` & `SGInstallHooks()`; ưu tiên `cell.textLabel`/`detailTextLabel` + khóa vai trò `ZASenriLabelRoleKey` chống đảo tiêu đề/nội dung; `ZASenriBalancedCardHeight` đo đúng `lineHeight` cộng thêm `rowGap` vào cả chiều cao bảng lẫn khung Live Preview.\n- **Emoji → Laban Key hết giật (`ZAIO_SwipeDual.dylib`)**: gỡ hook ép animation/guesswork ở `1.3.12`, bù chiều cao placeholder `~216pt` trong `ZAKBAdjustSize` ngay khi chuyển sang Laban Key bằng `ZA_LabanRemotePrefH_v1` / `ZA_EmojiDeltaV3`.\n- **Font SnowBoard đồng bộ trên ShareSheet Ảnh (`ZAIO_ShareFont.dylib`, `helper.m`, `postinst`)**: thêm `SharingXPCHelper`, nạp `libSandy` (`SnowBoard`), đồng bộ font sang `/var/jb/Library/Application Support/ZAShareFont/` ngay trong `postinst` & `--fix-snowboard-fonts`, hook đủ 5 hàm CoreText (`CTFontCreateUIFontForLanguage`, `CTFontCreateWithFontDescriptor*`, `CTFontCreateWithName*`) theo trọng số biến thiên `wght`.\n- **Zunrin TikTok++ `1.2.89` (`TikTokPlusPlusUnified.m`)**: tách sạch vuốt ngang khỏi `UIScrollView` dọc, mở rộng vùng chạm `48pt` cho mọi thanh ProgressBar (`AWEFeedPlayerBottomProgressBar`, `AWEDemaciaPlayerProgressSlider`, `TTKMediaDefaultProgressBarView`, `AWEFeedProgressSlider`, `Vibe*`) + khóa toàn bộ cuộn/chuyển trang trong vùng ProgressBar, và hook `[UIResponder becomeFirstResponder]` chặn bật bàn phím lúc nhấn giữ copy bình luận/mô tả.",
           "useSpacing": true
         },
         {
