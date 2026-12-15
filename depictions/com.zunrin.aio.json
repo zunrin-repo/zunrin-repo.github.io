@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.23",
+          "title": "A-ZunrinAIO 1.3.24",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.23"
+          "text": "1.3.24"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.23)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.24)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.24 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZFB++ Sidebar không còn đè lẹm lên nhau (`SpamGuard.m`)**: bỏ `+ 8.0` cứng trong `ZAFBPHookDynLayoutAttrs`, thay bằng đo `gap` thực tế giữa 2 item liên tiếp cùng cột để `Đã lưu` không đè vào `Avatar`.\n- **ZFB++ Menu chuẩn `Zunrin TikTok++` (`SpamGuard.m`)**: bổ sung Header Card nổi bật (`ZFB++ · Facebook 581.0.0`), nền `#0A0A0F`, card `#14141C` viền mảnh và rút gọn mô tả cell 1 dòng sắc nét.\n- **ZFB++ Reels (`SpamGuard.m`)**: thêm công tắc **`Ẩn thông báo nhỏ khi Lưu / Bỏ lưu`** (`zaHideSaveToast` hook `FBToastPresenter` + `FBToastContainerView`), bổ sung `FBShortsPersistentScrubberView` + giữ các `superview` Scrubber luôn hiện liên tục, thêm `UIControl -sendAction:to:forEvent:` xác nhận nút Lưu/Bookmark, và hook thêm `viewDidLayoutSubviews` + restore tới `1.5s` cho bình luận Reels.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZSSuite -> FacebookPlus (`build_aio.py`, `SpamGuard.dylib`)**: rút gọn chỉ giữ đúng **1 công tắc tổng `Bật FacebookPlus` (`fbpMasterEnabled`)** trong `Facebook.plist`; chuyển `FacebookPlus.dylib` sang `Application Support/ZSSuiteFacebookPlus/` để `ZAMaybeLoadFacebookPlusIfEnabled` nạp `dlopen` đúng theo trạng thái công tắc trong app Facebook.\n- **Senri Records (`SpamGuard.dylib`)**: thêm mục **`Tùy chỉnh bố cục`** vào nút 3 chấm (`zaSenriRowHeight`, `zaSenriSideInset`, `zaSenriRowGap`, `zaSenriIconScale`) cho phép chỉnh trực tiếp chiều cao dòng, lề 2 bên, khoảng ngăn cách và cỡ icon không làm cắt chữ.\n- **Bàn phím Emoji & Laban Key (`ZAIO_SwipeDual.dylib`)**: hook `UIInputViewAnimationStyle` (`animated` trả `NO`, `duration` trả `0.0` trong `0.70s` sau khi bấm Globe) triệt tiêu giật khung chiều Emoji → Laban Key.\n- **Sửa nhanh mất loa (`zunrin-helper`, `SpamGuard.dylib`, `Sileo`)**: thêm tham số `--fix-audio` (`killall -9 mediaserverd audiomxd coreaudiod`) và nút **`Sửa nhanh mất loa (Restart Audio)`** ngay dưới Userspace Reboot trong mục Sileo.\n- **Zunrin TikTok++ 1.2.86 (`TikTokPlusPlusUnified.m`)**: bỏ nuốt `UITouchPhaseEnded` trong `windowSendEvent`, chuyển chống bấm nhầm sang `controlSendAction` / `controlSendUIAction`, cho phép vuốt quay về Feed khi đang ở trang Profile (`contentOffset.x > width*0.55`) tránh đơ/lag, và sửa `handleSwipeBack:` kiểm tra `activeCategory`/`selectedCategory`/`currentCategory` + chỉ dismiss khi vuốt phải từ danh mục gốc.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.10 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.85 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZSSuite -> FacebookPlus (`build_aio.py`, `SpamGuard.dylib`)**:\n- Đổi tên mục `Facebook` trong `Root.plist` & `Root.strings` của `SocialSuitePrefs.bundle` thành `FacebookPlus`.\n- Chuyển `Facebook.plist` về domain `com.bvn.socialsuite` (khớp `SocialFacebookListController`), bổ sung công tắc tổng `Bật FacebookPlus` (`fbpMasterEnabled`) ở đầu danh sách + 42 switch `PSSwitchCell` chuẩn key `FacebookPlus`.\n- Cập nhật `ZASyncFacebookPlusBridge` đọc hợp nhất `com.bvn.socialsuite.plist` & `com.zunrin.fbplus.plist`, lọc whitelist 42 key, hỗ trợ bật/tắt tổng qua `fbpMasterEnabled` và lắng nghe cả `com.bvn.socialsuite/ReloadPrefs`.\n- **Senri Records (`SpamGuard.dylib`)**: bỏ sửa `NSLayoutConstraint`/frame làm cắt nội dung row; dùng `CGAffineTransformMakeScale` (`0.74–0.82`) giữ nguyên layout chữ & thời gian.\n- **Bàn phím Emoji & Laban Key (`ZAIO_SwipeDual.dylib`)**: lưu timestamp `gZAKBLastGlobeTs` tắt animation ở cả chiều Emoji -> Laban Key và giữ chiều cao placeholder `gZAKBLabanVisibleH` trong `ZAKBAdjustSize` lúc UIKit wake-up.\n- **SnowBoard Fonts (`zunrin-helper`)**: bổ sung xóa cache `com.apple.FontRegistry`, thêm các bundle UIKit phổ biến (`MobileSlideShow`, `DocumentsApp`, `Preferences`, `springboard`) và chạy `snowboardutil refresh` (nếu có).\n- **Zunrin TikTok++ 1.2.85 (`TikTokPlusPlusUnified.m`)**:\n- Khóa cứng logic nhận diện quốc gia (`[LOCKED — DO NOT MODIFY ORDER]`).\n- Thêm `Tỉ lệ thông tin thumbnail` (`kPrefGridInfoScale`, 70%–140%) trong mục **Hồ sơ** chỉnh đồng bộ kích thước chữ/icon/pill trên lưới video tác giả.\n- Thêm 3 công tắc mới trong mục **Bảng tin (Feed)**: **Chống bấm nhầm nút khi lướt** (`kPrefAntiAccidentalFeedTap`), **Khóa vuốt ngang đổi tab Top Bar** (`kPrefLockFeedTopTabSwipe`) và **Khóa vuốt trái mở Hồ sơ** (`kPrefLockSwipeLeftToProfile`).",
           "useSpacing": true
         },
         {
