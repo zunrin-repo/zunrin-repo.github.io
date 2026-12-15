@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.33",
+          "title": "A-ZunrinAIO 1.3.34",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.33"
+          "text": "1.3.34"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.33)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.34)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.34 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Bàn phím Full App (kể cả Filza) (`resources/ZASwipeDual.plist`, `src/ZASwipeDual.m`, `scripts/build_aio.py`)**:\n- Mở rộng Filter của `ADockX.plist` (`com.apple.UIKit` + `com.apple.springboard`) và `ZASwipeDual.plist` (`com.apple.UIKit`) để **DockX**, **OLED đen tuyền**, **giữ chiều cao Emoji = Laban Key**, **chuyển bàn phím qua nút Globe** và **ẩn nút Quả cầu/Mic** hoạt động đầy đủ trên **Filza**, **Tệp**, **App Store**, **Ảnh** và toàn bộ ứng dụng.\n- Thêm công tắc **`Áp dụng bàn phím cho mọi ứng dụng (Full App)`** (`KeyboardFullAppEnabled`, mặc định BẬT) trong mục `Bàn phím` của ZAIO, vẫn tự động bỏ qua `TrollDecrypt`, `TrollStore` và các app ẩn jailbreak (Shopee/ví điện tử).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZFB++ Sidebar không còn khoảng trống đen (`SpamGuard.m`)**: hook động trực tiếp mọi `UICollectionViewLayout` class trong Menu/Sidebar (`ZAFBPEnsureLayoutClassHooked`) và `UITableViewDelegate` (`tableView:heightForRowAtIndexPath: -> 0.001` cho row ẩn) để tự dồn hàng/cột khít hoàn toàn.\n- **ZFB++ Reels ProgressBar hiện liên tục (`SpamGuard.m`)**: sửa điều kiện `Class c5` bị `nil` khiến 4 Swift Scrubber class chưa được hook, đồng thời hook `setHidden:` & `setAlpha:` giữ ProgressBar luôn hiển thị (`hidden = NO, alpha = 1.0`) khi bật `Tối ưu thanh tua ProgressBar`.\n- **ZFB++ Chặn nhấn giữ video Reels & Xác nhận Lưu Bookmark (`SpamGuard.m`)**: mở rộng nhận diện Reels qua `ZAFBPWindowHasActiveReelsScrubber` + 64 hops responder để chặn `UILongPressGestureRecognizer` vùng giữa video, và chặn tầng `presentViewController:` cho mọi Save sheet (`ZAFBPVCOrChildIsSaveSheet`) khi bật `Xác nhận Lưu (Bookmark)`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.22 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.96 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZFB++ UI mới chuẩn `Zunrin TikTok++` (`SpamGuard.m`)**:\n- Thay thế toàn bộ menu cũ của `FacebookPlus` (`FBPSettingsMenuController`/`FBPSettingsDetailController`) bằng `ZAFBPMenuViewController` & `ZAFBPDetailViewController` nền tối `#0B0B10`, card `#16161F`, icon badge 32×32 bo góc, thanh tìm kiếm & vuốt phải quay lại mượt, dịch **100%** Tiếng Việt tự nhiên.\n- Sửa triệt để vùng đen trong `Quảng cáo & Bảng tin` (`Ads & Feed`), xóa sạch mục `ZFB++` (`cat.plus`) và toàn bộ mục từ `Nhật ký (Logs)` trở xuống (`cat.notify`, `cat.logs`).\n- Đổi tên nút vào trong Sidebar Facebook thành **`ZFB++`** (`FBPSidebarEntryRow -layoutSubviews`).\n- Đưa `Ẩn mục Trợ giúp và hỗ trợ` ra khỏi `Giao diện` về đúng `Menu bên (Sidebar)`, bổ sung 11 công tắc ẩn riêng từng mục Sidebar (`Meta AI`, `Kỷ niệm`, `Marketplace`, `Hẹn hò`, `Video / Reels`, `Nhóm`, `Bạn bè`, `Đã lưu`, `Bảng tin`, `Sự kiện`, `Chơi game`) kèm hook `FBBookmarksMasonryGridCollectionViewLayout` tự động dồn khung lưới xóa sạch khoảng trống.\n- **Zunrin TikTok++ `1.2.96`**: phục hồi sạch ProgressBar `AWEFeedPlayerBottomProgressBar` theo nền `1.2.83` (hết 2 chấm / 2 thanh và kéo tua mượt).\n- **Zunrin TikTok++ `1.2.96`**: phục hồi hoàn toàn logic ProgressBar sạch theo bản `1.2.83` (`AWEFeedPlayerBottomProgressBar` chỉ chỉnh hiển thị/màu tím, gỡ bỏ mọi hook cảm ứng/gesture gây 2 chấm & kẹt tua từ `1.2.89`–`1.2.95`).\n- **ZFB++ (`SpamGuard.m`, `build_aio.py`)**:\n- Đổi sạch mọi chuỗi `\"Facebook Plus\"` / `\"FacebookPlus\"` trong `FacebookPlus.bundle/*.strings` sang `\"ZFB++\"`.\n- Hook thẳng `_TtC27FBShortsXAndCommentKitSwift35FBShortsSaveBottomSheetOpenerHolder -opener` (Xác nhận Lưu Bookmark trên Reels), `_TtC27FBShortsXAndCommentKitSwift30FBShortsShareSheetOpenerHolder -opener` + hủy `UILongPressGestureRecognizer` vùng giữa Reels (Tắt nhấn giữ mở Chia sẻ), và gọi `expandBottomSheetAnimated:` lên `bottomSheetHeightChangingDelegate` (Mở toàn phần bảng Bookmark).\n- Thêm công tắc riêng **`Ẩn “Trợ giúp và hỗ trợ”`** (`zaHideHelpSupport`) trong mục **Giao diện** của **ZFB++**.",
           "useSpacing": true
         },
         {
