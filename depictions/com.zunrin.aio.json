@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.11",
+          "title": "A-ZunrinAIO 1.3.12",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.11"
+          "text": "1.3.12"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.11)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.12)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.12 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.87 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix crash TrollDecrypt & app khác (`build_aio.py`, `ZAProfilerCore.h`)**: khoanh vùng `leftPan.plist` theo danh sách app của `ZASwipeDual.plist` (loại bỏ `com.apple.UIKit`, `TrollDecrypt`, `Filza`, `TrollStore`, `Terminal`); xóa toàn bộ hook bàn phím trùng ở `ZAProfilerCore.h`.\n- **Emoji → Laban Key hết giật (`ZAIO_SwipeDual.dylib`)**: bỏ gán sai `ZA_LabanKBVisibleH` vào `UIKeyboard` size, tách `ZA_LabanKBContentH`, hook `setInputMode:userInitiated:`, `setKeyboardInputModeFromSwitcher:`, `advanceToNextInputMode`, `setCurrentInputMode:`, `_UIRemoteInputViewController` / `UICompatibilityInputViewController` (`preferredContentSize` / `setPreferredContentSize:`), `UIInputWindowController`, và `UIInputViewSetNotificationInfo`.\n- **Tự sửa mất loa sau Userspace Reboot & nâng cấp Font SnowBoard (`zunrin-helper`, `SpamGuard.dylib`, `Sileo`)**: ghi cờ `com.zunrin.aio.pending_audio_fix` + tự phát hiện Userspace Reboot từ `SpringBoard`/`mediaserverd` (`sysctl`) để tự động chạy `--fix-audio` ngầm; mở rộng SnowBoard font sang `ShareSheetExtension` / `SharingViewService` / sandbox `PluginKitPlugin` & `chmod 755` cây `/var/jb/Library`.\n- **Senri Records Live Preview & Layout thật (`SpamGuard.dylib`)**: thêm `ZASenriLayoutEditorViewController` với khung Live Preview 2 thẻ mẫu và 5 slider realtime (`zaSenriRowHeight`, `zaSenriSideInset`, `zaSenriRowGap`, `zaSenriIconScale`, `zaSenriFontScale`), áp dụng trực tiếp vào `ZAPSHeightForRow` / `ZAPSEstimatedHeightForRow` / `ZAPSTableCellLayout` / `ZASenriConstrainCellIcon`.\n- **ZSSuite -> FacebookPlus (`build_aio.py`, `SpamGuard.dylib`)**: thêm nút **`Mở bảng Menu FacebookPlus`** mở đúng 11 danh mục `FacebookPlus v1.1.3` (`ZAFBPMenuViewController` / `ZAFBPDetailViewController`) kèm đồng bộ 2 chiều qua `com.zunrin.fbplus.sync.plist` & `com.zunrin.fbplus.state.plist`.\n- **Zunrin TikTok++ 1.2.87 (`TikTokPlusPlusUnified.m`)**: hook class/selector thật từ IPA `46.7.0` (`AWEFeedRootViewController`, `AWEFeedContainerTransitionController`, `AWESlidingViewController`, `AWESlidingScrollView`, `AWEPlayInteraction*Element`, `TTKECLiveSmallWindow*`, `AWEListDataController`) để khóa vuốt mở Hồ sơ, khóa vuốt Top Bar, chống bấm nhầm nút khi lướt, đưa Shop PiP lên góc phải trên, lọc video Ads/Quảng bá từ data, mở khóa tua Ảnh có âm thanh, reload ngay `kPrefGridInfoScale` và sửa dứt điểm vuốt lùi submenu.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Vá triệt để lỗi Jetsam tràn RAM `SpringBoard` (tự Respring) & Safe Mode khi vuốt/kéo Màn hình khóa**:\n- **`ZAWeatherLSLayout`**: Thêm cache RAM 4s + Darwin observer `com.BIENVANNHAT.weatherls/PrefsChanged`, bỏ reset `transform` mỗi frame khi chữ ký `bounds/center/rev` chưa đổi để chặn vòng lặp `layoutSubviews` 60–120 FPS; thay `valueForKey:` bằng `ZAObjPropSafe`.\n- **`ZALayoutBAView` (Bubble Apps)**: Thêm cache RAM 5s, cờ chống tái nhập `gZAInBALayout`, xóa `[baView.superview layoutIfNeeded]` đồng bộ bên trong `layoutSubviews`, thay `setValue:forKey:@\"originalFrame\"` bằng `objc_msgSend`.\n- **`ZAEnsureSecondaryLabelVisible` (Thông báo Màn hình khóa)**: Thay toàn bộ `valueForKey:` bằng `ZAObjPropSafe`, bọc `@autoreleasepool` trong `ZANCSeamlessLayout`/`ZANCContentLayout`, chỉ gọi `setNeedsLayout` 1 lần.\n- **`ZAImmCaptureScreenNow` (Immortalizer)**: Giảm kích thước ảnh xuống `0.5x` (giảm 75% RAM `SpringBoard`), giới hạn tối đa 3 ảnh trong `gZAImmortalLiveSnaps`, giãn timer 6.0s và tự xả toàn bộ cache khi nhận `UIApplicationDidReceiveMemoryWarningNotification`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.3.0 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Chống lặp Safe Mode không thoát được (`BVNVideoWall.dylib` ↔ `GraphitePlugin.dylib`)**:\n- Qua phân tích `SpringBoard-2026-12-14-203450.ips` và `202919.ips`: `BVNVideoWall.dylib` gọi `-[SpringBoard isShowingHomescreen]` trong lúc `+[SBMainSwitcherViewController sharedInstance]` đang chạy `dispatch_once`, gây đệ quy deadlock `_dispatch_once_wait` (`EXC_BREAKPOINT / SIGTRAP`).\n- Bổ sung `ZAInstallSBDeadlockGuardEarly()` hook sớm ngay trong `__attribute__((constructor))` của `SpringBoard` cho `+[SBMainSwitcherViewController sharedInstance]` và `-[SpringBoard isShowingHomescreen]` với biến bảo vệ độ sâu khởi tạo `gZASBMainSwitcherInitDepth` để ngắt vòng đệ quy khi khởi tạo.\n- **Sửa lỗi spam hàng loạt dòng `respring_stuck` trong `Dữ liệu phân tích++`**:\n- Bọc `ZACheckSpringBoardBootEvent` bằng `dispatch_once` và kiểm tra crash `.ips` / `intentional_respring` trước khi ghi nhận `respring_stuck` (chỉ ghi 1 lần khi thực sự kẹt boot không có `.ips`).\n- **Mở rộng `zunrin-helper` cho `AAAASnowBoardFontsSB.plist`**:\n- Bổ sung `ShareUI` và `SharingViewService` vào danh sách process/executable được mở rộng & làm mới trong `--fix-snowboard-fonts`.",
           "useSpacing": true
         },
         {
