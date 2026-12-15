@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.36",
+          "title": "A-ZunrinAIO 1.3.37",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.36"
+          "text": "1.3.37"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.36)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.37)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.37 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn cấp treo Respring (`respring_stuck`) (`resources/ZASwipeDual.plist`, `scripts/build_aio.py`, `scripts/verify.py`, `src/ZASwipeDual.m`)**:\n- Gỡ bỏ hoàn toàn `com.apple.UIKit` khỏi `ADockX.plist` và `ZAIO_SwipeDual.plist` (vốn làm ElleKit tiêm nhầm vào system app/daemon lúc Respring gây treo màn hình Respring), đồng thời khôi phục rào chắn cấm `com.apple.UIKit` cho mọi `.plist` trong `verify.py`.\n- Thay bằng danh sách đầy đủ ~80+ app người dùng & tiện ích hệ thống + `com.tigisoftware.Filza` + `Executables: [Filza, Filza_]` (`Mode: Any`), vẫn loại trừ `TrollDecrypt`, `TrollStore`, Shopee và các app nhạy cảm.\n- Siết chặt `ZASwipeDualInit`: chỉ chạy trong `/var/containers/Bundle/Application/`, `/Applications/`, `/var/jb/Applications/`, hoặc symlink Dopamine `/private/preboot/.../Applications/` (nhận Filza/Sileo/Zebra nhưng tuyệt đối chặn mọi system `.app` khởi động lúc Respring).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Làm lại sạch từ nền `1.3.24`**:\n- Gỡ bỏ `UIWindow -didAddSubview:` toàn cục và sửa `ZAFBPApplyReelsSmoothAndOverlayIfNeeded` để không ẩn nhầm Scrubber/PlayerControls khi bật `reelsHideOverlay`.\n- Siết `ZAFBPWindowHasActiveReelsScrubber` chỉ kích hoạt khi scrubber giao với `win.bounds` (`CGRectIntersectsRect`), tránh khóa nhầm vuốt ngang ở Feed/Profile.\n- Bổ sung hook `_showToast:inScope:animated:`, `BKToastViewController` & `FBConfirmationToastViewController` cho `zaHideSaveToast`.\n- Thêm sẵn `vn.com.vng.zingalo` / `vn.com.vng.zalo` vào `ZASwipeDual.plist` để vừa cài `.deb` là Zalo nhận ngay bàn phím OLED + DockX (khi chưa bật HideJail).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.25 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Bàn phím OLED + DockX cho app thường (`main.m`, `build_aio.py`)**: gỡ `vn.com.vng.zingalo` / `vn.com.vng.zalo` khỏi blacklist cứng khi chưa bật HideJail, đồng bộ luôn danh sách app an toàn vào `ADockX.plist` cùng với `ZAIO_SwipeDual.plist`.\n- **ZFB++ Reels (`SpamGuard.m`)**:\n- Thêm 3 công tắc mới trong mục `Reels`: **`Ẩn bảng hỏi khảo sát trong Reels`** (`zaHideReelsSurvey`), **`Ẩn thẻ sản phẩm Shopee / Hoa hồng`** (`zaHideReelsAffiliateProduct`), **`Tối ưu phát Reels mượt (giảm giật)`** (`zaReelsSmoothPlayback`).\n- Khắc phục giật lag Reels bằng cách bỏ qua quét BFS Feed card trên cell cao > 72% màn hình; ẩn mượt `reelsHideOverlay` ngay từ `layoutSubviews` đầu tiên.\n- Hook `didMoveToWindow` + `layer.opacity = 1.0` giữ ProgressBar hiện ngay từ video đầu tiên; khóa luôn `UIScrollView` cha bọc ngoài `FBShorts` khi bật khóa vuốt trái/phải.\n- Bung hết chiều cao bảng Bookmark (`expandBottomSheet`, `expandBottomSheetView`, `expandBottomSheetAnimated:`) và ẩn Toast lưu/bỏ lưu ngay khi `UIWindow -didAddSubview:`.\n- **ZFB++ Menu chuẩn `Zunrin TikTok++` (`SpamGuard.m`)**: nền `#000000`, card `#1C1C1E` bo góc `16pt`, chip đếm số tính năng đang bật ở header và hỗ trợ vuốt phải đóng/back.",
           "useSpacing": true
         },
         {
