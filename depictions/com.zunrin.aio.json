@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.22",
+          "title": "A-ZunrinAIO 1.3.23",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.22"
+          "text": "1.3.23"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.22)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.23)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.23 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZFB++ Sidebar không còn khoảng trống đen (`SpamGuard.m`)**: hook động trực tiếp mọi `UICollectionViewLayout` class trong Menu/Sidebar (`ZAFBPEnsureLayoutClassHooked`) và `UITableViewDelegate` (`tableView:heightForRowAtIndexPath: -> 0.001` cho row ẩn) để tự dồn hàng/cột khít hoàn toàn.\n- **ZFB++ Reels ProgressBar hiện liên tục (`SpamGuard.m`)**: sửa điều kiện `Class c5` bị `nil` khiến 4 Swift Scrubber class chưa được hook, đồng thời hook `setHidden:` & `setAlpha:` giữ ProgressBar luôn hiển thị (`hidden = NO, alpha = 1.0`) khi bật `Tối ưu thanh tua ProgressBar`.\n- **ZFB++ Chặn nhấn giữ video Reels & Xác nhận Lưu Bookmark (`SpamGuard.m`)**: mở rộng nhận diện Reels qua `ZAFBPWindowHasActiveReelsScrubber` + 64 hops responder để chặn `UILongPressGestureRecognizer` vùng giữa video, và chặn tầng `presentViewController:` cho mọi Save sheet (`ZAFBPVCOrChildIsSaveSheet`) khi bật `Xác nhận Lưu (Bookmark)`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZSSuite -> FacebookPlus (`build_aio.py`, `SpamGuard.dylib`)**:\n- Đổi tên mục `Facebook` trong `Root.plist` & `Root.strings` của `SocialSuitePrefs.bundle` thành `FacebookPlus`.\n- Chuyển `Facebook.plist` về domain `com.bvn.socialsuite` (khớp `SocialFacebookListController`), bổ sung công tắc tổng `Bật FacebookPlus` (`fbpMasterEnabled`) ở đầu danh sách + 42 switch `PSSwitchCell` chuẩn key `FacebookPlus`.\n- Cập nhật `ZASyncFacebookPlusBridge` đọc hợp nhất `com.bvn.socialsuite.plist` & `com.zunrin.fbplus.plist`, lọc whitelist 42 key, hỗ trợ bật/tắt tổng qua `fbpMasterEnabled` và lắng nghe cả `com.bvn.socialsuite/ReloadPrefs`.\n- **Senri Records (`SpamGuard.dylib`)**: bỏ sửa `NSLayoutConstraint`/frame làm cắt nội dung row; dùng `CGAffineTransformMakeScale` (`0.74–0.82`) giữ nguyên layout chữ & thời gian.\n- **Bàn phím Emoji & Laban Key (`ZAIO_SwipeDual.dylib`)**: lưu timestamp `gZAKBLastGlobeTs` tắt animation ở cả chiều Emoji -> Laban Key và giữ chiều cao placeholder `gZAKBLabanVisibleH` trong `ZAKBAdjustSize` lúc UIKit wake-up.\n- **SnowBoard Fonts (`zunrin-helper`)**: bổ sung xóa cache `com.apple.FontRegistry`, thêm các bundle UIKit phổ biến (`MobileSlideShow`, `DocumentsApp`, `Preferences`, `springboard`) và chạy `snowboardutil refresh` (nếu có).\n- **Zunrin TikTok++ 1.2.85 (`TikTokPlusPlusUnified.m`)**:\n- Khóa cứng logic nhận diện quốc gia (`[LOCKED — DO NOT MODIFY ORDER]`).\n- Thêm `Tỉ lệ thông tin thumbnail` (`kPrefGridInfoScale`, 70%–140%) trong mục **Hồ sơ** chỉnh đồng bộ kích thước chữ/icon/pill trên lưới video tác giả.\n- Thêm 3 công tắc mới trong mục **Bảng tin (Feed)**: **Chống bấm nhầm nút khi lướt** (`kPrefAntiAccidentalFeedTap`), **Khóa vuốt ngang đổi tab Top Bar** (`kPrefLockFeedTopTabSwipe`) và **Khóa vuốt trái mở Hồ sơ** (`kPrefLockSwipeLeftToProfile`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.9 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.84 (`com.zunrin.tiktokplusplus`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Backup repo (`repo/debs/`)**: giữ `com.zunrin.aio.backup_1.3.8_iphoneos-arm64.deb` & `com.zunrin.tiktokplusplus.backup_1.2.83_iphoneos-arm64.deb`.\n- **Bàn phím Emoji & Laban Key (`ZASwipeDual.dylib`)**: hook `TUISystemInputAssistantView` (`intrinsicContentSize`, `setFrame:`, `layoutSubviews`, `setHidden:`) + `UIInputWindowController performOperations:withAnimationStyle:` tắt animation khi chuyển mode, chuyển cache sang `ZA_EmojiDeltaV3`/`ZA_EmojiDeltaV3Set`.\n- **Font SnowBoard (`zunrin-helper`)**: patch cả `Snowboard.plist` + `AAAASnowBoardFontsSB.plist`, bổ sung `SharingViewService`, `ShareSheet`, `DocumentManager`, `Files`, `com.apple.UIKitCore` và phân quyền `a+rX` trên `/var/jb/Library/Themes` + `644` cho `com.spark.snowboard*.plist`.\n- **Senri Records (`SpamGuard.dylib`)**: hook cả `layoutSubviews` trên `_TtC21SenriPreferenceBundle16NotificationCell` và `SGSenriWillDisplay`, cập nhật thẳng width/height `NSLayoutConstraint` của `appImageView` về `28–34pt` theo cỡ font.\n- **Tích hợp `FacebookPlus v1.1.3` vào `ZSSuite -> Facebook`**: vô hiệu hóa `SocialFacebook.dylib`/`.plist` vào `ZSSuiteBackup/*.disabled`, dựng lại `Facebook.plist` đúng `PSSwitchCell` + `SocialSubtitleSwitchCell` với key chuẩn của `FacebookPlus` (`noAds`, `noRecs`, `anonymousStories`, ...) và cầu nối `ZASyncFacebookPlusBridge` gọi thẳng `FBPPrefs shared` (`setBool:forKey:`, `commit`).\n- **Zunrin TikTok++ 1.2.84 (`TikTokPlusPlusUnified.m`)**: mở rộng `tpp_cleanSearchText` đọc `YYLabel`/`TUXLabel` (`text`/`attributedText`), thêm `kPrefHidePromoContent` (ẩn lướt qua rồi skip `\"Nội dung quảng bá\"`), `kPrefAllowSeekPhotoAudio` (đọc `model.music.duration` & `AVPlayerItem.duration` cho bài đăng `🖼 Ảnh`), cache `gTPPAuthorRegionByUID` đồng bộ 100% cờ tác giả Feed với Profile, và chống tự đóng Popover/dropdown trên cả `TTKProfileHomeViewController` lẫn `TTKProfileOtherViewController`.",
           "useSpacing": true
         },
         {
