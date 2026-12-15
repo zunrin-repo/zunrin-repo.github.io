@@ -30,9 +30,9 @@ Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio_1.3.9_iphoneos-arm64.deb
-Size: 17294264
-MD5sum: b3fcb01155893672194e037db9958cb4
-SHA256: 8c25deee5e82b9f650a7c142a0bf602a38fbc26029cb1a28d753354892e58ddd
+Size: 17298744
+MD5sum: 8a08913efa05902779d093bdd45d3518
+SHA256: fed1ff8152f635397a92c3da57def29b2659088aeb1bf98add2792d313a17fdc
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
@@ -81,7 +81,7 @@ Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus_1.2.84_iphoneos-arm64.deb
-Size: 529188
-MD5sum: 90c60e67f4f9a806b8059a89c0af161b
-SHA256: fff0aba33e42eb1bcfa662ded600de9a4efa8e09738e0ed5ed31f7796fe4e9e9
+Size: 530620
+MD5sum: b78963003b47f5c266ddd3ffed410ade
+SHA256: dec60bf2c073b43a0c063bfed67f2b5b3026ddce9733681ad1439d391f385c4f
 

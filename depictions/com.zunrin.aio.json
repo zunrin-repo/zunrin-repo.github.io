@@ -57,6 +57,20 @@
         },
         {
           "class": "DepictionSubheaderView",
+          "title": "2026-12-15 — A-ZunrinAIO 1.3.9 (`com.zunrin.aio`) & Zunrin TikTok++ 1.2.84 (`com.zunrin.tiktokplusplus`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Backup repo (`repo/debs/`)**: giữ `com.zunrin.aio.backup_1.3.8_iphoneos-arm64.deb` & `com.zunrin.tiktokplusplus.backup_1.2.83_iphoneos-arm64.deb`.\n- **Bàn phím Emoji & Laban Key (`ZASwipeDual.dylib`)**: hook `TUISystemInputAssistantView` (`intrinsicContentSize`, `setFrame:`, `layoutSubviews`, `setHidden:`) + `UIInputWindowController performOperations:withAnimationStyle:` tắt animation khi chuyển mode, chuyển cache sang `ZA_EmojiDeltaV3`/`ZA_EmojiDeltaV3Set`.\n- **Font SnowBoard (`zunrin-helper`)**: patch cả `Snowboard.plist` + `AAAASnowBoardFontsSB.plist`, bổ sung `SharingViewService`, `ShareSheet`, `DocumentManager`, `Files`, `com.apple.UIKitCore` và phân quyền `a+rX` trên `/var/jb/Library/Themes` + `644` cho `com.spark.snowboard*.plist`.\n- **Senri Records (`SpamGuard.dylib`)**: hook cả `layoutSubviews` trên `_TtC21SenriPreferenceBundle16NotificationCell` và `SGSenriWillDisplay`, cập nhật thẳng width/height `NSLayoutConstraint` của `appImageView` về `28–34pt` theo cỡ font.\n- **Tích hợp `FacebookPlus v1.1.3` vào `ZSSuite -> Facebook`**: vô hiệu hóa `SocialFacebook.dylib`/`.plist` vào `ZSSuiteBackup/*.disabled`, dựng lại `Facebook.plist` đúng `PSSwitchCell` + `SocialSubtitleSwitchCell` với key chuẩn của `FacebookPlus` (`noAds`, `noRecs`, `anonymousStories`, ...) và cầu nối `ZASyncFacebookPlusBridge` gọi thẳng `FBPPrefs shared` (`setBool:forKey:`, `commit`).\n- **Zunrin TikTok++ 1.2.84 (`TikTokPlusPlusUnified.m`)**: mở rộng `tpp_cleanSearchText` đọc `YYLabel`/`TUXLabel` (`text`/`attributedText`), thêm `kPrefHidePromoContent` (ẩn lướt qua rồi skip `\"Nội dung quảng bá\"`), `kPrefAllowSeekPhotoAudio` (đọc `model.music.duration` & `AVPlayerItem.duration` cho bài đăng `🖼 Ảnh`), cache `gTPPAuthorRegionByUID` đồng bộ 100% cờ tác giả Feed với Profile, và chống tự đóng Popover/dropdown trên cả `TTKProfileHomeViewController` lẫn `TTKProfileOtherViewController`.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
           "title": "2026-12-14 — A-ZunrinAIO 1.3.8 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Làm phẳng các đề mục con trong ZAIO (`Màn hình chính`, `Màn hình khóa`, `Thư mục`, `Đa nhiệm`, `Trung tâm điều khiển`, `Thanh trạng thái`, `Thông báo`, ...)**:\n- Tự động trải thẳng các nhóm chức năng từ sub-plist vào màn hình chính của từng mục để bấm vào là thấy ngay toàn bộ nút gạt/thanh trượt không cần qua thêm tầng đề mục con.\n- **Thêm công cụ hỗ trợ Font Snowboard & Userspace Reboot vào mục `Sileo`**:\n- Bổ sung nút `Áp dụng triệt để Font Snowboard` (dọn cache Font/Icon `SnowBoard`, `UIKit`, `CoreText`, `IconServices`, chạy `uicache -a`, gửi thông báo reload và khởi động lại `fontd` + `iconservicesagent` + `Sharesheet` để bảng Chia sẻ / `Lưu vào Tệp` nhận đúng Font mới) và nút `Userspace Reboot`.\n- **Giữ chiều cao bàn phím Emoji bằng Laban Key (`MatchEmojiHeightToLabanEnabled`)**:\n- Đặt ngay dưới `Bàn phím tối OLED (Đen tuyền)` trong `Màn hình chính` & `Bàn phím`; tự động ghi nhớ chiều cao Laban Key và giữ `UIInputSetHostView` ở mức tương ứng khi chuyển sang Emoji để khung chat không bị tụt xuống (chỉ chạy trong app user, an toàn 0% Safe Mode).\n- **Đổi tên `SwipeLeft` thành `SwipeLeftRight` & hoàn thiện Tiếng Việt + Respring**:\n- Chuyển sang `SwipeLeftRight.plist` 100% Tiếng Việt (`Cả 2 chiều`, `Chỉ Trái → Phải`, `Chỉ Phải → Trái`, `Danh sách đen/trắng`, `ZAHJAppPickerController`, độ nhạy, rung Haptic, nút `Áp dụng & Respring ngay`).\n- Nâng cấp `ZASwipeDual.m` nhận đồng thời với gesture app khác và hỗ trợ bấm nút Back dạng `UIView`/`UITapGestureRecognizer` góc trên trái.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-14 — A-ZunrinAIO 1.2.97 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix crash Messenger (`ZAIO_SwipeDual.dylib`)**:\n- Xóa `objc_copyClassList` (vốn kích hoạt `realizeAllClasses()` làm lỗi `LightSpeedCore` trong Messenger `570.0.0`), thay bằng truy vấn trực tiếp `NSClassFromString(@\"DXCollectionView\")` và `NSClassFromString(@\"DXHelper\")`.\n- **Đặt `Bàn phím tối OLED (Đen tuyền)` vào đúng đề mục con `Màn hình chính`**:\n- Chuyển công tắc `OLEDKeyboardEnabled` từ ngoài sảnh chính vào bên trong mục `Hệ Thống -> Màn hình chính` (`HS_FakeX.plist`) theo đúng cấu trúc yêu cầu.\n- **Nâng cấp `Dữ liệu phân tích++` phát hiện Kẹt / Đơ màn hình Respring**:\n- Thêm cơ chế `bootCompleted` sentinel cho `SpringBoard` (nếu lần respring/jailbreak trước không hoàn tất sau 12s sẽ tự động ghi sự kiện `Kẹt / Đơ màn hình Respring` kèm các dylib mới sửa gần thời điểm đó) và nhận diện thêm log `stacks+SpringBoard` / `watchdogd-`.",
           "useSpacing": true
         },
         {
