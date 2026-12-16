@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.49",
+          "title": "A-ZunrinAIO 1.3.50",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.49"
+          "text": "1.3.50"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.49)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.50)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.50 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đẩy bản Backup mới nhất lên repo (`repo/debs/`)**:\n- Cập nhật `com.zunrin.aio.backup` lên bản **`1.3.49`** (xóa bản backup cũ `1.3.39`) song song với `com.zunrin.tiktokplusplus.backup` (`1.2.98`).\n- **Fix màu bàn phím OLED trên Rezam/Telegram & app tự vẽ Dark theme (`src/ZASwipeDual.m`)**:\n- Bổ sung kiểm tra `ZAKBIsDarkColor` trên nền bàn phím/subviews trước khi quyết định Light/Dark để nhận diện chuẩn các app tự set theme tối mà không bật Dark Mode hệ thống.\n- **Thêm đồng bộ màu nút shortcut DockX (`src/ZASwipeDual.m`, `src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Bổ sung công tắc `Đồng bộ màu nút tắt DockX` và nút `Chọn màu nút tắt DockX` (`UIColorPickerViewController`) trong `Bàn phím (Laban Key & Emoji)`.\n- **SpamGuard: Chống mất tiếng & dừng video khi chặn cuộc gọi spam (`src/SpamGuard.m`, `src/ZASwipeDual.m`)**:\n- Phát tín hiệu `com.zunrin.spamguard.callblocked` ngay trong `SGRejectCallNow` để app đang xem tự kích hoạt lại `AVAudioSession` và gửi `AVAudioSessionInterruptionOptionShouldResume` phát tiếp video tức thì.\n- **Ghi nguyên văn yêu cầu vào `Update log` (`scripts/build_aio.py`)**:\n- Cập nhật `req_by_ver` giữ nguyên nội dung yêu cầu gốc của Chủ nhân/Bà cho từng phiên bản.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm crash Facebook khi khởi động (`src/SpamGuard.m`)**:\n- Xóa bỏ `objc_copyClassList` trong `ZAFBPInstallZunrinEnhancements` (nguyên nhân gây `realizeAllClasses` → `SIGSEGV 0x0` và watchdog `5.00s` trong log `060158`), thay bằng `NSClassFromString(...)` trực tiếp trên các class Toast của Facebook 581 (`FBSaveFlowManager`, `FDSToast`, `FDSInstantFeedback`, `FDSToastFromQueue`, `FDSInstantFeedbackFromQueue`).\n- **Fix crash bàn phím `vn.com.vng.labankey.keyboard` trên nhiều app (`resources/ZASwipeDual.plist`, `src/ZASwipeDual.m`, `app/main.m`)**:\n- Gỡ bỏ `vn.com.vng.labankey.keyboard` (`.appex`) khỏi `ZASwipeDual.plist` và `ZAUpdateSwipeDualPlistOnDevice` trong `app/main.m`; chặn mọi `.appex/` trong `ZASwipeDualInit` để không tiêm `ADockX` / `ZAIO_SwipeDual` làm crash extension bàn phím Laban Key.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.38 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tự động ON lại Misaki khi cài đặt (`app/helper.m`, `scripts/build_aio.py`)**:\n- Thêm lệnh `zunrin-helper --enable-misaki` (set `enabled = @YES` cả `/var/mobile/Library/Preferences/com.hitori.MisakiPrefs.plist`, `/var/jb/var/mobile/Library/Preferences/com.hitori.MisakiPrefs.plist`, `CFPreferences`, post `com.hitori.MisakiPrefs/ReloadPrefs` và kill `cfprefsd`), gọi tự động trong `postinst` ngay khi cài `.deb` trong Sileo.\n- **Sửa `app/main.m` không xóa Filza khỏi `ZAIO_SwipeDual.plist` & `ADockX.plist` lúc cài đặt**:\n- Gỡ bỏ quy tắc xóa nhầm `com.tigisoftware.Filza`, `DocumentsApp`, `AppStore`, `mobileslideshow`, `Terminal`, `iCleaner` trong `ZAIsUnsafeBundleIDForInjection` và giữ cố định `Executables: [Filza, Filza_]` trên cả 2 plist khi `postinst` chạy `--update-swipedual-plist`.",
           "useSpacing": true
         },
         {
