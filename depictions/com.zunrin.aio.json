@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.45",
+          "title": "A-ZunrinAIO 1.3.46",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.45"
+          "text": "1.3.46"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.45)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.46)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.46 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix Safemode khi thêm module `Cỡ chữ++ (ZAIO)` vào Control Center (`src/ZATextSizeCCModule.m`)**:\n- Loại bỏ phụ thuộc `CCUISteppedSliderView` (nguyên nhân gây crash SpringBoard khi thêm module), thay bằng thanh kéo nấc dọc UIKit thuần (`UIPanGestureRecognizer` + rung `UISelectionFeedbackGenerator`) an toàn 100%.\n- **Đặt `Cỡ chữ Control Center` thành đề mục con riêng trong `Màn hình chính` (`scripts/build_aio.py`)**:\n- Giữ `TextSize` làm đề mục con riêng (`PSGroupCell` + `PSLinkCell`) bên trong `Màn hình chính`, không bị làm phẳng trộn lẫn vào các nút khác.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Filza & Bàn phím Full App + Chặn Swipe ở Reels (`resources/ZASwipeDual.plist`, `scripts/build_aio.py`, `src/ZASwipeDual.m`)**:\n- Bổ sung `com.tigisoftware.Filza` + `Executables: [Filza, Filza_]` (`Mode: Any`) vào `ADockX.plist` và `ZASwipeDual.plist`; không bao giờ chặn `Filza` trong `ZASwipeDualIsHideJailApp`.\n- Chặn `ZASwipeDualHandler` không xử lý cử chỉ vuốt cạnh phải/trái khi đang mở **Facebook Reels** (`ZASDIsFacebookReelsActive`), ngăn tình trạng vuốt mạnh mở lộ Sidebar trái làm mất khóa vuốt của ZFB++.\n- **Fix công tắc tổng Lynx / DockX tự bật lại sau Respring (`src/SpamGuard.m`)**:\n- Sửa `ZASyncLynxPrefsFiles` (bỏ dòng ép `merged[@\"enabled\"] = @(ZAMasterIsEnabled())`) và `ZASyncDockXPrefsFiles` (chỉ đặt mặc định khi `nil`), đồng thời ưu tiên file đĩa trước cache `cfprefsd`.\n- **ZFB++: Xác nhận Bỏ Thích / Bỏ Lưu, Ẩn Toast Bloks & Thẻ Shopee / `.php` (`src/SpamGuard.m`)**:\n- Hook thêm `BKToastManager`, `BKToastPresenter`, `BKToastPresenterWindow`, `FBAggregatedToastQueue` cho `zaHideSaveToast`.\n- Mở rộng `ZAFBPHideReelsClutterInViewIfNeeded` (450 nodes, đọc `accessibilityLabel`/`accessibilityValue`, nhận diện class `AffiliateLink`/`ProductTag`/`ProductExtensions`) và `zaHideShopeePhpComments` trên cả `UITableViewCell`.\n- Mở rộng `ZAFBPControlIsBookmarkButton` & thêm `ZAFBPControlIsLikeButton` để hộp xác nhận chạy cả lúc **Thích / Bỏ thích** và **Lưu / Bỏ lưu**.\n- **Fix Font `guicache` (`app/helper.m`) & Tab `Pin & Hao` (`src/SpamGuard.m`)**:\n- Kill thêm `ShareUI`, `ActivityViewService`, `DocumentManager`, `Files` và chạy `/var/jb/usr/bin/guicache` trước `uicache -a`.\n- Nâng cấp Tab 4 `Pin & Hao` chấm điểm & hiển thị % mức độ tác động chi tiết của từng Tweak (`.dylib`) theo CPU tiến trình thực tế + hook chậm + signature; bỏ tự động chép clipboard trong `ZAShareTextAsTXTFile` để xuất duy nhất 1 file `.txt`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.34 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Bàn phím Full App (kể cả Filza) (`resources/ZASwipeDual.plist`, `src/ZASwipeDual.m`, `scripts/build_aio.py`)**:\n- Mở rộng Filter của `ADockX.plist` (`com.apple.UIKit` + `com.apple.springboard`) và `ZASwipeDual.plist` (`com.apple.UIKit`) để **DockX**, **OLED đen tuyền**, **giữ chiều cao Emoji = Laban Key**, **chuyển bàn phím qua nút Globe** và **ẩn nút Quả cầu/Mic** hoạt động đầy đủ trên **Filza**, **Tệp**, **App Store**, **Ảnh** và toàn bộ ứng dụng.\n- Thêm công tắc **`Áp dụng bàn phím cho mọi ứng dụng (Full App)`** (`KeyboardFullAppEnabled`, mặc định BẬT) trong mục `Bàn phím` của ZAIO, vẫn tự động bỏ qua `TrollDecrypt`, `TrollStore` và các app ẩn jailbreak (Shopee/ví điện tử).",
           "useSpacing": true
         },
         {
