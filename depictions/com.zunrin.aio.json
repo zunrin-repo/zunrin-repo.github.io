@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.70",
+          "title": "A-ZunrinAIO 1.3.71",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.70"
+          "text": "1.3.71"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.70)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.71)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.71 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thêm khiên bảo vệ trong ZAIO chống crash cho cả `Lynx` bản gốc (`src/SpamGuard.m`)**: Hook `-[SpringBoard _allowsCapabilityLockScreenCameraWithExplanation:]` & `_allowsCapabilityLockScreenCameraSupportedWithExplanation:` để truyền `NULL` khi `Lynx.dylib` có mặt, triệt tiêu hoàn toàn lỗi `objc_retain` -> `SIGSEGV 0x20` kể cả khi cài Lynx chính chủ chưa vá.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để bản `.tipa` chống treo Respring (`app/entitlements.plist`, `app/tipa_entitlements.plist`, `app/tipa_main.m`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Khôi phục nguyên bản `app/entitlements.plist` cho `ZunrinAIO.app` (jailbreak) & `zunrin-helper` (bỏ `no-sandbox` gây xung đột hệ thống).\n- Tách riêng hoàn toàn gói TrollStore thành `Payload/ZAIOLog.app` (`ZAIOLog_<ver>.tipa`, bundle ID `com.zunrin.aiolog.tipa`, binary `ZAIOLog` không link `/var/jb/`) với chỉ 2 quyền tối giản (`platform-application` + `no-sandbox`), hết đụng `ZunrinAIO.app` khi respring.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.54 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix khẩn cấp treo SpringBoard Watchdog không vào được Jailbreak (`src/SpamGuard.m`)**: Gỡ bỏ hook `ZANCHeaderSizeThatFits` trên `NCNotificationListHeaderTitleView sizeThatFits:` (gây treo `com.apple.main-thread` 60–120s dẫn tới `userspace-panic` ở log `ZunrinAIO_SafeMode_Report.txt`); chỉ giữ ẩn an toàn `NCNotificationListClearButton` (`hidden = YES; alpha = 0; userInteractionEnabled = NO`).",
           "useSpacing": true
         },
         {
