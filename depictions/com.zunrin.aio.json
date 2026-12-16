@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.62",
+          "title": "A-ZunrinAIO 1.3.63",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.62"
+          "text": "1.3.63"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.62)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.63)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.63 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Xóa triệt để 86 công tắc `[OFF]` trùng lặp bên Lynx & Misaki, giữ nguyên 100% ZBoard (`scripts/lynx_merge.py`, `scripts/build_aio.py`, `src/SpamGuard.m`, `REMOVED_DUPLICATE_SWITCHES.md`)**:\n- Giữ nguyên toàn bộ công tắc gốc ZBoard (`com.bvn.ghostboardprefs`) và tất cả các công tắc đang `[ON]`.\n- Gỡ bỏ **32** công tắc `[OFF]` của Lynx (`com.mtac.lynxtwo`) khỏi `GhostBoardPrefs.bundle` và `lynxprefs.bundle`, cùng **54** công tắc `[OFF]` của Misaki (`com.hitori.MisakiPrefs`) khỏi `MisakiPrefs.bundle`.\n- Ép `@NO` toàn bộ 32 key Lynx & 54 key Misaki đã gỡ trong `ZASyncLynxPrefsFiles` / `ZASyncMisakiPrefsFiles` (`src/SpamGuard.m`), bỏ tự động bật `DarkKeyboard` của Misaki, và gửi notification reload prefs nếu có thay đổi để Lynx/Misaki không bao giờ chạy hook trùng kể cả khi còn plist cũ.\n- Lưu đầy đủ danh sách 86 công tắc đã gỡ tại `REMOVED_DUPLICATE_SWITCHES.md`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix màu bàn phím OLED trên Rezam/Telegram & app tự set Dark theme (`src/ZASwipeDual.m`)**:\n- Kiểm tra thêm màu nền của `keyWindow` / `rootViewController.view` trong `ZAKBIsDarkMode`, bỏ `return` sớm ở `InputSetHost` / `InputSetContainer` để `ZAKBApplyOLEDRecursive` duyệt sâu vào bên trong (`depth <= 7`) và tô đen tuyền nền `InputView` / `RemoteKeyboard` / `UIKB`.\n- **Tự động chạy Fix Fonts sau khi thoát SafeMode hoặc Jailbreak lại (`src/SpamGuard.m`)**:\n- Tự động gọi `zunrin-helper --fix-snowboard-fonts` và `--sync-share-fonts` sau 6 giây mỗi khi SpringBoard khởi động lại từ SafeMode hoặc sau khi Jailbreak lại.\n- **Format rõ ràng phần `Yêu cầu của bạn` trong `Update log` (`scripts/build_aio.py`)**:\n- Tự động tách từng ý yêu cầu thành các gạch đầu dòng `- ...` cách dòng dễ đọc.\n- **Tạo gói `.tipa` TrollStore hỗ trợ `Dữ liệu phân tích++` khi SafeMode / chưa Jailbreak (`app/main.m`, `scripts/build_aio.py`)**:\n- Bổ sung chế độ `Dữ liệu phân tích++ (SafeMode / TrollStore)` ngay trong `ZunrinAIO.app` khi không có dylib jailbreak, tự động xuất `dist/ZunrinAIO_1.3.51.tipa` (và copy ra Desktop).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.50 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Đẩy bản Backup mới nhất lên repo (`repo/debs/`)**:\n- Cập nhật `com.zunrin.aio.backup` lên bản **`1.3.49`** (xóa bản backup cũ `1.3.39`) song song với `com.zunrin.tiktokplusplus.backup` (`1.2.98`).\n- **Fix màu bàn phím OLED trên Rezam/Telegram & app tự vẽ Dark theme (`src/ZASwipeDual.m`)**:\n- Bổ sung kiểm tra `ZAKBIsDarkColor` trên nền bàn phím/subviews trước khi quyết định Light/Dark để nhận diện chuẩn các app tự set theme tối mà không bật Dark Mode hệ thống.\n- **Thêm đồng bộ màu nút shortcut DockX (`src/ZASwipeDual.m`, `src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Bổ sung công tắc `Đồng bộ màu nút tắt DockX` và nút `Chọn màu nút tắt DockX` (`UIColorPickerViewController`) trong `Bàn phím (Laban Key & Emoji)`.\n- **SpamGuard: Chống mất tiếng & dừng video khi chặn cuộc gọi spam (`src/SpamGuard.m`, `src/ZASwipeDual.m`)**:\n- Phát tín hiệu `com.zunrin.spamguard.callblocked` ngay trong `SGRejectCallNow` để app đang xem tự kích hoạt lại `AVAudioSession` và gửi `AVAudioSessionInterruptionOptionShouldResume` phát tiếp video tức thì.\n- **Ghi nguyên văn yêu cầu vào `Update log` (`scripts/build_aio.py`)**:\n- Cập nhật `req_by_ver` giữ nguyên nội dung yêu cầu gốc của Chủ nhân/Bà cho từng phiên bản.",
           "useSpacing": true
         },
         {
