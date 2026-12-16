@@ -54,21 +54,21 @@ SHA256: d40f7df1c1f94aeadd3e199f0d02a50ffdfce3d85e8149410b2f462394f2ecd7
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.3.41
+Version: 1.3.42
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus
-Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus
+Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus
+Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.3.41_iphoneos-arm64.deb
-Size: 16448128
-MD5sum: 504f963b7dd6395dea9d44ec30ba988b
-SHA256: 0d4d91b52817dd2d0097dd07e2b0b49bce92869a7367ec857aa385405ea20941
+Filename: ./debs/com.zunrin.aio_1.3.42_iphoneos-arm64.deb
+Size: 15979268
+MD5sum: b00173cc64d1b9e05a7112c09b972a72
+SHA256: e1dc784ada498694d67095e11a5ffdfbba1960264666413cc59d16894d5528ca
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)

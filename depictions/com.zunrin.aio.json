@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.41",
+          "title": "A-ZunrinAIO 1.3.42",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.41"
+          "text": "1.3.42"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.41)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.42)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.42 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tạm gỡ DockX khỏi ZAIO (`scripts/build_aio.py`, `control`, `app/main.m`, `src/SpamGuard.m`)**:\n- Ngừng đóng gói `ADockX.dylib`, `ADockX.plist` và `DockXPrefs.bundle` vào `A-ZunrinAIO`, gỡ mục `DockX` khỏi menu Tweak và bỏ `xyz.cypwn.dockx` / `com.udevs.dockx` khỏi `Replaces` & `Conflicts` trong `control` để cài được bản DockX gốc bên ngoài.\n- Bỏ ghi đè `ADockX.plist` trong `app/main.m` (`--update-swipedual-plist`) và bỏ `com.udevs.dockx` khỏi `ZASyncMasterPrefs` để không can thiệp vào bản DockX gốc.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix khẩn cấp đơ màn hình khởi động Facebook (`SpamGuard.m`)**: tách `ZAFBPMasterIndexForKey` ra khỏi `ZAFBPCategoriesCatalog()` (`UIColor`/UIKit) và thay kiểm tra Master Toggle bằng mảng C thuần `gZAFBPMasterFlags[8]` để `FBPPrefs -boolForKey:` không bao giờ bị deadlock/gọi lồng khi Facebook khởi động trên background thread.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.30 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZFB++ Master Toggle độc lập từng đề mục (`SpamGuard.m`)**: thêm công tắc **`Kích hoạt đề mục này`** (`zaMaster_cat.*`, mặc định BẬT) hook thẳng `FBPPrefs -boolForKey:` & `ZAFBPZunrinBool()` — khi tắt sẽ ngắt toàn bộ tác động của đề mục đó (kể cả lõi `FacebookPlus.dylib`) mà **giữ nguyên 100% trạng thái On/Off của các nút con bên trong**.\n- **Tối ưu hết khựng hình Reels (`SpamGuard.m`)**: cache tĩnh kết quả `ZAFBPFastIsCellInMenu` trên từng `UICollectionViewCell`/`UITableViewCell` (loại bỏ hàng trăm lần duyệt `nextResponder` + `NSStringFromClass` mỗi frame khi phát Reels) và cache `dispatch_once` cho bundle check.",
           "useSpacing": true
         },
         {
