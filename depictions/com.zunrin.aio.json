@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.72",
+          "title": "A-ZunrinAIO 1.3.73",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.72"
+          "text": "1.3.73"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.72)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.73)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.73 (`com.zunrin.aio`) & `ZAIOLog_1.3.73.tipa`",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp `ZAIOLog.tipa` giao diện chuẩn bản Jailbreak & mở lại Bảng chia sẻ gửi Telegram (`app/tipa_main.m`, `app/tipa_entitlements.plist`)**: Tách `tipa_entitlements.plist` bỏ `no-container` để app có `NSTemporaryDirectory()` hợp lệ trong container riêng, giúp `UIActivityViewController` gửi file `.txt` qua Telegram/AirDrop/Tệp không bị lỗi `_NSIPCloneURLToTemporaryFolder`; thiết kế lại UI `UITableViewStyleInsetGrouped` Dark OLED kèm `UISearchBar`, thanh thống kê và nút chia sẻ giống `Dữ liệu phân tích++` bản Jailbreak.\n- **Xác nhận đầy đủ các tính năng ZAIO đã nâng cấp trước đó** (`ZAKBIsDarkColor`, `DockXShortcutColor`, `AVAudioSessionInterruptionOptionShouldResume`, `Pin & Soi Tweak Hao Pin`, `Update log` giữ nguyên văn, auto fix font & `ZBoard` nguyên vẹn 100%).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Chống kẹt nửa Jailbreak / SafeMode sau Userspace Reboot (`src/SpamGuard.m`, `app/helper.m`)**:\n- Đẩy `ZAAutoFixAudioAfterUserspaceIfNeeded` từ 6 giây lên **22 giây** sau khi SpringBoard khởi động và dùng `--fix-audio-soft` (chỉ khởi động lại `audiomxd` & `coreaudiod`, không `killall -9 mediaserverd` lúc mới boot) để Dopamine ổn định hoàn toàn sau Userspace Reboot.\n- **Xóa 8 công tắc trùng bên GhostBoard / ZAIO, giữ nguyên bên Lynx (`scripts/build_aio.py`, `src/SpamGuard.m`)**:\n- Gỡ khỏi UI và tự động tắt các key trùng (`DisableShutterSound`, `FolderXAutoClose`, `FolderXHideTitleInFolder`, `DisableSpotlightGesture`, `InfiniteZoom`, `KillAllApps`, `KillAllAppsSkipNowPlaying`, `HideAppBackButton`), đồng thời bỏ đồng bộ ngược trong `ZAGBLynxBridgePairs` để `GhostBoard.dylib` không hook chồng lên `Lynx.dylib`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.56 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix triệt để vòng lặp Respring & Watchdog (`src/SpamGuard.m`, `app/helper.m`)**:\n- Gỡ bỏ lệnh tự động gọi `--fix-snowboard-fonts` mỗi khi SpringBoard khởi động (nguyên nhân `killall -9` hàng loạt daemon + chạy chồng `guicache` & `uicache -a` làm Watchdog treo 12:37 và ép respring liên tục 12:40/12:42).\n- Chỉ giữ `--sync-share-fonts` nhẹ chạy tối đa **1 lần mỗi lần boot/userspace** (`/tmp/za_boot_font_sync_done`) sau 12s; còn `--fix-snowboard-fonts` (nút trong Sileo) bỏ `cfprefsd` khỏi `killall` và không chạy chồng `guicache` + `uicache -a`.",
           "useSpacing": true
         },
         {
