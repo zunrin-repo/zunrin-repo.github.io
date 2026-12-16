@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.46",
+          "title": "A-ZunrinAIO 1.3.47",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.46"
+          "text": "1.3.47"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.46)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.47)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.47 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Khẩn cấp gỡ `ZATextSizeModule.bundle` cứu máy thoát Safemode (`scripts/build_aio.py`)**:\n- Gỡ bỏ `ZATextSizeModule.bundle` khỏi gói `.deb` và tự động xóa `/var/jb/Library/ControlCenter/Bundles/ZATextSizeModule.bundle` ngay trong `postinst` để SpringBoard thoát Safe Mode ngay khi cập nhật.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Filza & Bàn phím Full App + Chặn Swipe ở Reels (`src/ZASwipeDual.m`)**:\n- Sửa `ZASwipeDualInit` kiểm tra `strstr(path, \".app/\")` thay cho các đường dẫn cứng bị trượt qua symlink `/private/preboot/.../procursus/Applications/Filza.app/Filza` trên Dopamine.\n- Thêm `ZASyncDockXPrefsForRootAppIfNeeded()` đồng bộ prefs `com.udevs.dockx` sang `/var/root/Library/Preferences/` cho app chạy `uid=0` như Filza.\n- Nâng cấp `ZASDIsFacebookReelsActive` (BFS 600 views + `childViewControllers`) và bỏ điều kiện vị trí mù góc trái trong `ZASwipeDualTryTapBackButtonInWindow` (từ chối nút `menu`/`sidebar`/`drawer`/`navigation`) để không bấm nhầm mở Sidebar khi đang xem Facebook Reels.\n- **Chống Safe Mode & Fix công tắc tổng Lynx/Misaki/DockX (`src/SpamGuard.m`)**:\n- Đẩy `ZASyncLynxPrefsFiles()` khỏi constructor đồng bộ của `SpringBoard` sang `dispatch_after(0.8s, QOS_CLASS_UTILITY)` cùng `ZASyncMisakiPrefsFiles()` & `ZASyncDockXPrefsFiles()`.\n- Sửa thứ tự merge trong `ZAMergePrefsNewestFirst`: ưu tiên file mới hơn theo `NSFileModificationDate` và `CFPreferences` sau cùng; đồng bộ cả `enabled` & `isEnabled` cho Lynx.\n- **ZFB++: Fix Toast FDSToast, Xác nhận Thích/Bỏ thích & Lưu/Bỏ lưu, Shopee (`src/SpamGuard.m`)**:\n- Quét & hook mọi class implement `displayFDSToastWithCoordinator:typeofCollection:rightAddonTapAction:isSave:`, `enqueueFDSToast:`, `shouldPresentInstantFeedback:` để chặn triệt để toast `\"Đã lưu.\" [Xem]` / `\"Đã bỏ lưu\"`.\n- Hook `CKComponentActionControlForwarder -handleControlEventFromSender:withEvent:` chặn xác nhận cả khi **Thích / Bỏ thích** và **Lưu / Bỏ lưu**.\n- Hook `_TtC34FBShortsViewerOverlayComponentView34FBShortsViewerOverlayComponentView` ẩn thẻ Shopee / Hoa hồng / Khảo sát trên Reels và mở rộng `zaHideShopeePhpComments` quét comment `.php` / Shopee.\n- **Fix SnowBoard Fonts & Nâng cấp Tab Pin (`app/helper.m`, `src/SpamGuard.m`)**:\n- Quét thêm thư mục `ANEMFontsOverride` trong `syncShareFontsToLibrary`, sửa `com.apple.mobileslideshow` + photopicker + PhotosFileProvider và xóa `/var/mobile/Library/Caches/com.apple.Sharing`.\n- Thêm chi tiết % tiêu hao khi chạm từng tweak ở Tab 4 `Pin & Hao`, hiển thị `% đóng góp` trong `ZABatteryAnalyticsViewController`, và xuất duy nhất 1 file `.txt` sạch (`extraFileURL: nil` ở `SGCrashDetailController`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.35 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Filza & Bàn phím Full App + Chặn Swipe ở Reels (`resources/ZASwipeDual.plist`, `scripts/build_aio.py`, `src/ZASwipeDual.m`)**:\n- Bổ sung `com.tigisoftware.Filza` + `Executables: [Filza, Filza_]` (`Mode: Any`) vào `ADockX.plist` và `ZASwipeDual.plist`; không bao giờ chặn `Filza` trong `ZASwipeDualIsHideJailApp`.\n- Chặn `ZASwipeDualHandler` không xử lý cử chỉ vuốt cạnh phải/trái khi đang mở **Facebook Reels** (`ZASDIsFacebookReelsActive`), ngăn tình trạng vuốt mạnh mở lộ Sidebar trái làm mất khóa vuốt của ZFB++.\n- **Fix công tắc tổng Lynx / DockX tự bật lại sau Respring (`src/SpamGuard.m`)**:\n- Sửa `ZASyncLynxPrefsFiles` (bỏ dòng ép `merged[@\"enabled\"] = @(ZAMasterIsEnabled())`) và `ZASyncDockXPrefsFiles` (chỉ đặt mặc định khi `nil`), đồng thời ưu tiên file đĩa trước cache `cfprefsd`.\n- **ZFB++: Xác nhận Bỏ Thích / Bỏ Lưu, Ẩn Toast Bloks & Thẻ Shopee / `.php` (`src/SpamGuard.m`)**:\n- Hook thêm `BKToastManager`, `BKToastPresenter`, `BKToastPresenterWindow`, `FBAggregatedToastQueue` cho `zaHideSaveToast`.\n- Mở rộng `ZAFBPHideReelsClutterInViewIfNeeded` (450 nodes, đọc `accessibilityLabel`/`accessibilityValue`, nhận diện class `AffiliateLink`/`ProductTag`/`ProductExtensions`) và `zaHideShopeePhpComments` trên cả `UITableViewCell`.\n- Mở rộng `ZAFBPControlIsBookmarkButton` & thêm `ZAFBPControlIsLikeButton` để hộp xác nhận chạy cả lúc **Thích / Bỏ thích** và **Lưu / Bỏ lưu**.\n- **Fix Font `guicache` (`app/helper.m`) & Tab `Pin & Hao` (`src/SpamGuard.m`)**:\n- Kill thêm `ShareUI`, `ActivityViewService`, `DocumentManager`, `Files` và chạy `/var/jb/usr/bin/guicache` trước `uicache -a`.\n- Nâng cấp Tab 4 `Pin & Hao` chấm điểm & hiển thị % mức độ tác động chi tiết của từng Tweak (`.dylib`) theo CPU tiến trình thực tế + hook chậm + signature; bỏ tự động chép clipboard trong `ZAShareTextAsTXTFile` để xuất duy nhất 1 file `.txt`.",
           "useSpacing": true
         },
         {
