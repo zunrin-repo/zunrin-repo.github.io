@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.48",
+          "title": "A-ZunrinAIO 1.3.49",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.48"
+          "text": "1.3.49"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.48)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.49)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.49 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Gỡ bỏ module & tùy chọn `Cỡ chữ Control Center` (`scripts/build.sh`, `scripts/build_aio.py`, `src/ZASwipeDual.m`)**:\n- Xóa `ZATextSizeModule.bundle` (dọn sạch trong `postinst`), bỏ `TextSize.plist` & đề mục trong `Màn hình chính`, gỡ bỏ hook `TextSize`/`UIFont` khỏi `ZASwipeDual.m`.\n- **Fix màu bàn phím OLED khi ở chế độ tối (`src/ZASwipeDual.m`)**:\n- Sửa `ZAKBIsDarkMode` ưu tiên kiểm tra `keyboardAppearance` của `UIKeyboardImpl.textInputTraits` và `window.traitCollection.userInterfaceStyle` (trước khi `view.traitCollection` fallback) để bàn phím chế độ tối luôn lên đen tuyền `#000000`, không bị xám trở lại.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tự động ON lại Misaki khi cài đặt (`app/helper.m`, `scripts/build_aio.py`)**:\n- Thêm lệnh `zunrin-helper --enable-misaki` (set `enabled = @YES` cả `/var/mobile/Library/Preferences/com.hitori.MisakiPrefs.plist`, `/var/jb/var/mobile/Library/Preferences/com.hitori.MisakiPrefs.plist`, `CFPreferences`, post `com.hitori.MisakiPrefs/ReloadPrefs` và kill `cfprefsd`), gọi tự động trong `postinst` ngay khi cài `.deb` trong Sileo.\n- **Sửa `app/main.m` không xóa Filza khỏi `ZAIO_SwipeDual.plist` & `ADockX.plist` lúc cài đặt**:\n- Gỡ bỏ quy tắc xóa nhầm `com.tigisoftware.Filza`, `DocumentsApp`, `AppStore`, `mobileslideshow`, `Terminal`, `iCleaner` trong `ZAIsUnsafeBundleIDForInjection` và giữ cố định `Executables: [Filza, Filza_]` trên cả 2 plist khi `postinst` chạy `--update-swipedual-plist`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.37 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix khẩn cấp treo Respring (`respring_stuck`) (`resources/ZASwipeDual.plist`, `scripts/build_aio.py`, `scripts/verify.py`, `src/ZASwipeDual.m`)**:\n- Gỡ bỏ hoàn toàn `com.apple.UIKit` khỏi `ADockX.plist` và `ZAIO_SwipeDual.plist` (vốn làm ElleKit tiêm nhầm vào system app/daemon lúc Respring gây treo màn hình Respring), đồng thời khôi phục rào chắn cấm `com.apple.UIKit` cho mọi `.plist` trong `verify.py`.\n- Thay bằng danh sách đầy đủ ~80+ app người dùng & tiện ích hệ thống + `com.tigisoftware.Filza` + `Executables: [Filza, Filza_]` (`Mode: Any`), vẫn loại trừ `TrollDecrypt`, `TrollStore`, Shopee và các app nhạy cảm.\n- Siết chặt `ZASwipeDualInit`: chỉ chạy trong `/var/containers/Bundle/Application/`, `/Applications/`, `/var/jb/Applications/`, hoặc symlink Dopamine `/private/preboot/.../Applications/` (nhận Filza/Sileo/Zebra nhưng tuyệt đối chặn mọi system `.app` khởi động lúc Respring).",
           "useSpacing": true
         },
         {
