@@ -70,7 +70,7 @@ SHA256: 462b2fd9d6a255a33f3c5a4a70a68d759742ea0d80ea32db24fda87817baae52
 
 Package: com.zunrin.misaki.v2
 Name: Misaki V2
-Version: 2.2-1K.v3
+Version: 2.2-1K.v4
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.alderis
 Conflicts: com.hitori.misaki
@@ -80,10 +80,10 @@ Maintainer: Zunrin
 Author: Hitori & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/misaki.png
-Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v3_iphoneos-arm64.deb
-Size: 305748
-MD5sum: 38377e9ae6e7b19c12290453ebefe3f2
-SHA256: 0d8cbc437816aefe58e3b5a3fd9bfe2847cf2eb8646ed9a64ac5ea31495d4eaa
+Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v4_iphoneos-arm64.deb
+Size: 304412
+MD5sum: 1568ec854fc2c72cf1e8c6d185301d8e
+SHA256: 405fc0bcd3842727d1c361ba95a3cf55d022c5a07cb309abb0fb5ecba1331772
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
