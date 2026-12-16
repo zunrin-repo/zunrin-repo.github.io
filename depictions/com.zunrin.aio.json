@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.76",
+          "title": "A-ZunrinAIO 1.3.77",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.76"
+          "text": "1.3.77"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.76)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.77)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.77 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để Bảng Font Preview `ANEMFontsOverride` (`Sileo -> Xem & Chọn Font (ANEMFontsOverride)`) (`src/SpamGuard.m`)**: Chuyển sang render trực tiếp bằng `CTFontCreateWithGraphicsFont` + `CTLineDraw` (`ZAFontSampleView`) thay vì `CTFontManagerRegisterGraphicsFont` (tránh trùng PostScript name `SFUI` khiến mọi dòng bị hiện font mặc định), hiển thị tên font thật (`CGFontCopyFullName`) và thiết kế lại dạng Card Dark OLED cân đối (`#161922`, bo góc `14pt`, viền mảnh).\n- **Vị trí các chức năng mới (từ `1.3.76`–`1.3.77`) trong menu ZAIO**:\n- `Tweak -> Sileo -> Xem & Chọn Font (ANEMFontsOverride)`\n- `Hệ Thống -> Đa nhiệm -> Chống vuốt tắt đa nhiệm app đang gọi` (`LockActiveCallSwitcherEnabled`)\n- `Hệ Thống -> Đa nhiệm -> Tự gỡ kẹt icon cuộc gọi xanh lá góc trái` (`FixStuckCallPillEnabled`)\n- `Hệ Thống -> Tùy chỉnh âm thanh -> Âm báo lớn chuẩn Đồng hồ (An toàn)` (`ClockLevelAlertAudioEnabled`)\n- `Hệ Thống -> Wifi-3G`: tăng tốc độ quét/chuyển Wi-Fi mạnh nhất (`2.0s`, `+1..+2 dBm`)\n- `Tweak -> SpamGuard` & `Dữ liệu phân tích++`: nâng cấp tự động (không thêm công tắc mới).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Giữ đầy đủ tính năng `1.3.60` & loại bỏ triệt để thủ phạm gây respring khi vuốt thông báo (`src/SpamGuard.m`)**: Khôi phục toàn bộ các nâng cấp từ `1.3.50`–`1.3.60` (bàn phím OLED Rezam/Telegram, màu nút tắt DockX, SpamGuard giữ âm video, auto fix font sau SafeMode/reboot, ZAIOLog.tipa độc lập, Pin & Soi tweak hao pin, xuất ON/OFF ZAIO 3 phần, phục hồi đủ công tắc ZBoard, nhận diện respring bất thường không từ người dùng) và **gỡ bỏ hoàn toàn** 2 hook `NCNotificationListClearButton` (`ZANCClearLayout`) & `NCNotificationListHeaderTitleView` (`ZANCHeaderLayout`) đã gây respring khi vuốt Notification Center.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.60 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp nhận diện Respring bất thường & sửa crash thông báo dài (`src/SpamGuard.m`)**: Sửa lỗi gán nhầm `intentional_respring` (\"Sileo / sbreload\") khi không có cờ chủ động (chỉ tính Sileo nếu `/var/jb/var/lib/dpkg/status` vừa thay đổi trong 120s), phân loại chuẩn `auto_respring` kèm đếm chuỗi respring liên hoàn 10 phút & liệt kê các công tắc NC/LS đang BẬT; đồng thời bỏ sửa `ul.text = nil` / `numberOfLines` / `setNeedsLayout` / `hidden = YES` trong `layoutSubviews` của `NCNotificationContentView` / `NCNotificationSeamlessContentView` / `NCNotificationListClearButton` để hết crash khi nhận/vuốt thông báo dài.\n- **Phục hồi toàn bộ công tắc ZBoard (`scripts/build_aio.py`, `src/SpamGuard.m`)**: Bỏ bộ lọc xóa 72 khóa GhostBoard và bỏ đoạn ép `@NO` trong `ZASyncLynxPrefsFiles` để khôi phục đủ tính năng gốc của ZBoard.\n- **Xuất đầy đủ danh sách ON/OFF ZAIO trong Sileo (`src/SpamGuard.m`)**: Quét đệ quy cả `GhostBoardPrefs.bundle` và `SpamGuardPrefs.bundle`, xuất tách rõ 3 phần: `[1/3] Đang BẬT [ON]`, `[2/3] Đang TẮT [OFF]` và `[3/3] Chi tiết theo từng file plist` để đối chứng dễ dàng.",
           "useSpacing": true
         },
         {
