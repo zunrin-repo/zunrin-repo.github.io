@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.78",
+          "title": "A-ZunrinAIO 1.3.79",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.78"
+          "text": "1.3.79"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.78)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.79)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.79 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix không nhận font mới thêm vào `ANEMFontsOverride` sau khi dọn iCleaner / Respring (`app/helper.m`, `src/SpamGuard.m`)**: Bổ sung lệnh root `zunrin-helper --scan-anem-fonts` tự động mở quyền đọc (`0755`/`0644`) cho `Preferences.app` (`mobile`) khi thư mục/file mới chép từ Filza bị khóa quyền `root`, quét sâu tối đa 4 cấp nếu giải nén bị lồng thư mục, tự động làm mới danh sách trong `viewWillAppear:` và hỗ trợ kéo xuống để quét lại (`UIRefreshControl`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để SafeMode từ log `SpringBoard-2026-12-16-162501.ips` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Xác định chính xác thủ phạm là `Misaki.dylib` (`0xCFB4`, `-[__NSArrayM objectAtIndexedSubscript:]` trên CoverSheet `didMoveToWindow`) khi bật `flashquickactiontoggles` (`0x258bb`) / `HideCameraQuickAction` (`0x258ba`). Đã tắt 2 key này trong `DEBIAN/postinst` (`plutil`) và ép `@NO` trong `ZASyncMisakiPrefsFiles` để thoát SafeMode ngay lập tức, vẫn giữ nguyên toàn bộ chức năng còn lại của Lynx, Misaki và ZBoard.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.67 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Phục hồi trọn vẹn Lynx, Misaki & ZBoard từ nền `1.3.62` và xóa tính năng `Âm báo lớn chuẩn Đồng hồ` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Khôi phục 100% toàn bộ các công tắc gốc của Lynx, Misaki và ZBoard (không lọc/không sửa binary), đồng thời gỡ bỏ hoàn toàn công tắc & code `ClockLevelAlertAudioEnabled` và tự đặt về `NO` trong `DEBIAN/postinst` để thoát SafeMode hoàn toàn.",
           "useSpacing": true
         },
         {
