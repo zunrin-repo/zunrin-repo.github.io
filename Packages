@@ -66,9 +66,9 @@ Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio_1.3.43_iphoneos-arm64.deb
-Size: 17431728
-MD5sum: 298a1e787af516225c28c74a5bb1d72b
-SHA256: 8d91204d624896e66e86f03010e2147220122e75f7e11964723ebaedfe137d19
+Size: 17423592
+MD5sum: b2fcf58463e3263c72b5dbb9d08e905d
+SHA256: 6f603b635cceb4f64045d1047dfae8427a2cab890a117cc3092a3a282ba77c99
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
