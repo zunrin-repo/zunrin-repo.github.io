@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.68",
+          "title": "A-ZunrinAIO 1.3.69",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.68"
+          "text": "1.3.69"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.68)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.69)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.69 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tách hẳn Lynx & Misaki khỏi ZAIO và phục hồi trọn vẹn ZBoard (`control`, `scripts/build_aio.py`, `src/SpamGuard.m`)**: Gỡ bỏ hoàn toàn `Lynx.dylib`/`lynxprefs.bundle` và `Misaki.dylib`/`MisakiPrefs.bundle` khỏi gói ZAIO cũng như danh sách `Replaces`/`Conflicts` trong `control`, bỏ các mục Lynx/Misaki khỏi menu `Tweak`/`Hệ Thống`/`Ứng Dụng` và bỏ `integrate_lynx` để ZBoard (GhostBoard) giữ nguyên 100% tính năng gốc không bị ghi đè hay lược bỏ.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix crash Respring SpringBoard khi vuốt Thông báo (`src/SpamGuard.m`)**: Xóa bỏ lệnh đổi `frame` và `setNeedsLayout` đệ quy trong `ZANCHeaderLayout` (`NCNotificationListHeaderTitleView layoutSubviews`), chuyển sang hook `sizeThatFits:` trả chiều cao `0` an toàn tuyệt đối (hết stack overflow `KERN_PROTECTION_FAILURE`).\n- **Xóa lặp `Đồng bộ màu nút tắt DockX` (`scripts/build_aio.py`)**: Giữ duy nhất 1 cặp `Đồng bộ màu nút tắt DockX` & `Chọn màu nút tắt DockX` trong `Keyboard.plist`.\n- **Sửa triệt để `ZunrinAIO.tipa` TrollStore (`app/main.m`, `app/entitlements.plist`, `scripts/build_aio.py`)**: Cấp quyền `no-sandbox`, khi mở gói `com.zunrin.aio.tipa` (`ZAIO Log++`) chạy thẳng `Dữ liệu phân tích++` độc lập (kể cả trong SafeMode có sẵn `/var/jb`), hỗ trợ kéo làm mới & `Xuất tổng hợp`.\n- **Rewrite Bàn phím tối OLED #000000 (`src/ZASwipeDual.m`, `resources/ZASwipeDual.plist`)**: Nhận diện nền tối theo độ sáng (hỗ trợ Rezam `app.swiftgram.ios` và mọi app tự vẽ Dark theme), bật màu OLED trong extension `LabanKey` và ẩn/tô đen lớp blur xám của `UIKBBackdropView` / `UIVisualEffectView`.\n- **Mở rộng `SwipeLeftRight` (`src/ZASwipeDual.m`)**: Mở đồng thời với các recognizer khác (`cancelsTouchesInView = NO`), thêm flick nhanh & fallback modal/nút Back cho `Lynx` trong ZAIO, `Preferences` và mọi app.\n- **Nâng cấp `Senri` cho Cuộc gọi & thêm `Âm báo lớn chuẩn Đồng hồ` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Ép đánh thức màn hình & bỏ qua Không làm phiền cho cuộc gọi đến (`BBServer` / `TUCall`), kèm công tắc `ClockLevelAlertAudioEnabled` chuyển kênh phát `TLAlert` sang `Alarm` mức âm tối đa.\n- **Fix `SpamGuard` mất tiếng & dừng video khi chặn spam (`src/SpamGuard.m`, `src/ZASwipeDual.m`)**: Gom xử lý `SGTriggerSpamAudioResume` chống tắt session, gửi `MRMediaRemoteSendCommand(kMRPlay)` và chặn `AVPlayer pause`/`setRate:0` trong 2.2 giây sau khi chặn cuộc gọi.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.52 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **SpamGuard chống mất tiếng & dừng video (`src/SpamGuard.m`)**: Tắt `AVAudioSession` của cuộc gọi và gửi lệnh `MRMediaRemoteSendCommand(kMRPlay)` sau `0.25s` khi chặn cuộc gọi spam.\n- **Bàn phím OLED & Keyboard.plist (`src/ZASwipeDual.m`, `scripts/build_aio.py`)**: Xóa mục lặp trong `Keyboard.plist`; mở rộng nhận diện nền tối của `rootViewController.view` & `subviews` trên Rezam/Telegram.\n- **Tạo `.tipa` không trùng bundle ID (`scripts/build_aio.py`)**: Đổi `CFBundleIdentifier` của bản `.tipa` sang `com.zunrin.aio.tipa` (`ZunrinAIO (Log)`) để cài song song với bản Jailbreak qua TrollStore.\n- **Bố cục ZAIO & dọn dẹp (`scripts/build_aio.py`)**: Di chuyển `Update log` lên ngay dưới `Dữ liệu phân tích++`; xóa tạm `PullOver Pro` và `Ẩn ứng dụng`.\n- **Cải tiến SwipeLeftRight (`app/main.m`)**: Bổ sung `com.zunrin.aio.app` và `com.apple.Preferences` vào `ZASwipeDual.plist`.\n- **Fix đảo ngược tiêu đề Senri (`src/SpamGuard.m`)**: Ưu tiên trait `Bold` & độ dài tiêu đề để tiêu đề luôn nằm trên nội dung.\n- **Ẩn nút X xóa thông báo (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Thêm công tắc `HideNotifClearButton` ẩn nút X và thu gọn khoảng trống giữa các thông báo.\n- **Xuất toàn bộ ON/OFF ZAIO (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Thêm nút trong mục `Sileo` xuất trạng thái mọi công tắc kèm tên tweak sở hữu.\n- **Tối ưu Fix Fonts (`app/helper.m`)**: Mở rộng patch `SnowBoardLabels` & `ClockFonts` toàn hệ thống.",
           "useSpacing": true
         },
         {
