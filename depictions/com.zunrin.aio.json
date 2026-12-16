@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.79",
+          "title": "A-ZunrinAIO 1.3.80",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.79"
+          "text": "1.3.80"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.79)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.80)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.80 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Luôn hiển thị card Preview cho font `SFUI.ttf` đang dùng (`app/helper.m`, `src/SpamGuard.m`)**: Khi chép đè trực tiếp `SFUI.ttf` vào gốc `ANEMFontsOverride` mà chưa tạo thư mục con riêng, bảng Preview tự động tạo card `Font đang dùng (SFUI.ttf)` ở đầu danh sách và làm sáng xanh ngọc để xem chữ mẫu ngay.\n- **Đổi tên `Sileo` → `ZSileo` & sắp xếp lại giao diện (`scripts/build_aio.py`, `src/SpamGuard.m`)**: Bỏ hoàn toàn `& Zebra`, đổi tên đề mục thành `ZSileo`, đưa nút `Mở nhanh DEB đã tải trong Filza` xuống ngay dưới `Hiện bảng hỏi khi tải tweak`, xóa mô tả `Swipe...` thừa, xóa nút `Userspace Reboot` rời và cho nút `Áp dụng triệt để Font Snowboard` tự động Userspace Reboot ngay sau khi fix xong.\n- **Fix chiều cao dư ở nút 1 dòng (`src/SpamGuard.m`)**: Điều chỉnh `ZAComputeRowHeightForSpec` phân biệt lề phải `PSButtonCell` (`16pt`) với `PSLinkCell` (`34pt`) và `PSSwitchCell` (`76pt`) để các nút 1 dòng (như `Xuất danh sách ON/OFF toàn bộ ZAIO`) gọn cân đối ở mọi đề mục con.\n- **Nâng cấp `Âm báo lớn chuẩn Đồng hồ (An toàn)` áp dụng toàn máy (`src/SpamGuard.m`)**: Mở rộng mức âm lượng tối đa sang `Alarm`, `Ringtone`, `Notification`, `Audio/Video` qua `AVSystemController` khi bật công tắc/có chuông, đồng thời hook `AVAudioSession` toàn máy tự nâng session nhỏ (`Ambient`/`SoloAmbient`) lên `Playback` để âm thanh các app cũng lớn rõ như báo thức/chuông Đồng hồ.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tách hẳn Lynx & Misaki khỏi ZAIO và phục hồi trọn vẹn ZBoard (`control`, `scripts/build_aio.py`, `src/SpamGuard.m`)**: Gỡ bỏ hoàn toàn `Lynx.dylib`/`lynxprefs.bundle` và `Misaki.dylib`/`MisakiPrefs.bundle` khỏi gói ZAIO cũng như danh sách `Replaces`/`Conflicts` trong `control`, bỏ các mục Lynx/Misaki khỏi menu `Tweak`/`Hệ Thống`/`Ứng Dụng` và bỏ `integrate_lynx` để ZBoard (GhostBoard) giữ nguyên 100% tính năng gốc không bị ghi đè hay lược bỏ.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.68 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix triệt để SafeMode từ log `SpringBoard-2026-12-16-162501.ips` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Xác định chính xác thủ phạm là `Misaki.dylib` (`0xCFB4`, `-[__NSArrayM objectAtIndexedSubscript:]` trên CoverSheet `didMoveToWindow`) khi bật `flashquickactiontoggles` (`0x258bb`) / `HideCameraQuickAction` (`0x258ba`). Đã tắt 2 key này trong `DEBIAN/postinst` (`plutil`) và ép `@NO` trong `ZASyncMisakiPrefsFiles` để thoát SafeMode ngay lập tức, vẫn giữ nguyên toàn bộ chức năng còn lại của Lynx, Misaki và ZBoard.",
           "useSpacing": true
         },
         {
