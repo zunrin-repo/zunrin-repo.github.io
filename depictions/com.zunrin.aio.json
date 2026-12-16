@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.83",
+          "title": "A-ZunrinAIO 1.3.84",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.83"
+          "text": "1.3.84"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.83)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.84)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.84 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tự động Fix Font triệt để & Userspace Reboot khi chọn font + Lưu chữ mẫu Preview (`src/SpamGuard.m`)**: Bấm `Áp dụng font này` xong sẽ tự chạy trọn quy trình `Áp dụng triệt để Font Snowboard` và tự `Userspace Reboot` luôn; đồng thời tự lưu vĩnh viễn chữ mẫu vừa sửa vào `com.bvn.ghostboardprefs` (`ZAFontPreviewSampleText`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp `ZAIOLog.tipa` giao diện chuẩn bản Jailbreak & mở lại Bảng chia sẻ gửi Telegram (`app/tipa_main.m`, `app/tipa_entitlements.plist`)**: Tách `tipa_entitlements.plist` bỏ `no-container` để app có `NSTemporaryDirectory()` hợp lệ trong container riêng, giúp `UIActivityViewController` gửi file `.txt` qua Telegram/AirDrop/Tệp không bị lỗi `_NSIPCloneURLToTemporaryFolder`; thiết kế lại UI `UITableViewStyleInsetGrouped` Dark OLED kèm `UISearchBar`, thanh thống kê và nút chia sẻ giống `Dữ liệu phân tích++` bản Jailbreak.\n- **Xác nhận đầy đủ các tính năng ZAIO đã nâng cấp trước đó** (`ZAKBIsDarkColor`, `DockXShortcutColor`, `AVAudioSessionInterruptionOptionShouldResume`, `Pin & Soi Tweak Hao Pin`, `Update log` giữ nguyên văn, auto fix font & `ZBoard` nguyên vẹn 100%).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.72 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix đúng class `SBMainDisplayPolicyAggregator` cho khiên chống crash Lynx (`src/SpamGuard.m`)**: Log `ZAIOLog_16122026_172652.txt` xác nhận `_allowsCapabilityLockScreenCameraWithExplanation:` thuộc `SBMainDisplayPolicyAggregator` (không phải `SpringBoard`). Đã chuyển hook guard sang `SBMainDisplayPolicyAggregator` để chặn triệt để lỗi `Lynx.dylib 0x287fc` (`SIGSEGV 0x20`), giữ ZAIO - Lynx - Misaki độc lập 100%.",
           "useSpacing": true
         },
         {
