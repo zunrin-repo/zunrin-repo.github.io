@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.74",
+          "title": "A-ZunrinAIO 1.3.75",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.74"
+          "text": "1.3.75"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.74)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.75)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.75 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để `Ẩn nút X xóa thông báo (Cân đối khoảng trống)` trên iOS 15.5 (`src/SpamGuard.m`)**: Hook đúng class `NCToggleControl` (`didMoveToWindow`, `setAlpha:`, `setHidden:`) khi nằm trong `NCNotificationListSectionHeaderView` / `NCNotificationListHeaderTitleView` để ẩn hoàn toàn nút X tròn, đồng thời thu gọn chiều cao `NCNotificationListSectionHeaderView` (`sizeThatFits:`, `intrinsicContentSize`, `setFrame:`) khi header trống để kéo các thông báo lại gần nhau cân đối.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Bỏ đoạn mô tả dài trong `Bàn phím (Laban Key & Emoji)` (`scripts/build_aio.py`)**: Xóa `footerText` dài dưới nhóm `Chỉ dùng Laban Key & Emoji`.\n- **Dọn thêm 7 công tắc GhostBoard trùng Lynx/Misaki (`scripts/build_aio.py`, `src/SpamGuard.m`, `REMOVED_DUPLICATE_SWITCHES.md`)**: Gỡ & tắt `@NO` thêm `ShowLockScreenStatusBarTime`, `ShowBatteryDetails`, `Batterypercent16`, `EnableIconSaver`, `EnableMagSafe`, `FolderXHideFolderLabel`, `FolderXTapClose` (tổng 72 công tắc trùng đã ghi nhớ).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.58 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp `ZAIOLog.tipa` cho chế độ không Jailbreak (`app/tipa_main.m`)**: Chạy độc lập 100% chỉ cho `Dữ liệu phân tích++`, bổ sung bộ lọc (`Tất cả` / `SafeMode/Panic` / `App/Tweak`), phân tích JSON `.ips` (`exception`, `termination`), nút `Copy` và `Xuất tổng hợp`.\n- **Xóa toàn bộ công tắc ZAIO/GhostBoard trùng với Lynx & Misaki (`scripts/build_aio.py`, `src/SpamGuard.m`, `REMOVED_DUPLICATE_SWITCHES.md`)**: Giữ nguyên toàn bộ công tắc của Lynx và Misaki, chỉ gỡ bỏ và tắt `@NO` 57 công tắc GhostBoard trùng (+ 8 công tắc đợt trước = 65 công tắc) và lưu sổ ghi nhớ tại `REMOVED_DUPLICATE_SWITCHES.md`.",
           "useSpacing": true
         },
         {
