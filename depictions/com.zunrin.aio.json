@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.42",
+          "title": "A-ZunrinAIO 1.3.43",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.42"
+          "text": "1.3.43"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.42)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.43)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.43 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tích hợp lại Lynx, Misaki & DockX + sửa dứt điểm lỗi DockX không nhận app (`scripts/build_aio.py`, `scripts/verify.py`, `control`, `src/SpamGuard.m`)**:\n- Tìm ra nguyên nhân gốc: trước đây `ADockX.plist` bị lọc bỏ `com.apple.UIKit` nên các app ngoài danh sách cứng mất DockX; bản `1.3.43` giữ nguyên `ADockX.plist` gốc (`com.apple.UIKit`, `com.apple.springboard`) để DockX hiện đầy đủ mọi app như bản gốc.\n- **Đóng gói 3 tweak riêng phiên bản V2 lên repo (`repo/debs/`)**:\n- Thêm `Lynx V2` (`com.zunrin.lynx.v2`), `Misaki V2` (`com.zunrin.misaki.v2`), `DockX V2` (`com.zunrin.dockx.v2`) vào APT repo.\n- **Nâng cấp `Dữ liệu phân tích++` (`src/SpamGuard.m`)**:\n- Bổ sung tab **`Soi Tweak`** quét toàn bộ `.dylib` đang cài, đối chiếu với crash log (`.ips`/`.crash`), lỗi `dlopen`/symbol, phạm vi tiêm `UIKit` và bộ lọc `Choicy`, xếp hạng tweak nghi vấn/lỗi cao nhất lên đầu.\n- **Mở rộng bước nhảy Cỡ chữ Control Center (`src/ZASwipeDual.m`, `scripts/build_aio.py`)**:\n- Thêm mục `Hệ Thống -> Cỡ chữ Control Center (10-15 bước)`: chia mịn dải 80%–165%+ thành 10–15 nấc (mặc định 13 bước) để tránh nhảy vọt 135% → 160%.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZFB++ (`SpamGuard.m`)**:\n- Sửa lỗi menu `ZFB++` tự cuộn lên xuống khi gạt switch (bỏ `reloadSections:`, chỉ cập nhật text trực tiếp trên cell Master).\n- Thêm công tắc **`Ẩn bình luận link Shopee / .php`** (`zaHideShopeePhpComments`) trong mục `Quảng cáo & Bảng tin`; cải tiến ẩn thẻ Shopee trên Reels (`dispatch_after(0.28s)` cho thẻ gắn trễ + đọc `accessibilityValue` & `attributedString`).\n- **Senri (`SpamGuard.m`)**: ép `effDest = 14` trong `ZABBPublishReq` (tương tự `ZABBPublish` & `ZABBPublishLS`) để không bị lọt thông báo đi qua `_publishBulletinRequest:`.\n- **Dữ liệu phân tích++ (`SpamGuard.m`)**: thêm Tab thứ 4 **`Pin & Hao`** quét 1 lần theo yêu cầu (0 chạy nền, 0 hao pin) thống kê Pin/Nhiệt + xếp hạng Top cặp **App × Tweak** tác động pin nặng nhất.\n- **Fix Font SnowBoard (`app/helper.m`)**: bổ sung kill `fontservicesd`, `cfprefsd` và `Documents` bên cạnh dọn cache `PluginKitPlugin` / `SystemGroup` / `CoreText`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.31 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix khẩn cấp đơ màn hình khởi động Facebook (`SpamGuard.m`)**: tách `ZAFBPMasterIndexForKey` ra khỏi `ZAFBPCategoriesCatalog()` (`UIColor`/UIKit) và thay kiểm tra Master Toggle bằng mảng C thuần `gZAFBPMasterFlags[8]` để `FBPPrefs -boolForKey:` không bao giờ bị deadlock/gọi lồng khi Facebook khởi động trên background thread.",
           "useSpacing": true
         },
         {
