@@ -5,13 +5,13 @@ Codename: stable
 Architectures: iphoneos-arm64
 Components: main
 Description: Zunrin personal tweaks for Dopamine rootless
-Icon: https://zunrin-repo.github.io/CydiaIcon@3x.png
-Date: Wed, 16 Dec 2026 08:09:28 GMT
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/CydiaIcon@3x.png
+Date: Wed, 16 Dec 2026 08:10:05 GMT
 MD5Sum:
- 6057041fcd57577c6794cae199f50f41 9049 Packages
- bdd3182c7e718a60547150c14982fdbf 2017 Packages.gz
- 14b00e9dc22773ce72db3cffdd57e7d7 2328 Packages.bz2
+ 1fe29e170a4ba26b6ce41fd5d8cb7f5b 9290 Packages
+ 53bb64d24288b46cf10e856c5b249441 2006 Packages.gz
+ 54da8f0ff81e044cbe5b649198460756 2337 Packages.bz2
 SHA256:
- f021a4a575b0131a8877c887cd4e64743b563af72ab35f96d8a640e1d39de2a1 9049 Packages
- 6c5ff1a4d8216f7b12926b56f7ef8741e3d75cbcb7db4482a9c580297394c97b 2017 Packages.gz
- 0a570f429cf65bb1a6f471775cf3772f1459879355d7e52e3d6bd6b578d91acc 2328 Packages.bz2
+ a06d5917342008802d8cb418b49c673292e97e90cf4dc68e97b44d119420675c 9290 Packages
+ 433bf6229d1bf5eb979a14fef25aa50844093bb1827bda4099a5d145c5ba64c7 2006 Packages.gz
+ d0f069d40b67a561493baa9c5e22f0e33ee872178f09f25e16f37a9dd1f2f852 2337 Packages.bz2

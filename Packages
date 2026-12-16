@@ -9,7 +9,7 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio.backup_1.3.62_iphoneos-arm64.deb
 Size: 17441424
@@ -27,7 +27,7 @@ Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va 
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio_1.3.63_iphoneos-arm64.deb
 Size: 17444856
@@ -45,7 +45,7 @@ Description: DockX V2 (Rootless) - ban nang cap rieng cho repo Zunrin, giu nguye
 Maintainer: Zunrin
 Author: udevs & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/dockx.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.dockx.v2_1.2.2.v2_iphoneos-arm64.deb
 Size: 416980
 MD5sum: 312cba8b5a22d9cae9f026a9b44e0ca4
@@ -62,7 +62,7 @@ Description: Lynx 2 V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
 Maintainer: Zunrin
 Author: MTAC & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/lynx.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.lynx.v2_2.5.4-2.v2_iphoneos-arm64.deb
 Size: 1234200
 MD5sum: a5cd82bb632f5388bd5cc67ef1f7d0ec
@@ -79,7 +79,7 @@ Description: Misaki V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
 Maintainer: Zunrin
 Author: Hitori & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/misaki.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v2_iphoneos-arm64.deb
 Size: 305792
 MD5sum: 50d7a3a892e06a2b2dfdb1e392f1de32
@@ -93,7 +93,7 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
 Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
@@ -113,7 +113,7 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/zttok-icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
 Size: 544232
 MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
@@ -130,7 +130,7 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/zttok-icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus_1.2.102_iphoneos-arm64.deb
 Size: 544712
 MD5sum: 534500ea02bdcd6722369111e38f1ab2
