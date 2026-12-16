@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.59",
+          "title": "A-ZunrinAIO 1.3.60",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.59"
+          "text": "1.3.60"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.59)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.60)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.60 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp nhận diện Respring bất thường & sửa crash thông báo dài (`src/SpamGuard.m`)**: Sửa lỗi gán nhầm `intentional_respring` (\"Sileo / sbreload\") khi không có cờ chủ động (chỉ tính Sileo nếu `/var/jb/var/lib/dpkg/status` vừa thay đổi trong 120s), phân loại chuẩn `auto_respring` kèm đếm chuỗi respring liên hoàn 10 phút & liệt kê các công tắc NC/LS đang BẬT; đồng thời bỏ sửa `ul.text = nil` / `numberOfLines` / `setNeedsLayout` / `hidden = YES` trong `layoutSubviews` của `NCNotificationContentView` / `NCNotificationSeamlessContentView` / `NCNotificationListClearButton` để hết crash khi nhận/vuốt thông báo dài.\n- **Phục hồi toàn bộ công tắc ZBoard (`scripts/build_aio.py`, `src/SpamGuard.m`)**: Bỏ bộ lọc xóa 72 khóa GhostBoard và bỏ đoạn ép `@NO` trong `ZASyncLynxPrefsFiles` để khôi phục đủ tính năng gốc của ZBoard.\n- **Xuất đầy đủ danh sách ON/OFF ZAIO trong Sileo (`src/SpamGuard.m`)**: Quét đệ quy cả `GhostBoardPrefs.bundle` và `SpamGuardPrefs.bundle`, xuất tách rõ 3 phần: `[1/3] Đang BẬT [ON]`, `[2/3] Đang TẮT [OFF]` và `[3/3] Chi tiết theo từng file plist` để đối chứng dễ dàng.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Gỡ bỏ module & tùy chọn `Cỡ chữ Control Center` (`scripts/build.sh`, `scripts/build_aio.py`, `src/ZASwipeDual.m`)**:\n- Xóa `ZATextSizeModule.bundle` (dọn sạch trong `postinst`), bỏ `TextSize.plist` & đề mục trong `Màn hình chính`, gỡ bỏ hook `TextSize`/`UIFont` khỏi `ZASwipeDual.m`.\n- **Fix màu bàn phím OLED khi ở chế độ tối (`src/ZASwipeDual.m`)**:\n- Sửa `ZAKBIsDarkMode` ưu tiên kiểm tra `keyboardAppearance` của `UIKeyboardImpl.textInputTraits` và `window.traitCollection.userInterfaceStyle` (trước khi `view.traitCollection` fallback) để bàn phím chế độ tối luôn lên đen tuyền `#000000`, không bị xám trở lại.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.48 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Làm lại module Control Center `Cỡ chữ++ (ZAIO)` đúng chuẩn CCSupport (`src/ZATextSizeCCModule.m`, `scripts/build_aio.py`)**:\n- Chuyển sang `UIViewController<CCUIContentModuleContentViewController>` + `NSObject<CCUIContentModule>` (triển khai đủ `contentViewController`, `contentViewControllerForContext:`, `setContentModuleContext:`, `_canShowWhileLocked`) giống hệt chuẩn `BatteryInfoModule`, tránh crash `CCUIButtonModuleViewController` trước đó.",
           "useSpacing": true
         },
         {
