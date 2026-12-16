@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.53",
+          "title": "A-ZunrinAIO 1.3.54",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.53"
+          "text": "1.3.54"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.53)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.54)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.54 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn cấp treo SpringBoard Watchdog không vào được Jailbreak (`src/SpamGuard.m`)**: Gỡ bỏ hook `ZANCHeaderSizeThatFits` trên `NCNotificationListHeaderTitleView sizeThatFits:` (gây treo `com.apple.main-thread` 60–120s dẫn tới `userspace-panic` ở log `ZunrinAIO_SafeMode_Report.txt`); chỉ giữ ẩn an toàn `NCNotificationListClearButton` (`hidden = YES; alpha = 0; userInteractionEnabled = NO`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tích hợp lại Lynx, Misaki & DockX + sửa dứt điểm lỗi DockX không nhận app (`scripts/build_aio.py`, `scripts/verify.py`, `control`, `src/SpamGuard.m`)**:\n- Tìm ra nguyên nhân gốc: trước đây `ADockX.plist` bị lọc bỏ `com.apple.UIKit` nên các app ngoài danh sách cứng mất DockX; bản `1.3.43` giữ nguyên `ADockX.plist` gốc (`com.apple.UIKit`, `com.apple.springboard`) để DockX hiện đầy đủ mọi app như bản gốc.\n- **Đóng gói 3 tweak riêng phiên bản V2 lên repo (`repo/debs/`)**:\n- Thêm `Lynx V2` (`com.zunrin.lynx.v2`), `Misaki V2` (`com.zunrin.misaki.v2`), `DockX V2` (`com.zunrin.dockx.v2`) vào APT repo.\n- **Nâng cấp `Dữ liệu phân tích++` (`src/SpamGuard.m`)**:\n- Bổ sung tab **`Soi Tweak`** quét toàn bộ `.dylib` đang cài, đối chiếu với crash log (`.ips`/`.crash`), lỗi `dlopen`/symbol, phạm vi tiêm `UIKit` và bộ lọc `Choicy`, xếp hạng tweak nghi vấn/lỗi cao nhất lên đầu.\n- **Mở rộng bước nhảy Cỡ chữ Control Center (`src/ZASwipeDual.m`, `scripts/build_aio.py`)**:\n- Thêm mục `Hệ Thống -> Cỡ chữ Control Center (10-15 bước)`: chia mịn dải 80%–165%+ thành 10–15 nấc (mặc định 13 bước) để tránh nhảy vọt 135% → 160%.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.42 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tạm gỡ DockX khỏi ZAIO (`scripts/build_aio.py`, `control`, `app/main.m`, `src/SpamGuard.m`)**:\n- Ngừng đóng gói `ADockX.dylib`, `ADockX.plist` và `DockXPrefs.bundle` vào `A-ZunrinAIO`, gỡ mục `DockX` khỏi menu Tweak và bỏ `xyz.cypwn.dockx` / `com.udevs.dockx` khỏi `Replaces` & `Conflicts` trong `control` để cài được bản DockX gốc bên ngoài.\n- Bỏ ghi đè `ADockX.plist` trong `app/main.m` (`--update-swipedual-plist`) và bỏ `com.udevs.dockx` khỏi `ZASyncMasterPrefs` để không can thiệp vào bản DockX gốc.",
           "useSpacing": true
         },
         {
