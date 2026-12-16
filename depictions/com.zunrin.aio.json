@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.73",
+          "title": "A-ZunrinAIO 1.3.74",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.73"
+          "text": "1.3.74"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.73)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.74)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.74 (`com.zunrin.aio`) & `ZAIOLog_1.3.74.tipa`",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Nâng cấp `ZAIOLog.tipa` kế thừa đúng thiết kế bản Jailbreak & hỗ trợ Dynamic Type (`app/tipa_main.m`)**: Hiển thị rõ tiền tố `[Crash App]` / `[Safe Mode / Xung đột Tweak]` / `[Tràn RAM / Jetsam]` kèm icon SF Symbols màu, ngày giờ Việt Nam `dd/MM/yyyy HH:mm:ss` và font tự co giãn theo thanh cỡ chữ iOS (`UIFontTextStyle` + `adjustsFontForContentSizeCategory`).\n- **Làm lại `Ẩn nút X xóa thông báo (Cân đối khoảng trống)` an toàn (`src/SpamGuard.m`)**: Dùng `NCNotificationListClearButton didMoveToWindow` (ẩn nút X, không chạm `layoutSubviews` / `text = nil`) kết hợp `NCNotificationListSectionHeaderView sizeThatFits:` để thu gọn khoảng trống giữa các thông báo mà không gây Respring.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp `ZAIOLog.tipa` cho chế độ không Jailbreak (`app/tipa_main.m`)**: Chạy độc lập 100% chỉ cho `Dữ liệu phân tích++`, bổ sung bộ lọc (`Tất cả` / `SafeMode/Panic` / `App/Tweak`), phân tích JSON `.ips` (`exception`, `termination`), nút `Copy` và `Xuất tổng hợp`.\n- **Xóa toàn bộ công tắc ZAIO/GhostBoard trùng với Lynx & Misaki (`scripts/build_aio.py`, `src/SpamGuard.m`, `REMOVED_DUPLICATE_SWITCHES.md`)**: Giữ nguyên toàn bộ công tắc của Lynx và Misaki, chỉ gỡ bỏ và tắt `@NO` 57 công tắc GhostBoard trùng (+ 8 công tắc đợt trước = 65 công tắc) và lưu sổ ghi nhớ tại `REMOVED_DUPLICATE_SWITCHES.md`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.57 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Chống kẹt nửa Jailbreak / SafeMode sau Userspace Reboot (`src/SpamGuard.m`, `app/helper.m`)**:\n- Đẩy `ZAAutoFixAudioAfterUserspaceIfNeeded` từ 6 giây lên **22 giây** sau khi SpringBoard khởi động và dùng `--fix-audio-soft` (chỉ khởi động lại `audiomxd` & `coreaudiod`, không `killall -9 mediaserverd` lúc mới boot) để Dopamine ổn định hoàn toàn sau Userspace Reboot.\n- **Xóa 8 công tắc trùng bên GhostBoard / ZAIO, giữ nguyên bên Lynx (`scripts/build_aio.py`, `src/SpamGuard.m`)**:\n- Gỡ khỏi UI và tự động tắt các key trùng (`DisableShutterSound`, `FolderXAutoClose`, `FolderXHideTitleInFolder`, `DisableSpotlightGesture`, `InfiniteZoom`, `KillAllApps`, `KillAllAppsSkipNowPlaying`, `HideAppBackButton`), đồng thời bỏ đồng bộ ngược trong `ZAGBLynxBridgePairs` để `GhostBoard.dylib` không hook chồng lên `Lynx.dylib`.",
           "useSpacing": true
         },
         {
