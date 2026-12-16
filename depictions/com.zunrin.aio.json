@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.43",
+          "title": "A-ZunrinAIO 1.3.44",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.43"
+          "text": "1.3.44"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.43)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.44)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.44 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix lỗi màu bàn phím OLED khi app ở chế độ Sáng (`src/ZASwipeDual.m`)**:\n- Thêm `ZAKBIsDarkMode` kiểm tra `userInterfaceStyle` của view/keyboard/screen: chỉ áp dụng nền đen tuyền `#000000` khi giao diện đang ở Dark Mode (`UIUserInterfaceStyleDark`), không ép đen khi đang Light Mode (Messenger nền trắng...).\n- **Dọn sạch chức năng Lynx & Misaki khỏi các mục con `Hệ Thống` (`scripts/build_aio.py`)**:\n- Lọc bỏ các item `com.mtac.lynxtwo` / `com.hitori.MisakiPrefs` / `(Lynx)` / `(Misaki)` khỏi `HomeScreen.plist`, `LockScreen.plist` và các trang con `Hệ Thống`, giữ gọn các tweak đó trong đúng mục `Lynx` và `Misaki`.\n- **Icon riêng cho Repo (`repo/icons/`, `repo/zttok-icon.png`)**:\n- Chỉ `A-ZunrinAIO` (và bản Backup) giữ icon femboy; `Lynx V2`, `Misaki V2`, `DockX V2` dùng icon gốc từ bundle gốc; `Zunrin TikTok++` (và bản Backup) dùng icon mới tự vẽ riêng.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm giật/lag Facebook Reels do `ZAImmortalSnap` (`src/ZAImmortalSnap.m`)**:\n- Loại bỏ hoàn toàn `NSTimer` lặp `1.4s` (`gZAActiveSnapTimer`) từng chụp màn hình toàn app trên main thread và ghi file JPEG liên tục ngay cả ở những app không bật Immortalizer.\n- Kiểm tra `ZAIsImmortalizerEnabledForCurrentApp()` (`com.sergy.immortalizer.prefs` & `com.apple.springboard` `ImmortalForegroundBundleIDs`) để các app không bật Immortalizer (như Facebook) có **0%** tác động; với app có bật, chỉ chụp 1 lần khi `UIApplicationWillResignActiveNotification`, `UIApplicationDidEnterBackgroundNotification` hoặc `com.zunrin.aio.immortal.snapnow`.\n- **Fix dứt điểm thông báo nhỏ Toast khi lưu Bookmarks Facebook (`src/SpamGuard.m`)**:\n- Bổ sung hook `FBSavedToastManager` (`displaySavedToast:forNavigationCoordinator:withToastTapAction:completionHandler:`), `FBToastQueue` (`enqueueToastIn:completionHandler:`), `FBToastPresenter` (`showToast:...` không dấu gạch dưới), `FBToastContainerView`/`FDSToast` (`didAddSubview:`), và mở rộng `ZAFBPIsSaveToastObjectDepth` kiểm tra `FBSavedToast` + các sub-object (`toast`, `toastData`, `view`, `subtitle`, `actionText`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-15 — A-ZunrinAIO 1.3.32 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZFB++ (`SpamGuard.m`)**:\n- Sửa lỗi menu `ZFB++` tự cuộn lên xuống khi gạt switch (bỏ `reloadSections:`, chỉ cập nhật text trực tiếp trên cell Master).\n- Thêm công tắc **`Ẩn bình luận link Shopee / .php`** (`zaHideShopeePhpComments`) trong mục `Quảng cáo & Bảng tin`; cải tiến ẩn thẻ Shopee trên Reels (`dispatch_after(0.28s)` cho thẻ gắn trễ + đọc `accessibilityValue` & `attributedString`).\n- **Senri (`SpamGuard.m`)**: ép `effDest = 14` trong `ZABBPublishReq` (tương tự `ZABBPublish` & `ZABBPublishLS`) để không bị lọt thông báo đi qua `_publishBulletinRequest:`.\n- **Dữ liệu phân tích++ (`SpamGuard.m`)**: thêm Tab thứ 4 **`Pin & Hao`** quét 1 lần theo yêu cầu (0 chạy nền, 0 hao pin) thống kê Pin/Nhiệt + xếp hạng Top cặp **App × Tweak** tác động pin nặng nhất.\n- **Fix Font SnowBoard (`app/helper.m`)**: bổ sung kill `fontservicesd`, `cfprefsd` và `Documents` bên cạnh dọn cache `PluginKitPlugin` / `SystemGroup` / `CoreText`.",
           "useSpacing": true
         },
         {
