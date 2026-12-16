@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.54",
+          "title": "A-ZunrinAIO 1.3.55",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.54"
+          "text": "1.3.55"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.54)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.55)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.55 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để bản `.tipa` chống treo Respring (`app/entitlements.plist`, `app/tipa_entitlements.plist`, `app/tipa_main.m`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Khôi phục nguyên bản `app/entitlements.plist` cho `ZunrinAIO.app` (jailbreak) & `zunrin-helper` (bỏ `no-sandbox` gây xung đột hệ thống).\n- Tách riêng hoàn toàn gói TrollStore thành `Payload/ZAIOLog.app` (`ZAIOLog_<ver>.tipa`, bundle ID `com.zunrin.aiolog.tipa`, binary `ZAIOLog` không link `/var/jb/`) với chỉ 2 quyền tối giản (`platform-application` + `no-sandbox`), hết đụng `ZunrinAIO.app` khi respring.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix lỗi màu bàn phím OLED khi app ở chế độ Sáng (`src/ZASwipeDual.m`)**:\n- Thêm `ZAKBIsDarkMode` kiểm tra `userInterfaceStyle` của view/keyboard/screen: chỉ áp dụng nền đen tuyền `#000000` khi giao diện đang ở Dark Mode (`UIUserInterfaceStyleDark`), không ép đen khi đang Light Mode (Messenger nền trắng...).\n- **Dọn sạch chức năng Lynx & Misaki khỏi các mục con `Hệ Thống` (`scripts/build_aio.py`)**:\n- Lọc bỏ các item `com.mtac.lynxtwo` / `com.hitori.MisakiPrefs` / `(Lynx)` / `(Misaki)` khỏi `HomeScreen.plist`, `LockScreen.plist` và các trang con `Hệ Thống`, giữ gọn các tweak đó trong đúng mục `Lynx` và `Misaki`.\n- **Icon riêng cho Repo (`repo/icons/`, `repo/zttok-icon.png`)**:\n- Chỉ `A-ZunrinAIO` (và bản Backup) giữ icon femboy; `Lynx V2`, `Misaki V2`, `DockX V2` dùng icon gốc từ bundle gốc; `Zunrin TikTok++` (và bản Backup) dùng icon mới tự vẽ riêng.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.43 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tích hợp lại Lynx, Misaki & DockX + sửa dứt điểm lỗi DockX không nhận app (`scripts/build_aio.py`, `scripts/verify.py`, `control`, `src/SpamGuard.m`)**:\n- Tìm ra nguyên nhân gốc: trước đây `ADockX.plist` bị lọc bỏ `com.apple.UIKit` nên các app ngoài danh sách cứng mất DockX; bản `1.3.43` giữ nguyên `ADockX.plist` gốc (`com.apple.UIKit`, `com.apple.springboard`) để DockX hiện đầy đủ mọi app như bản gốc.\n- **Đóng gói 3 tweak riêng phiên bản V2 lên repo (`repo/debs/`)**:\n- Thêm `Lynx V2` (`com.zunrin.lynx.v2`), `Misaki V2` (`com.zunrin.misaki.v2`), `DockX V2` (`com.zunrin.dockx.v2`) vào APT repo.\n- **Nâng cấp `Dữ liệu phân tích++` (`src/SpamGuard.m`)**:\n- Bổ sung tab **`Soi Tweak`** quét toàn bộ `.dylib` đang cài, đối chiếu với crash log (`.ips`/`.crash`), lỗi `dlopen`/symbol, phạm vi tiêm `UIKit` và bộ lọc `Choicy`, xếp hạng tweak nghi vấn/lỗi cao nhất lên đầu.\n- **Mở rộng bước nhảy Cỡ chữ Control Center (`src/ZASwipeDual.m`, `scripts/build_aio.py`)**:\n- Thêm mục `Hệ Thống -> Cỡ chữ Control Center (10-15 bước)`: chia mịn dải 80%–165%+ thành 10–15 nấc (mặc định 13 bước) để tránh nhảy vọt 135% → 160%.",
           "useSpacing": true
         },
         {
