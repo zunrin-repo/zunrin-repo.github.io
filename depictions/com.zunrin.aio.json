@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.44",
+          "title": "A-ZunrinAIO 1.3.45",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.44"
+          "text": "1.3.45"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.44)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.45)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.45 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đẩy đủ icon lên GitHub Pages (`scripts/publish_gh.py`)**:\n- Bổ sung `zttok-icon.png` và thư mục `icons/` (`lynx.png`, `misaki.png`, `dockx.png`) vào luồng publish GitHub Pages để Sileo hiển thị đúng icon gốc V2 và icon tự vẽ của `Zunrin TikTok++`.\n- **Chuyển `Cỡ chữ Control Center` vào `Màn hình chính` & thêm module CC `Cỡ chữ++ (ZAIO)` (`src/ZATextSizeCCModule.m`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Đưa mục `Cỡ chữ Control Center (10-15 bước)` vào bên trong `Hệ Thống -> Màn hình chính`.\n- Bổ sung module Control Center riêng `ZATextSizeModule.bundle` (hiển thị icon trong Cài đặt -> Trung tâm điều khiển), cung cấp thanh kéo 10–15 bước mịn + chuyển `Chỉ app này` / `Tất cả ứng dụng`.\n- **Cải tiến Senri & Wifi-3G (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Senri: rút ngắn cache prefs còn `1.5s`, ép `setTurnsOnDisplay:YES`, `setIgnoresQuietMode:YES`, `setSummaryArgumentCount:0` để thông báo nổi tức thì.\n- Wifi-3G: dùng quét chủ động nhanh (`SCAN_DWELL_TIME: 25`, `SCAN_NUM_SCANS: 1`) + `WiFiManagerClientSetAutoJoinEnabled(true)` giúp bắt Wi-Fi gần như tức thì khi tắt 3G; thêm công tắc `AutoFallback3GOnWeakWifi` tự chuyển sang 3G nếu Wi-Fi quá yếu/mất mạng liên tục >75 giây.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Bàn phím Full App (kể cả Filza) (`resources/ZASwipeDual.plist`, `src/ZASwipeDual.m`, `scripts/build_aio.py`)**:\n- Mở rộng Filter của `ADockX.plist` (`com.apple.UIKit` + `com.apple.springboard`) và `ZASwipeDual.plist` (`com.apple.UIKit`) để **DockX**, **OLED đen tuyền**, **giữ chiều cao Emoji = Laban Key**, **chuyển bàn phím qua nút Globe** và **ẩn nút Quả cầu/Mic** hoạt động đầy đủ trên **Filza**, **Tệp**, **App Store**, **Ảnh** và toàn bộ ứng dụng.\n- Thêm công tắc **`Áp dụng bàn phím cho mọi ứng dụng (Full App)`** (`KeyboardFullAppEnabled`, mặc định BẬT) trong mục `Bàn phím` của ZAIO, vẫn tự động bỏ qua `TrollDecrypt`, `TrollStore` và các app ẩn jailbreak (Shopee/ví điện tử).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.33 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm giật/lag Facebook Reels do `ZAImmortalSnap` (`src/ZAImmortalSnap.m`)**:\n- Loại bỏ hoàn toàn `NSTimer` lặp `1.4s` (`gZAActiveSnapTimer`) từng chụp màn hình toàn app trên main thread và ghi file JPEG liên tục ngay cả ở những app không bật Immortalizer.\n- Kiểm tra `ZAIsImmortalizerEnabledForCurrentApp()` (`com.sergy.immortalizer.prefs` & `com.apple.springboard` `ImmortalForegroundBundleIDs`) để các app không bật Immortalizer (như Facebook) có **0%** tác động; với app có bật, chỉ chụp 1 lần khi `UIApplicationWillResignActiveNotification`, `UIApplicationDidEnterBackgroundNotification` hoặc `com.zunrin.aio.immortal.snapnow`.\n- **Fix dứt điểm thông báo nhỏ Toast khi lưu Bookmarks Facebook (`src/SpamGuard.m`)**:\n- Bổ sung hook `FBSavedToastManager` (`displaySavedToast:forNavigationCoordinator:withToastTapAction:completionHandler:`), `FBToastQueue` (`enqueueToastIn:completionHandler:`), `FBToastPresenter` (`showToast:...` không dấu gạch dưới), `FBToastContainerView`/`FDSToast` (`didAddSubview:`), và mở rộng `ZAFBPIsSaveToastObjectDepth` kiểm tra `FBSavedToast` + các sub-object (`toast`, `toastData`, `view`, `subtitle`, `actionText`).",
           "useSpacing": true
         },
         {
