@@ -18,7 +18,7 @@ SHA256: aa86b016316b61f9b285d4e613d523d207e69cc3b646ccc699bcedc50825de1e
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.3.69
+Version: 1.3.70
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.dockx.v2, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, xyz.cypwn.dockx, com.udevs.dockx, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus
@@ -29,10 +29,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.3.69_iphoneos-arm64.deb
-Size: 16487820
-MD5sum: ecf2cda73bf7f4f0a258e0750e8adeb5
-SHA256: 63e1d4c0b2fedd7a2d1cebf67af282b36e9ae09d6d2432e9fc4402f103e9fd0c
+Filename: ./debs/com.zunrin.aio_1.3.70_iphoneos-arm64.deb
+Size: 16500680
+MD5sum: 743a6a1f769799ace9844ba4bf7b2259
+SHA256: cdab5d219544335e4261b188dee9c6167ee6d35298ddea2e542c4214d504c5ec
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
@@ -53,7 +53,7 @@ SHA256: 9fab593695178f929a949ee0c6fd257a05d2b322b3233db031720e67e243ae77
 
 Package: com.zunrin.lynx.v2
 Name: Lynx V2
-Version: 2.5.4-2.v2
+Version: 2.5.4-2.v3
 Architecture: iphoneos-arm64
 Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
 Conflicts: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp
@@ -63,14 +63,14 @@ Maintainer: Zunrin
 Author: MTAC & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/lynx.png
-Filename: ./debs/com.zunrin.lynx.v2_2.5.4-2.v2_iphoneos-arm64.deb
-Size: 1234200
-MD5sum: a5cd82bb632f5388bd5cc67ef1f7d0ec
-SHA256: 6b717fddf93b6e335f110a6528dd8219edb3e274d2d32af94a0ccfb8ffe0f7a7
+Filename: ./debs/com.zunrin.lynx.v2_2.5.4-2.v3_iphoneos-arm64.deb
+Size: 1231640
+MD5sum: d64bd9abfc4d693e4b15a3cece636c62
+SHA256: 462b2fd9d6a255a33f3c5a4a70a68d759742ea0d80ea32db24fda87817baae52
 
 Package: com.zunrin.misaki.v2
 Name: Misaki V2
-Version: 2.2-1K.v2
+Version: 2.2-1K.v3
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.alderis
 Conflicts: com.hitori.misaki
@@ -80,10 +80,10 @@ Maintainer: Zunrin
 Author: Hitori & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/misaki.png
-Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v2_iphoneos-arm64.deb
-Size: 305792
-MD5sum: 50d7a3a892e06a2b2dfdb1e392f1de32
-SHA256: 1b04afdd19281d7b9b8ceb1003cba09f9226016c9424eaa78d3894eddc9573e9
+Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v3_iphoneos-arm64.deb
+Size: 305748
+MD5sum: 38377e9ae6e7b19c12290453ebefe3f2
+SHA256: 0d8cbc437816aefe58e3b5a3fd9bfe2847cf2eb8646ed9a64ac5ea31495d4eaa
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)

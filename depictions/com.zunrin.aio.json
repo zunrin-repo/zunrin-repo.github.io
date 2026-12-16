@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.69",
+          "title": "A-ZunrinAIO 1.3.70",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.69"
+          "text": "1.3.70"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.69)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.70)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.70 (`com.zunrin.aio`) & Lynx/Misaki V2 (`v3`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để `ZAIOLog.tipa` không xuất được file log (`app/tipa_main.m`, `scripts/build.sh`)**: Log `ZAIOLog-2026-12-16-162835.ips` cho thấy `ShareSheet` crash tại `_NSIPCloneURLToTemporaryFolder` (`__assert_rtn`) khi chia sẻ `fileURL` từ app TrollStore (`no-container`). Đã viết lại `app/tipa_main.m` lưu thẳng báo cáo ra `/var/mobile/Documents/ZunrinAIO_Logs/` + hỗ trợ `Lưu vào Tệp (Files)` (`UIDocumentPickerViewController`) và `Chia sẻ văn bản` (`NSString`), kèm `ldid -Sapp/entitlements.plist`.\n- **Fix SafeMode cho cả `Lynx V2` (`2.5.4-2.v3`) & `Misaki V2` (`2.2-1K.v3`) khi cài riêng (`repo/debs/`)**:\n- `Lynx V2` (`Lynx.dylib 0x287fc`): Fix lỗi `ARC id vs id*` tại `_allowsCapabilityLockScreenCameraWithExplanation:` & `_allowsCapabilityLockScreenCameraSupportedWithExplanation:` (`objc_retain`/`objc_release` nhầm con trỏ `id *` gây `SIGSEGV 0x20` khi `GhostBoard.dylib` gọi `canShowLockScreenCameraGrabber`).\n- `Misaki V2`: Tự động tắt `flashquickactiontoggles` & `HideCameraQuickAction` trong `DEBIAN/postinst` để tránh `Misaki.dylib 0xCFB4` (`NSRangeException`).\n- **Giữ nguyên 100% chức năng ZBoard (GhostBoard)** như bản `1.3.69`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix khẩn cấp treo SpringBoard Watchdog không vào được Jailbreak (`src/SpamGuard.m`)**: Gỡ bỏ hook `ZANCHeaderSizeThatFits` trên `NCNotificationListHeaderTitleView sizeThatFits:` (gây treo `com.apple.main-thread` 60–120s dẫn tới `userspace-panic` ở log `ZunrinAIO_SafeMode_Report.txt`); chỉ giữ ẩn an toàn `NCNotificationListClearButton` (`hidden = YES; alpha = 0; userInteractionEnabled = NO`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.53 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix crash Respring SpringBoard khi vuốt Thông báo (`src/SpamGuard.m`)**: Xóa bỏ lệnh đổi `frame` và `setNeedsLayout` đệ quy trong `ZANCHeaderLayout` (`NCNotificationListHeaderTitleView layoutSubviews`), chuyển sang hook `sizeThatFits:` trả chiều cao `0` an toàn tuyệt đối (hết stack overflow `KERN_PROTECTION_FAILURE`).\n- **Xóa lặp `Đồng bộ màu nút tắt DockX` (`scripts/build_aio.py`)**: Giữ duy nhất 1 cặp `Đồng bộ màu nút tắt DockX` & `Chọn màu nút tắt DockX` trong `Keyboard.plist`.\n- **Sửa triệt để `ZunrinAIO.tipa` TrollStore (`app/main.m`, `app/entitlements.plist`, `scripts/build_aio.py`)**: Cấp quyền `no-sandbox`, khi mở gói `com.zunrin.aio.tipa` (`ZAIO Log++`) chạy thẳng `Dữ liệu phân tích++` độc lập (kể cả trong SafeMode có sẵn `/var/jb`), hỗ trợ kéo làm mới & `Xuất tổng hợp`.\n- **Rewrite Bàn phím tối OLED #000000 (`src/ZASwipeDual.m`, `resources/ZASwipeDual.plist`)**: Nhận diện nền tối theo độ sáng (hỗ trợ Rezam `app.swiftgram.ios` và mọi app tự vẽ Dark theme), bật màu OLED trong extension `LabanKey` và ẩn/tô đen lớp blur xám của `UIKBBackdropView` / `UIVisualEffectView`.\n- **Mở rộng `SwipeLeftRight` (`src/ZASwipeDual.m`)**: Mở đồng thời với các recognizer khác (`cancelsTouchesInView = NO`), thêm flick nhanh & fallback modal/nút Back cho `Lynx` trong ZAIO, `Preferences` và mọi app.\n- **Nâng cấp `Senri` cho Cuộc gọi & thêm `Âm báo lớn chuẩn Đồng hồ` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Ép đánh thức màn hình & bỏ qua Không làm phiền cho cuộc gọi đến (`BBServer` / `TUCall`), kèm công tắc `ClockLevelAlertAudioEnabled` chuyển kênh phát `TLAlert` sang `Alarm` mức âm tối đa.\n- **Fix `SpamGuard` mất tiếng & dừng video khi chặn spam (`src/SpamGuard.m`, `src/ZASwipeDual.m`)**: Gom xử lý `SGTriggerSpamAudioResume` chống tắt session, gửi `MRMediaRemoteSendCommand(kMRPlay)` và chặn `AVPlayer pause`/`setRate:0` trong 2.2 giây sau khi chặn cuộc gọi.",
           "useSpacing": true
         },
         {
