@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.52",
+          "title": "A-ZunrinAIO 1.3.53",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.52"
+          "text": "1.3.53"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.52)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.53)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-16 — A-ZunrinAIO 1.3.53 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix crash Respring SpringBoard khi vuốt Thông báo (`src/SpamGuard.m`)**: Xóa bỏ lệnh đổi `frame` và `setNeedsLayout` đệ quy trong `ZANCHeaderLayout` (`NCNotificationListHeaderTitleView layoutSubviews`), chuyển sang hook `sizeThatFits:` trả chiều cao `0` an toàn tuyệt đối (hết stack overflow `KERN_PROTECTION_FAILURE`).\n- **Xóa lặp `Đồng bộ màu nút tắt DockX` (`scripts/build_aio.py`)**: Giữ duy nhất 1 cặp `Đồng bộ màu nút tắt DockX` & `Chọn màu nút tắt DockX` trong `Keyboard.plist`.\n- **Sửa triệt để `ZunrinAIO.tipa` TrollStore (`app/main.m`, `app/entitlements.plist`, `scripts/build_aio.py`)**: Cấp quyền `no-sandbox`, khi mở gói `com.zunrin.aio.tipa` (`ZAIO Log++`) chạy thẳng `Dữ liệu phân tích++` độc lập (kể cả trong SafeMode có sẵn `/var/jb`), hỗ trợ kéo làm mới & `Xuất tổng hợp`.\n- **Rewrite Bàn phím tối OLED #000000 (`src/ZASwipeDual.m`, `resources/ZASwipeDual.plist`)**: Nhận diện nền tối theo độ sáng (hỗ trợ Rezam `app.swiftgram.ios` và mọi app tự vẽ Dark theme), bật màu OLED trong extension `LabanKey` và ẩn/tô đen lớp blur xám của `UIKBBackdropView` / `UIVisualEffectView`.\n- **Mở rộng `SwipeLeftRight` (`src/ZASwipeDual.m`)**: Mở đồng thời với các recognizer khác (`cancelsTouchesInView = NO`), thêm flick nhanh & fallback modal/nút Back cho `Lynx` trong ZAIO, `Preferences` và mọi app.\n- **Nâng cấp `Senri` cho Cuộc gọi & thêm `Âm báo lớn chuẩn Đồng hồ` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Ép đánh thức màn hình & bỏ qua Không làm phiền cho cuộc gọi đến (`BBServer` / `TUCall`), kèm công tắc `ClockLevelAlertAudioEnabled` chuyển kênh phát `TLAlert` sang `Alarm` mức âm tối đa.\n- **Fix `SpamGuard` mất tiếng & dừng video khi chặn spam (`src/SpamGuard.m`, `src/ZASwipeDual.m`)**: Gom xử lý `SGTriggerSpamAudioResume` chống tắt session, gửi `MRMediaRemoteSendCommand(kMRPlay)` và chặn `AVPlayer pause`/`setRate:0` trong 2.2 giây sau khi chặn cuộc gọi.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tạm gỡ DockX khỏi ZAIO (`scripts/build_aio.py`, `control`, `app/main.m`, `src/SpamGuard.m`)**:\n- Ngừng đóng gói `ADockX.dylib`, `ADockX.plist` và `DockXPrefs.bundle` vào `A-ZunrinAIO`, gỡ mục `DockX` khỏi menu Tweak và bỏ `xyz.cypwn.dockx` / `com.udevs.dockx` khỏi `Replaces` & `Conflicts` trong `control` để cài được bản DockX gốc bên ngoài.\n- Bỏ ghi đè `ADockX.plist` trong `app/main.m` (`--update-swipedual-plist`) và bỏ `com.udevs.dockx` khỏi `ZASyncMasterPrefs` để không can thiệp vào bản DockX gốc.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.41 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tạm gỡ Lynx & Misaki khỏi ZAIO (`scripts/build_aio.py`, `control`, `src/SpamGuard.m`)**:\n- Ngừng đóng gói `Lynx.dylib`/`Lynx.plist`/`lynxprefs.bundle` và `Misaki.dylib`/`Misaki.plist`/`MisakiPrefs.bundle` vào `A-ZunrinAIO`, gỡ các mục con của Lynx trong `Hệ Thống` & `Ứng Dụng` và bỏ `Lynx` / `Misaki` khỏi `Replaces` & `Conflicts` trong `control` để cài được bản chính bên ngoài kiểm tra lỗi bàn phím.\n- Bỏ `com.mtac.lynxtwo` / `com.hitori.MisakiPrefs` khỏi `ZASyncMasterPrefs` và bỏ `--enable-misaki` trong `postinst` để không can thiệp vào bản cài ngoài.\n- **Thêm mục `Update log` trong `Hệ Thống` (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Bổ sung màn hình `ZAUpdateLogViewController` hiển thị lịch sử cập nhật từng phiên bản kèm nguyên văn yêu cầu tương ứng của Chủ nhân/Bà.",
           "useSpacing": true
         },
         {
