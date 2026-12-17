@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.99",
+          "title": "A-ZunrinAIO 1.4.0",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.99"
+          "text": "1.4.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.99)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.0)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.4.0 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tách riêng `DockX` ra khỏi `A-ZunrinAIO` thành `DockX V2` (`scripts/build_aio.py`, `control`)**: Gỡ `ADockX.dylib`, `ADockX.plist`, `DockXPrefs.bundle` và mục `DockX` khỏi `A-ZunrinAIO`; xóa `com.zunrin.dockx.v2`, `xyz.cypwn.dockx`, `com.udevs.dockx` khỏi `Replaces` & `Conflicts` để cài song song `DockX V2` (`com.zunrin.dockx.v2`) trên `0-Zunrin Repo` giống `Lynx V2` & `Misaki V2`.\n- **Fix lỗi Auto-Update `dpkg` báo `sh/rm/tar/diff/dpkg-deb not found in PATH` (`INSTALL_DEB_RC=2`) (`app/helper.m`)**: Bổ sung `setenv(\"PATH\", \"/var/jb/usr/local/sbin:/var/jb/usr/local/bin:/var/jb/usr/sbin:/var/jb/usr/bin:/var/jb/sbin:/var/jb/bin:...\", 1)` trong `installDebPackage` trước khi gọi `/var/jb/usr/bin/dpkg -i /tmp/za_update.deb`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Chuẩn hóa thông minh `UpdateLog.json` (`scripts/build_aio.py`)**: Tự động tách đề mục có dấu `:` ngay cả với các dòng yêu cầu chưa có dấu `:`, dọn tiền tố `- 1-` thành `1. ` / `• `, giữ nguyên ký hiệu `**` và `` ` `` nằm trong nội dung câu.\n- **Nâng cấp giao diện `ZAUpdateLogViewController` (`src/SpamGuard.m`)**: Thêm pill badge phân khu `Yêu cầu của bạn` / `Đã cập nhật` kèm icon SF Symbols, gắn nhãn `MỚI NHẤT` ở phiên bản đầu, giãn khoảng cách dòng (`lineSpacing = 3.5`) và đoạn (`paragraphSpacing = 8.0`, thụt lề `14pt`), chỉ tô màu & in nghiêng đúng dấu `:` đề mục hợp lệ.\n- **Tối ưu chuyển Wi-Fi tức thì theo `za_wifi_scan_log (1).txt` (`src/SpamGuard.m`)**: Đọc `RSSI` trực tiếp từ chip phần cứng (`WiFiDeviceClientCopyProperty` trước `CopyCurrentNetwork` tránh kẹt cache cũ), giảm timer kiểm tra xuống `3s`, tự phát hiện tụt sóng nhanh (`>= 9 dBm`), hạ ngưỡng quét khẩn cấp xuống `-74 dBm` và cooldown xuống `15s` để chuyển nhanh `Duy 5G -> Duy_plus`.\n- **Chặn triệt để SpamGuard làm mất tiếng & đứng video (`resources/SpamGuard.plist`, `src/SpamGuard.m`)**: Bổ sung `Executables` tiêm trực tiếp vào `callservicesd` / `InCallService`, chặn `AVAudioSession setActive:YES`, `TUCallSoundPlayer` & `CSDRingtoneController` khi chỉ có cuộc gọi spam đến, đồng thời chụp trạng thái audio & khôi phục phát lại qua `MediaRemote` + Darwin notif ở `0.35s / 0.90s / 1.65s / 2.60s`.\n- **Nâng cấp Log chẩn đoán SpamGuard (`src/SGRules.h`, `src/SGRules.m`, `preferences/SGRootListController.m`)**: Ghi nhật ký chi tiết tối đa 400 dòng (từ `callservicesd`, `SpringBoard`, `InCallService`), thêm tab `Log chi tiết` với chấm màu phân loại và menu `Xuất / Xóa` xuất file `.txt` qua Share Sheet.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.88 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Crash Shield tự động qua Choicy (`app/helper.m`, `scripts/build_aio.py`)**: Bổ sung `--apply-crash-shield` chạy tự động trong `postinst` để ghi `tweakInjectionDisabled = YES` vào `com.opa334.choicyprefs.plist` cho `Reynard`, `Reynard2` (tránh `ADockX` & tweak `UIKit` đụng `libmozglue.dylib`), các daemon hay crash qua đêm (`cloudd`, `routined`, `SiriSearchFeedback`) và các WidgetExtension thiếu iOS 16+ framework.\n- **Làm đẹp `Update Log` ZAIO (`src/SpamGuard.m`)**: Xóa sạch `**` và `` ` `` thừa, in nghiêng (`NSObliquenessAttributeName` `0.22`) kèm màu xanh sáng `#7DD3FC` cho phần tiêu đề trước dấu `:` ở cả `Yêu cầu của bạn` và `Đã cập nhật`.\n- **Nâng cấp `Xem & Xuất Log Quét Wi-Fi` thành `ZAWifiLogViewController` (`src/SpamGuard.m`)**: Hiển thị dạng danh sách cuộn tìm kiếm chuẩn `Dữ liệu phân tích++`, đưa dòng mới nhất lên đầu, gắn chấm trạng thái `🟢 Đổi Wi-Fi` / `🟠 Quét / 3G` / `🔵 Giữ mạng` / `⚪ Kiểm tra`, kéo xuống làm mới và nút `Xuất` đầy đủ Copy / Chia sẻ `.txt` / Xóa.",
           "useSpacing": true
         },
         {
