@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.86",
+          "title": "A-ZunrinAIO 1.3.87",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.86"
+          "text": "1.3.87"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.86)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.87)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.87 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Làm sáng & in đậm đề mục trong `Update Log` ZAIO (`src/SpamGuard.m`)**: Đổi màu nội dung phần `Đã cập nhật` sang màu trắng chuẩn (`UIColor.labelColor`, `13.5pt`) dễ đọc như `Yêu cầu của bạn`, và tự động **in đậm** phần tiêu đề đứng trước dấu `:` ở cả hai mục.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Nâng cấp Wifi&3G bắt & chuyển Wi-Fi mạnh nhất tức thì (`src/SpamGuard.m`)**: Giảm chu kỳ quét xuống `2.0s`, `SCAN_DWELL_TIME: 15`, hạ ngưỡng quét `curRSSI < -38` và chỉ cần mạnh hơn `+1..+2 dBm` là chuyển ngay.\n- **Chống vuốt tắt đa nhiệm app đang gọi & Tự gỡ kẹt icon xanh lá góc trái (`Multitasking.plist`, `src/SpamGuard.m`)**: Bổ sung `LockActiveCallSwitcherEnabled` (chặn vuốt đóng card Zalo/Messenger/Call khi đang có cuộc gọi active) và `FixStuckCallPillEnabled` (tự dọn pill xanh lá bị kẹt do Immortalizer/VoIP khi không còn cuộc gọi).\n- **Thêm lại `Âm báo lớn chuẩn Đồng hồ (An toàn)` vào `Tùy chỉnh âm thanh` (`CustomSounds.plist`, `src/SpamGuard.m`)**: Dùng `AVSystemController` (`Ringtone`) an toàn tuyệt đối, không đụng `TLAlert` gây SafeMode.\n- **Tối ưu tốc độ bắt thông báo/cuộc gọi & chống SpamGuard làm dừng video (`src/SpamGuard.m`)**: Giảm cache delay thông báo xuống `0.5s`, bổ sung listener `com.zunrin.spamguard.callblocked` trong app media (`AVAudioSession setActive:YES` + `MRMediaRemoteSendCommand`) để phát tiếp video tức thì.\n- **Tối ưu `Dữ liệu phân tích++` bắt Respring bất ngờ không vào SafeMode (`src/SpamGuard.m`)**: Mở rộng quét `.ips` (`backboardd`, `runningboardd`, `JetsamEvent`) trong 300s và hạ ngưỡng Sileo xuống 45s.\n- **Bảng Font Preview `ANEMFontsOverride` trong mục `Sileo` (`SileoZebra.plist`, `src/SpamGuard.m`, `app/helper.m`)**: Quét toàn bộ thư mục con, render câu mẫu `\"Hoshikura Yui\"` bằng chính font đó qua CoreText, bấm áp dụng là copy đè `SFUI.ttf` + tự chạy Fix Font root.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.75 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix triệt để `Ẩn nút X xóa thông báo (Cân đối khoảng trống)` trên iOS 15.5 (`src/SpamGuard.m`)**: Hook đúng class `NCToggleControl` (`didMoveToWindow`, `setAlpha:`, `setHidden:`) khi nằm trong `NCNotificationListSectionHeaderView` / `NCNotificationListHeaderTitleView` để ẩn hoàn toàn nút X tròn, đồng thời thu gọn chiều cao `NCNotificationListSectionHeaderView` (`sizeThatFits:`, `intrinsicContentSize`, `setFrame:`) khi header trống để kéo các thông báo lại gần nhau cân đối.",
           "useSpacing": true
         },
         {
