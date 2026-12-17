@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.95",
+          "title": "A-ZunrinAIO 1.3.96",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.95"
+          "text": "1.3.96"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.95)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.96)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.96 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Cân đối giao diện & thêm menu dấu 3 chấm tinh chỉnh hiển thị `Update Log` (`src/SpamGuard.m`)**: Tăng cỡ chữ mặc định từ `13.5pt` lên `15.0pt`, nới padding card (`14/16pt`) và giãn dòng cân đối (`4.5pt / 10pt`); thay nút `Copy tất cả` thành menu dấu 3 chấm (`ellipsis.circle`) ở góc phải trên cho phép chỉnh nhanh **Cỡ chữ** (`13.5pt` / `15pt` / `16.5pt` / `18pt`), **Giãn dòng** (`Gọn` / `Cân đối` / `Thoáng`), **Ẩn/Hiện mục Yêu cầu của bạn** và **Copy tất cả** (tự lưu cấu hình).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZFB++: Fix hiện 2 lần xác nhận khi Thích trên Feeds & ẩn triệt để thẻ Hẹn hò/khảo sát (`src/SpamGuard.m`)**: Giới hạn `ZAFBPHookCtrlSendAction` chỉ chặn ở Reels (tránh đụng `feedLike` gốc trên Feeds gây 2 lần xác nhận); mở rộng `ZAFBPFeedCellMatchesHiddenTarget` duyệt cả `accessibilityElements` (`220` node) và invalidate layout `UICollectionView` khi ẩn.\n- **Ẩn triệt để nút `^ Ẩn bớt` & `X` ở nhóm thông báo (`src/SpamGuard.m`)**: Mở rộng `ZAIsNotifClearToggle` kiểm tra trực tiếp text/nhãn (`ẩn bớt`, `xóa`, `show less`, `clear`, `collapse`) và tăng độ sâu superview lên `12` cấp.\n- **Fix `WeatherLS` bị lọt thỏm dưới `BubbleApps` khi đẩy lên trên (`src/SpamGuard.m`)**: Khi `BubbleApps` ở nửa trên màn hình (`< 35%` chiều cao) hoặc không đủ chỗ bên trên, tự động đặt `minY` của `WeatherLS` nằm ngay dưới `BubbleApps` thay vì ép vào sau lưng.\n- **Thêm nút `Xem & Xuất Log Quét Wi-Fi` trong `Hệ Thống -> Wifi-3G` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Ghi vòng đệm tới 240 dòng lịch sử kiểm tra RSSI, streak, kết quả quét và chuyển Wi-Fi, hỗ trợ Copy & Chia sẻ file `.txt`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.84 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tự động Fix Font triệt để & Userspace Reboot khi chọn font + Lưu chữ mẫu Preview (`src/SpamGuard.m`)**: Bấm `Áp dụng font này` xong sẽ tự chạy trọn quy trình `Áp dụng triệt để Font Snowboard` và tự `Userspace Reboot` luôn; đồng thời tự lưu vĩnh viễn chữ mẫu vừa sửa vào `com.bvn.ghostboardprefs` (`ZAFontPreviewSampleText`).",
           "useSpacing": true
         },
         {
