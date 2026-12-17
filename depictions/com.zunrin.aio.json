@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.89",
+          "title": "A-ZunrinAIO 1.3.90",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.89"
+          "text": "1.3.90"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.89)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.90)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.90 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tối ưu chuyển Wi-Fi tức thì `Duy 5G -> Duy_plus` (`src/SpamGuard.m`)**: Tăng `SCAN_DWELL_TIME` từ `15ms` lên `45ms` kèm `SCAN_TYPE = 1` để quét bắt đủ beacon AP; hạ ngưỡng quét khẩn xuống `-70 dBm` / tụt nhanh `>= 6 dBm`, so sánh RSSI đồng bộ ngay trong cùng 1 lần quét, ghi nguồn đọc RSSI (`src=hw/net/sb`) và tự kiểm tra sau `1.3s` (`SWITCH_OK` / tự `Disassociate + Associate` lại từ `CopyNetworks` nếu bị kẹt).\n- **Khắc phục triệt để SpamGuard mất tiếng & đứng video (`src/SpamGuard.m`)**: Ghi mốc thời gian chặn cuộc gọi spam dùng chung (`/var/mobile/Library/Caches/za_last_spam_block_ts`), nâng cấp `ZASpamCallBlockedMediaResumeCB` trên app đang mở ép lại `AVAudioSessionCategoryPlayback` + `setActive:YES` + `AVPlayerLayer` unmute/micro-kick `pause->play` và ghi trace `APP_RESUME`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix không nhận font mới thêm vào `ANEMFontsOverride` sau khi dọn iCleaner / Respring (`app/helper.m`, `src/SpamGuard.m`)**: Bổ sung lệnh root `zunrin-helper --scan-anem-fonts` tự động mở quyền đọc (`0755`/`0644`) cho `Preferences.app` (`mobile`) khi thư mục/file mới chép từ Filza bị khóa quyền `root`, quét sâu tối đa 4 cấp nếu giải nén bị lồng thư mục, tự động làm mới danh sách trong `viewWillAppear:` và hỗ trợ kéo xuống để quét lại (`UIRefreshControl`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.78 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nhận diện & làm sáng khung Font đang sử dụng trong Bảng Font Preview (`Tweak -> Sileo -> Xem & Chọn Font (ANEMFontsOverride)`) (`src/SpamGuard.m`)**: Đối chiếu trực tiếp byte của `/var/jb/Library/Themes/Fonts/ANEMFontsOverride/SFUI.ttf` đang áp dụng với từng thư mục con, tự động đưa font đang dùng lên đầu danh sách, báo rõ ở tiêu đề section (`Đang dùng: <tên>`), gắn badge `ĐANG DÙNG`, làm sáng khung card (`#14293D`, viền xanh ngọc `#10B981`), đổi nút thành `✓ Đang dùng` và cập nhật sáng ngay lập tức khi vừa áp dụng font mới.",
           "useSpacing": true
         },
         {
