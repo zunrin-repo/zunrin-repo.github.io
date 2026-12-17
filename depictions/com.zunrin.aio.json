@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.92",
+          "title": "A-ZunrinAIO 1.3.93",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.92"
+          "text": "1.3.93"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.92)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.93)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.93 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tự kiểm tra & Cập nhật trực tiếp 1 chạm ngay trong ZAIO (`app/helper.m`, `src/SpamGuard.m`)**: Tự đọc `Packages` từ `0-Zunrin Repo` mỗi khi mở ZAIO; khi có bản mới hơn sẽ gắn nút/banner xanh ngay trên banner `ZunrinAIO`, bấm vào sẽ tải thẳng file `.deb` kèm thanh % tiến trình, kiểm tra toàn vẹn `SHA256`, cài đặt trực tiếp bằng `zunrin-helper --install-deb` (`dpkg -i`, Sileo tự nhận) và tự Respring ngay tại chỗ mà không phải chuyển sang Sileo.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Ẩn luôn nút `^ Ẩn bớt` & `X` của nhóm thông báo (`src/SpamGuard.m`)**: Mở rộng `HideNotifClearButton` sang `NCNotificationListCoalescingControlsView` / `NCNotificationListCoalescingHeaderCell` / `NCNotificationListCoalescingControlsCell` (ẩn nút con và thu gọn chiều cao cụm nhóm về `4pt`).\n- **Chống loạn khi quét & chuyển Wi-Fi mạnh hơn (`src/SpamGuard.m`)**: Giãn chu kỳ quét lên `6.0s`, chỉ quét nền khi sóng thực sự yếu (`curRSSI < -65`), tăng độ chênh tối thiểu lên `+6..+8 dBm`, thêm cooldown `25.0s` sau mỗi lần chuyển và không ngắt kết nối cũ sớm để tránh nhảy tới lui nhiều Wi-Fi.\n- **ZFB++: Chặn triệt để thẻ `\"Xem thử Hồ sơ hẹn hò\"` trên News Feed (`src/SpamGuard.m`)**: Mở rộng `ZAFBPFeedCellMatchesHiddenTarget` duyệt sâu tới `150` view bằng `ZAFBPExtractAnyTextFromView` (đọc cả ComponentKit/CoreText) và kích hoạt khi bật `zaHideDatingProfileCard` hoặc `zaHideSidebarDating`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.81 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Cân đối chuẩn chiều cao nút 1 dòng (`49pt` + padding `10pt`) (`src/SpamGuard.m`)**: Chỉnh `ZAComputeRowHeightForSpec` dùng `minH = MAX(49.0, rowMinH)` và `padY = MAX(10.0, rowPadY)` để mọi nút 1 dòng đều có khoảng thở trên/dưới chuẩn iOS, không bị thiếu chiều cao.\n- **Tắt hẳn lỗi hiện thông báo `\"Đã tắt im lặng\"` liên tục mỗi khi có âm thanh (`src/SpamGuard.m`)**: Bỏ gọi `AVSystemController setVolumeTo:forCategory:` trong `ZASBNCAlertingHook` / `TUCallCenter` (nguyên nhân kích hoạt Ringer HUD mỗi lần có âm báo), chỉ nâng `AVAudioSession` toàn máy (`Ambient`/`SoloAmbient` -> `Playback`) an toàn.",
           "useSpacing": true
         },
         {
