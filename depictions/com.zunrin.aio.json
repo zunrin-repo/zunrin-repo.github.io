@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.4.0",
+          "title": "A-ZunrinAIO 1.4.1",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.4.0"
+          "text": "1.4.1"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.0)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.1)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.4.1 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Mở khóa các tweak khác trong `Reynard` (`app/helper.m`)**: Bỏ `tweakInjectionDisabled = YES` trên `com.minh-ton.Reynard` / `Reynard2` (vốn tắt sạch mọi tweak); chuyển sang chỉ deny riêng `ADockX` & `ZAIO_SwipeDual` (`customTweakConfigurationEnabled = YES`, `allowDenyMode = 1`) nếu chưa có cấu hình riêng trong Choicy để các tweak khác hoạt động bình thường trong `Reynard`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tối ưu chuyển Wi-Fi tức thì `Duy 5G -> Duy_plus` (`src/SpamGuard.m`)**: Tăng `SCAN_DWELL_TIME` từ `15ms` lên `45ms` kèm `SCAN_TYPE = 1` để quét bắt đủ beacon AP; hạ ngưỡng quét khẩn xuống `-70 dBm` / tụt nhanh `>= 6 dBm`, so sánh RSSI đồng bộ ngay trong cùng 1 lần quét, ghi nguồn đọc RSSI (`src=hw/net/sb`) và tự kiểm tra sau `1.3s` (`SWITCH_OK` / tự `Disassociate + Associate` lại từ `CopyNetworks` nếu bị kẹt).\n- **Khắc phục triệt để SpamGuard mất tiếng & đứng video (`src/SpamGuard.m`)**: Ghi mốc thời gian chặn cuộc gọi spam dùng chung (`/var/mobile/Library/Caches/za_last_spam_block_ts`), nâng cấp `ZASpamCallBlockedMediaResumeCB` trên app đang mở ép lại `AVAudioSessionCategoryPlayback` + `setActive:YES` + `AVPlayerLayer` unmute/micro-kick `pause->play` và ghi trace `APP_RESUME`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.89 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Chuẩn hóa thông minh `UpdateLog.json` (`scripts/build_aio.py`)**: Tự động tách đề mục có dấu `:` ngay cả với các dòng yêu cầu chưa có dấu `:`, dọn tiền tố `- 1-` thành `1. ` / `• `, giữ nguyên ký hiệu `**` và `` ` `` nằm trong nội dung câu.\n- **Nâng cấp giao diện `ZAUpdateLogViewController` (`src/SpamGuard.m`)**: Thêm pill badge phân khu `Yêu cầu của bạn` / `Đã cập nhật` kèm icon SF Symbols, gắn nhãn `MỚI NHẤT` ở phiên bản đầu, giãn khoảng cách dòng (`lineSpacing = 3.5`) và đoạn (`paragraphSpacing = 8.0`, thụt lề `14pt`), chỉ tô màu & in nghiêng đúng dấu `:` đề mục hợp lệ.\n- **Tối ưu chuyển Wi-Fi tức thì theo `za_wifi_scan_log (1).txt` (`src/SpamGuard.m`)**: Đọc `RSSI` trực tiếp từ chip phần cứng (`WiFiDeviceClientCopyProperty` trước `CopyCurrentNetwork` tránh kẹt cache cũ), giảm timer kiểm tra xuống `3s`, tự phát hiện tụt sóng nhanh (`>= 9 dBm`), hạ ngưỡng quét khẩn cấp xuống `-74 dBm` và cooldown xuống `15s` để chuyển nhanh `Duy 5G -> Duy_plus`.\n- **Chặn triệt để SpamGuard làm mất tiếng & đứng video (`resources/SpamGuard.plist`, `src/SpamGuard.m`)**: Bổ sung `Executables` tiêm trực tiếp vào `callservicesd` / `InCallService`, chặn `AVAudioSession setActive:YES`, `TUCallSoundPlayer` & `CSDRingtoneController` khi chỉ có cuộc gọi spam đến, đồng thời chụp trạng thái audio & khôi phục phát lại qua `MediaRemote` + Darwin notif ở `0.35s / 0.90s / 1.65s / 2.60s`.\n- **Nâng cấp Log chẩn đoán SpamGuard (`src/SGRules.h`, `src/SGRules.m`, `preferences/SGRootListController.m`)**: Ghi nhật ký chi tiết tối đa 400 dòng (từ `callservicesd`, `SpringBoard`, `InCallService`), thêm tab `Log chi tiết` với chấm màu phân loại và menu `Xuất / Xóa` xuất file `.txt` qua Share Sheet.",
           "useSpacing": true
         },
         {
