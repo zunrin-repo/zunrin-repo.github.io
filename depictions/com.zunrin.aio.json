@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.94",
+          "title": "A-ZunrinAIO 1.3.95",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.94"
+          "text": "1.3.95"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.94)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.95)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.95 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix lỗi không hiện banner Auto-Update trong ZAIO bản tweak (`src/SpamGuard.m`, `scripts/publish_gh.py`)**: Đưa `https://zunrin-repo.github.io/Packages` lên ưu tiên #1 trước `cdn.jsdelivr.net`, bỏ lệnh `break` sớm khi mirror trả bản cache cũ (`1.3.93`), rút ngắn thời gian chờ check lại khi chưa thấy bản mới xuống `15s`, và bổ sung tự động `purge.jsdelivr.net` cho `Packages` / `Release` trong `publish_gh.py`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tự động Fix Font triệt để & Userspace Reboot khi chọn font + Lưu chữ mẫu Preview (`src/SpamGuard.m`)**: Bấm `Áp dụng font này` xong sẽ tự chạy trọn quy trình `Áp dụng triệt để Font Snowboard` và tự `Userspace Reboot` luôn; đồng thời tự lưu vĩnh viễn chữ mẫu vừa sửa vào `com.bvn.ghostboardprefs` (`ZAFontPreviewSampleText`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.83 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Wi-Fi đứng yên tuyệt đối không quét làm nhiễu mạng tốt nhất đang dùng (`src/SpamGuard.m`)**: Nâng chu kỳ kiểm tra thụ động lên `10s`; nếu sóng đang ổn (`> -72 dBm`), reset bộ đếm và **tuyệt đối không** gọi `WiFiDeviceClientScanAsync` (tránh chip Wi-Fi rời kênh gây giật lag). Chỉ quét khi sóng yếu liên tiếp `2` nhịp (`~20s`), cộng cooldown `45s` sau mỗi lần chuyển mạng.",
           "useSpacing": true
         },
         {
