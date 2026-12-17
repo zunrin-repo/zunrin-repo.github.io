@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.98",
+          "title": "A-ZunrinAIO 1.3.99",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.98"
+          "text": "1.3.99"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.98)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.99)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.99 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix crash Apple Music & các app media từ `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`, `resources/ZASwipeDual.plist`, `app/main.m`)**: Loại trừ hoàn toàn `com.apple.Music`, `com.apple.TV`, `com.apple.Podcasts` và `Reynard` khỏi `ZASwipeDual.plist`, `ZAUpdateSwipeDualPlistOnDevice` và `ZASwipeDualIsHideJailApp`; đồng thời chỉ hook `NSNotificationCenter -postNotificationName:object:userInfo:` khi `MatchEmojiHeightToLabanEnabled` được bật để tránh đụng luồng âm thanh nền.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Crash Shield tự động qua Choicy (`app/helper.m`, `scripts/build_aio.py`)**: Bổ sung `--apply-crash-shield` chạy tự động trong `postinst` để ghi `tweakInjectionDisabled = YES` vào `com.opa334.choicyprefs.plist` cho `Reynard`, `Reynard2` (tránh `ADockX` & tweak `UIKit` đụng `libmozglue.dylib`), các daemon hay crash qua đêm (`cloudd`, `routined`, `SiriSearchFeedback`) và các WidgetExtension thiếu iOS 16+ framework.\n- **Làm đẹp `Update Log` ZAIO (`src/SpamGuard.m`)**: Xóa sạch `**` và `` ` `` thừa, in nghiêng (`NSObliquenessAttributeName` `0.22`) kèm màu xanh sáng `#7DD3FC` cho phần tiêu đề trước dấu `:` ở cả `Yêu cầu của bạn` và `Đã cập nhật`.\n- **Nâng cấp `Xem & Xuất Log Quét Wi-Fi` thành `ZAWifiLogViewController` (`src/SpamGuard.m`)**: Hiển thị dạng danh sách cuộn tìm kiếm chuẩn `Dữ liệu phân tích++`, đưa dòng mới nhất lên đầu, gắn chấm trạng thái `🟢 Đổi Wi-Fi` / `🟠 Quét / 3G` / `🔵 Giữ mạng` / `⚪ Kiểm tra`, kéo xuống làm mới và nút `Xuất` đầy đủ Copy / Chia sẻ `.txt` / Xóa.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.87 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Làm sáng & in đậm đề mục trong `Update Log` ZAIO (`src/SpamGuard.m`)**: Đổi màu nội dung phần `Đã cập nhật` sang màu trắng chuẩn (`UIColor.labelColor`, `13.5pt`) dễ đọc như `Yêu cầu của bạn`, và tự động **in đậm** phần tiêu đề đứng trước dấu `:` ở cả hai mục.",
           "useSpacing": true
         },
         {
