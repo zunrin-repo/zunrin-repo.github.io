@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.97",
+          "title": "A-ZunrinAIO 1.3.98",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.97"
+          "text": "1.3.98"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.97)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.98)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.98 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix lỗi `MobilePhone` màn hình đen & thu gọn `SpamGuard.plist` (`src/SGRules.m`, `resources/SpamGuard.plist`, `src/SpamGuard.m`)**: Xóa bỏ `NSDistributedNotificationCenter` đồng bộ khỏi `SGAppendTraceLog`, đưa `sInitLogOnce` trở lại bên trong `isCallProc` (không ghi log thừa ở app khác), bỏ tiêm trực tiếp vào Zalo/Telegram và khôi phục `return` cho Messenger.\n- **Nâng cấp `SpamGuard Log` bắt cuộc gọi thường & Video mọi app + UI dễ nhìn (`src/SpamGuard.m`, `preferences/SGRootListController.m`)**: Khởi tạo `TUCallCenter.sharedInstance` + `CXCallObserver` sau `1.5s` trong `SpringBoard` để bắt vòng đời cuộc gọi thường & VoIP/Video của toàn bộ app (`App`, `Video/Thoại`, `dur`, lý do ngắt Tiếng Việt); lọc bỏ `[INIT]` khỏi tab `Log chi tiết` và hiển thị 2 dòng có chấm màu trực quan.\n- **Fix triệt để crash `Reynard` & `Reynard Helper` (`app/helper.m`)**: Bổ sung `com.minh-ton.Reynard.Helper`, `com.minh-ton.Reynard2.Helper` và daemon `Reynard Helper` vào Choicy Crash Shield, kèm gửi `com.opa334.choicyprefs/ReloadPrefs` & khởi động lại `cfprefsd` để Choicy nạp ngay không giữ cache cũ.\n- **Fix Auto-Update bản tweak & đặt đúng tên file xuất log (`src/SpamGuard.m`)**: Tách khối kiểm tra cập nhật ra ngoài `@try` `bvnCard` để không bị nuốt lỗi, đồng thời thêm thanh kiểm tra & cập nhật 1 chạm trực tiếp ngay đầu trang `Update Log`; sửa tên file xuất log thành `ZunrinAIO_WifiLog_*.txt` và `ZunrinAIO_DanhSachONOFF_*.txt` (thay cho tên cũ).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Làm sáng & in đậm đề mục trong `Update Log` ZAIO (`src/SpamGuard.m`)**: Đổi màu nội dung phần `Đã cập nhật` sang màu trắng chuẩn (`UIColor.labelColor`, `13.5pt`) dễ đọc như `Yêu cầu của bạn`, và tự động **in đậm** phần tiêu đề đứng trước dấu `:` ở cả hai mục.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.86 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tinh chỉnh Wi-Fi mạnh hơn dựa trên `za_wifi_scan_log.txt` (`src/SpamGuard.m`)**: Sửa lỗi `AutoFallback3GOnWeakWifi` ép quét mỗi `10s` ngay cả khi đang `-46 dBm`; khi sóng khỏe (`> -60 dBm`) dừng quét hoàn toàn (`0` nhiễu); khi sóng giảm (`-60` đến `-77 dBm`) kiểm tra mỗi `6s` sau `2` nhịp (`12s`) và chuyển ngay nếu có mạng mạnh hơn `+10 dBm`; khi yếu sâu (`<= -78 dBm`) quét & chuyển ngay lập tức (`+6 dBm`), cooldown `25s`.\n- **Thoát sớm cho `Reynard` / `Reynard2` (`src/SpamGuard.m`)**: Bỏ qua toàn bộ hook ZAIO trong `com.minh-ton.Reynard*` để tránh xung đột bộ cấp phát bộ nhớ `libmozglue.dylib`.",
           "useSpacing": true
         },
         {
