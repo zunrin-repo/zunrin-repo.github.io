@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.3.85",
+          "title": "A-ZunrinAIO 1.3.86",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.3.85"
+          "text": "1.3.86"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.85)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.3.86)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-17 — A-ZunrinAIO 1.3.86 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tinh chỉnh Wi-Fi mạnh hơn dựa trên `za_wifi_scan_log.txt` (`src/SpamGuard.m`)**: Sửa lỗi `AutoFallback3GOnWeakWifi` ép quét mỗi `10s` ngay cả khi đang `-46 dBm`; khi sóng khỏe (`> -60 dBm`) dừng quét hoàn toàn (`0` nhiễu); khi sóng giảm (`-60` đến `-77 dBm`) kiểm tra mỗi `6s` sau `2` nhịp (`12s`) và chuyển ngay nếu có mạng mạnh hơn `+10 dBm`; khi yếu sâu (`<= -78 dBm`) quét & chuyển ngay lập tức (`+6 dBm`), cooldown `25s`.\n- **Thoát sớm cho `Reynard` / `Reynard2` (`src/SpamGuard.m`)**: Bỏ qua toàn bộ hook ZAIO trong `com.minh-ton.Reynard*` để tránh xung đột bộ cấp phát bộ nhớ `libmozglue.dylib`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix triệt để `Ẩn nút X xóa thông báo (Cân đối khoảng trống)` trên iOS 15.5 (`src/SpamGuard.m`)**: Hook đúng class `NCToggleControl` (`didMoveToWindow`, `setAlpha:`, `setHidden:`) khi nằm trong `NCNotificationListSectionHeaderView` / `NCNotificationListHeaderTitleView` để ẩn hoàn toàn nút X tròn, đồng thời thu gọn chiều cao `NCNotificationListSectionHeaderView` (`sizeThatFits:`, `intrinsicContentSize`, `setFrame:`) khi header trống để kéo các thông báo lại gần nhau cân đối.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-16 — A-ZunrinAIO 1.3.74 (`com.zunrin.aio`) & `ZAIOLog_1.3.74.tipa`",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp `ZAIOLog.tipa` kế thừa đúng thiết kế bản Jailbreak & hỗ trợ Dynamic Type (`app/tipa_main.m`)**: Hiển thị rõ tiền tố `[Crash App]` / `[Safe Mode / Xung đột Tweak]` / `[Tràn RAM / Jetsam]` kèm icon SF Symbols màu, ngày giờ Việt Nam `dd/MM/yyyy HH:mm:ss` và font tự co giãn theo thanh cỡ chữ iOS (`UIFontTextStyle` + `adjustsFontForContentSizeCategory`).\n- **Làm lại `Ẩn nút X xóa thông báo (Cân đối khoảng trống)` an toàn (`src/SpamGuard.m`)**: Dùng `NCNotificationListClearButton didMoveToWindow` (ẩn nút X, không chạm `layoutSubviews` / `text = nil`) kết hợp `NCNotificationListSectionHeaderView sizeThatFits:` để thu gọn khoảng trống giữa các thông báo mà không gây Respring.",
           "useSpacing": true
         },
         {
