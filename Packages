@@ -51,7 +51,7 @@ SHA256: add755975f828eb8014cd2f0afd20b729be313f322f79f67b403990a1f716de6
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
-Version: 1.1.0.v2
+Version: 1.1.1.v2
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
@@ -61,10 +61,10 @@ Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/boardswipe.png
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
-Size: 40496
-MD5sum: a67232e483948d221b0e4bc2d6747919
-SHA256: ad0ad0c114ed7632a68a24c0617884bc56a5735296e8ba40c045a7a69e746e0f
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb
+Size: 40344
+MD5sum: bef9a26439f9615c81289602c44a8d0b
+SHA256: 369ed66cb842b51ad8e3632ae7e5d27d4f8049b402739945792548d287cba354
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
