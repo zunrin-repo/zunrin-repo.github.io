@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.4.5",
+          "title": "A-ZunrinAIO 1.4.6",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.4.5"
+          "text": "1.4.6"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.5)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.6)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.4.6 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Tích hợp `Trim` (`cc.igerman.trim.deb`) kèm mục `Không áp dụng cho app` (`src/SpamGuard.m`, `scripts/build_aio.py`, `resources/SpamGuard.plist`)**: Thu gọn khoảng đệm đáy giao diện (`SafeArea`), khoảng đệm bàn phím, ẩn thanh Home Bar (`MTLumaDodgePillView` / `MTStaticColorPillView`) và ẩn khoảng trống Quả cầu/Mic; bổ sung trang `Không áp dụng cho app` dùng `ZAHJAppPickerController` có tìm kiếm & công tắc ON/OFF cho từng app.\n- **Tích hợp `WiFiKeeper` (`com.bvn.wifikeep_1.1.0_iphoneos-arm64.deb`) vào mục `Wifi-3G`**: Thêm 2 công tắc `Giữ Wi-Fi luôn kết nối khi khóa màn hình` (hook `SBIdleTimerPolicyAggregator`) và `Giữ Điểm truy cập cá nhân khi khóa màn hình` (giữ `WiFiManagerClientSetMISDiscoveryState` trong `sharingd`).\n- **Tích hợp `BoardSwipe` (tự dựng sạch trên `SBIconController` vì file `.deb` gửi lên chỉ là 91 bytes lỗi tải gói trả phí)**: Cho phép vuốt lên/xuống `1–3` lần trên Màn hình chính để mở nhanh Đa nhiệm, Trung tâm điều khiển, Thông báo, Khóa màn hình, Chụp ảnh, Đèn pin hoặc Respring.\n- **Fix WeatherLS cắm sạc mất BubbleApps/StatusBar & giữ cố định Độ C (`src/SpamGuard.m`)**: Hook thêm `CSCoverSheetViewController._isBatteryChargingVisible` (`NO`) & `presentWithCompletion:`; lưu `lastKnownTempStr` và bật `adjustsFontSizeToFitWidth` trên `cityLbl` để không bị cắt `...` hay mất `°C`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix lỗi không hiện banner Auto-Update trong ZAIO bản tweak (`src/SpamGuard.m`, `scripts/publish_gh.py`)**: Đưa `https://zunrin-repo.github.io/Packages` lên ưu tiên #1 trước `cdn.jsdelivr.net`, bỏ lệnh `break` sớm khi mirror trả bản cache cũ (`1.3.93`), rút ngắn thời gian chờ check lại khi chưa thấy bản mới xuống `15s`, và bổ sung tự động `purge.jsdelivr.net` cho `Packages` / `Release` trong `publish_gh.py`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.94 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Khóa cứng nút Wi-Fi trong Trung tâm điều khiển khi bật `Wifi-3G` (`src/SpamGuard.m`)**: Chặn hoàn toàn `ZACCWifiButtonTapped` & `ZACCWifiToggleState` ở cả hai trạng thái (kể cả khi đang dùng Wi-Fi lẫn khi đang bật 3G) nếu `LockAutoWifi` hoặc `AutoSwitchWifi3G` đang bật, phát rung cảnh báo nhẹ và không cho nút Wi-Fi tắt/mở mạng; chỉ duy nhất nút 3G điều khiển chuyển qua lại Wi-Fi ↔ 3G.\n- **Chuẩn hóa nhận diện & in nghiêng đề mục trong `Update Log` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Tăng giới hạn quét dấu `:` trong `ZAStyledUpdateLogAttributedText` và `_has_valid_heading_colon` từ `85` lên `130` ký tự (bỏ qua dấu `:` nằm trong ngoặc đơn `(...)`) để toàn bộ dòng dài kèm tên file đều được in nghiêng màu sáng; tinh chỉnh `_format_req_item` tránh cắt cụt giữa cụm từ hoặc dấu ngoặc đơn.",
           "useSpacing": true
         },
         {
