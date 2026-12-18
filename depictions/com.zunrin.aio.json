@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.4.9",
+          "title": "A-ZunrinAIO 1.5.0",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.4.9"
+          "text": "1.5.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.9)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.0)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.0 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Xóa sạch code tự chế & tích hợp nguyên bản 3 tweak gốc (`build/ref_trim`, `build/ref_wifikeep`, `build/ref_boardswipe`, `scripts/build_aio.py`)**:\n- **Trim (`Trim.dylib` + `Trim.plist` + `TrimPrefs.bundle`)**: Tích hợp nguyên bản `.dylib`, `Prefs.bundle` và đầy đủ icon gốc (`trim_icon@3x.png`), giữ `Replaces`/`Conflicts` với `cc.igerman.trim`, đồng thời chèn thêm mục `Không áp dụng cho app` (`ZAHJAppPickerController`) vào `TrimPrefs.bundle/Root.plist`.\n- **WiFiKeeper (`WiFiKeeper.dylib` + `HotspotKeeper.dylib` + `WiFiKeeperSettings.bundle`)**: Tích hợp nguyên bản `.dylib` + `.plist` (cả `SpringBoard` lẫn `sharingd`), đồng bộ trực tiếp 2 công tắc `Giữ Wi-Fi luôn kết nối khi khóa màn hình` (`WiFiEnabled`) & `Giữ Điểm truy cập cá nhân khi khóa màn hình` (`HotspotEnabled`) trong mục `Wifi-3G` sang `/var/mobile/Library/Preferences/com.bvn.WiFiKeeper.plist`.\n- **BoardSwipe (`BoardSwipe.dylib` + `BoardSwipe.plist` + `BoardSwipePrefs.bundle`)**: Tích hợp nguyên bản `.dylib`, `BoardSwipePrefs.bundle` và đầy đủ icon gốc (`boardswipe_icon@3x.png`, `swipeu`/`swiped`/`haptic`/`predict`/`power`) để hoạt động chuẩn trên mọi bàn phím kể cả Laban Key extension.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix crash Apple Music & các app media từ `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`, `resources/ZASwipeDual.plist`, `app/main.m`)**: Loại trừ hoàn toàn `com.apple.Music`, `com.apple.TV`, `com.apple.Podcasts` và `Reynard` khỏi `ZASwipeDual.plist`, `ZAUpdateSwipeDualPlistOnDevice` và `ZASwipeDualIsHideJailApp`; đồng thời chỉ hook `NSNotificationCenter -postNotificationName:object:userInfo:` khi `MatchEmojiHeightToLabanEnabled` được bật để tránh đụng luồng âm thanh nền.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.98 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix lỗi `MobilePhone` màn hình đen & thu gọn `SpamGuard.plist` (`src/SGRules.m`, `resources/SpamGuard.plist`, `src/SpamGuard.m`)**: Xóa bỏ `NSDistributedNotificationCenter` đồng bộ khỏi `SGAppendTraceLog`, đưa `sInitLogOnce` trở lại bên trong `isCallProc` (không ghi log thừa ở app khác), bỏ tiêm trực tiếp vào Zalo/Telegram và khôi phục `return` cho Messenger.\n- **Nâng cấp `SpamGuard Log` bắt cuộc gọi thường & Video mọi app + UI dễ nhìn (`src/SpamGuard.m`, `preferences/SGRootListController.m`)**: Khởi tạo `TUCallCenter.sharedInstance` + `CXCallObserver` sau `1.5s` trong `SpringBoard` để bắt vòng đời cuộc gọi thường & VoIP/Video của toàn bộ app (`App`, `Video/Thoại`, `dur`, lý do ngắt Tiếng Việt); lọc bỏ `[INIT]` khỏi tab `Log chi tiết` và hiển thị 2 dòng có chấm màu trực quan.\n- **Fix triệt để crash `Reynard` & `Reynard Helper` (`app/helper.m`)**: Bổ sung `com.minh-ton.Reynard.Helper`, `com.minh-ton.Reynard2.Helper` và daemon `Reynard Helper` vào Choicy Crash Shield, kèm gửi `com.opa334.choicyprefs/ReloadPrefs` & khởi động lại `cfprefsd` để Choicy nạp ngay không giữ cache cũ.\n- **Fix Auto-Update bản tweak & đặt đúng tên file xuất log (`src/SpamGuard.m`)**: Tách khối kiểm tra cập nhật ra ngoài `@try` `bvnCard` để không bị nuốt lỗi, đồng thời thêm thanh kiểm tra & cập nhật 1 chạm trực tiếp ngay đầu trang `Update Log`; sửa tên file xuất log thành `ZunrinAIO_WifiLog_*.txt` và `ZunrinAIO_DanhSachONOFF_*.txt` (thay cho tên cũ).",
           "useSpacing": true
         },
         {
