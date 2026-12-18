@@ -34,7 +34,7 @@ SHA256: 3c4a757ebdf93b87acce6fc1cd657b2cb7a7aed27f11df5b18b78425d15428f3
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
-Version: 1.0.2.v2
+Version: 1.0.3.v2
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, com.opa334.altlist
 Conflicts: eg.anubistweaks.boardswipe, xyz.cypwn.boardswipe
@@ -44,10 +44,10 @@ Maintainer: Zunrin
 Author: AnubisTweaks & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/boardswipe.png
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb
-Size: 496092
-MD5sum: 9ecf98a384e2d2ce7405db64807f3cfc
-SHA256: 79e96eb151763a6e05cc8f17210bd96a62cd8378f280e293010d066781b217be
+Filename: ./debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb
+Size: 496572
+MD5sum: 2a1bf2cc03a6ba08f3f24d12dac07038
+SHA256: 365d982b591be6284349d193f4e016ca5a297e26f6af3c4398e17eb030d93d78
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
@@ -119,22 +119,24 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.113
+Version: 1.2.101
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.113_iphoneos-arm64.deb
-Size: 554784
-MD5sum: 805b5205dad8ce6b0569e08caef0fd7b
-SHA256: 6c55415d73f24ae09ad2e891fca3b9f44993ce0402bc1126d347b9a95a32bdaa
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
+Size: 544232
+MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
+SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.114
+Version: 1.2.103
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -144,14 +146,14 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.114_iphoneos-arm64.deb
-Size: 556808
-MD5sum: 526c7be2d31e44cc68dec5debb34f40b
-SHA256: 24ae3e84f519655c1dddeec81df3e497280790e840c58493bdd9cd445fe047fe
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
+Size: 545736
+MD5sum: 02473bfc8e3796ca561581d7e609822a
+SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
 
 Package: com.zunrin.trim.v2
 Name: Trim V2
-Version: 1.0.6.v2
+Version: 1.0.7.v2
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, com.opa334.altlist
 Conflicts: cc.igerman.trim
@@ -161,8 +163,8 @@ Maintainer: Zunrin
 Author: igerman & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/trim.png
-Filename: ./debs/com.zunrin.trim.v2_1.0.6.v2_iphoneos-arm64.deb
-Size: 19572
-MD5sum: 678c5695786f20c0ea641ea9e4dd37fe
-SHA256: 15d50d9935d8833953b2b6b528d4cc85677b19e08d46809ebf6d6569ea6086c3
+Filename: ./debs/com.zunrin.trim.v2_1.0.7.v2_iphoneos-arm64.deb
+Size: 18632
+MD5sum: 79237321dc1e571c8c3277b06a9d5b87
+SHA256: 94026bfdc765fbdf1e6537382a2e4bd7a765e22009dd94b673fe439e17405456
 
