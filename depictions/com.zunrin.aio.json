@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.4.6",
+          "title": "A-ZunrinAIO 1.4.7",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.4.6"
+          "text": "1.4.7"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.6)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.7)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.4.7 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Chuẩn hóa gỡ tweak gốc (`control`) & gỡ bản `BoardSwipe` tự chế (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Bổ sung `cc.igerman.trim` và `com.bvn.wifikeep` vào `Replaces` & `Conflicts` để Sileo/dpkg tự gỡ tweak gốc khi cài `A-ZunrinAIO`; đồng thời gỡ bỏ bản `BoardSwipe` tự chế (chờ `.deb` thật của `eg.anubistweaks.boardswipe` vì file gửi lên là 91 bytes lỗi tải gói trả phí).\n- **Chốt cứng Wi-Fi sau tối đa 3 lần kiểm tra (`src/SpamGuard.m` theo `ZunrinAIO_WifiLog_18122026_104932.txt`)**: Sau tối đa 3 lần `KEEP` / `SCAN` mà mạng đang dùng vẫn tốt nhất, chuyển sang `LOCKED_KEEP` (ngưng quét nền hoàn toàn, `0` nhiễu gói tin / mất biểu tượng Wi-Fi); bỏ kích quét theo `curTx` lúc idle và chỉ mở khóa quét lại khi người dùng di chuyển làm sóng tụt `>= 10 dBm` so với mốc chốt hoặc `<= -82 dBm` trong 2 nhịp liên tiếp.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Cân đối giao diện & thêm menu dấu 3 chấm tinh chỉnh hiển thị `Update Log` (`src/SpamGuard.m`)**: Tăng cỡ chữ mặc định từ `13.5pt` lên `15.0pt`, nới padding card (`14/16pt`) và giãn dòng cân đối (`4.5pt / 10pt`); thay nút `Copy tất cả` thành menu dấu 3 chấm (`ellipsis.circle`) ở góc phải trên cho phép chỉnh nhanh **Cỡ chữ** (`13.5pt` / `15pt` / `16.5pt` / `18pt`), **Giãn dòng** (`Gọn` / `Cân đối` / `Thoáng`), **Ẩn/Hiện mục Yêu cầu của bạn** và **Copy tất cả** (tự lưu cấu hình).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.95 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix lỗi không hiện banner Auto-Update trong ZAIO bản tweak (`src/SpamGuard.m`, `scripts/publish_gh.py`)**: Đưa `https://zunrin-repo.github.io/Packages` lên ưu tiên #1 trước `cdn.jsdelivr.net`, bỏ lệnh `break` sớm khi mirror trả bản cache cũ (`1.3.93`), rút ngắn thời gian chờ check lại khi chưa thấy bản mới xuống `15s`, và bổ sung tự động `purge.jsdelivr.net` cho `Packages` / `Release` trong `publish_gh.py`.",
           "useSpacing": true
         },
         {
