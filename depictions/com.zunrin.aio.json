@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.5.6",
+          "title": "A-ZunrinAIO 1.5.7",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.5.6"
+          "text": "1.5.7"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,7 +49,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.6)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.7)",
           "useMargins": true
         },
         {
@@ -197,13 +197,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.6 (`com.zunrin.aio`)",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.7 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Gỡ sạch mọi đoạn mã liên quan `Trim` và `BoardSwipe` khỏi `A-ZunrinAIO` (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Xóa hoàn toàn các nhánh nạp `TrimPrefs.bundle` / `BoardSwipePrefs.bundle`, danh mục thừa và tham chiếu `REF_TRIM` / `REF_BOARDSWIPE` khỏi `A-ZunrinAIO`.\n- Đưa `Trim` (`cc.igerman.trim` `1.0.4`) và `BoardSwipe` (`xyz.cypwn.boardswipe` `1.0.0`) bản gốc nguyên bản trở lại `0-Zunrin Repo`, xóa bỏ hoàn toàn các bản V2 tự viết.",
+          "markdown": "- **Fix WeatherLS (`src/SpamGuard.m`)**:\n- Mở rộng `cityLbl`/`descLbl` tới tận mép phải màn hình thật (`convertPoint:fromView:nil`), hạ `minimumScaleFactor = 0.55` + `allowsDefaultTighteningForTruncation = YES` để hết dấu `...` ở dòng địa chỉ.\n- Cố định khoảng tính `minY`/`maxY` không co giãn theo `BubbleApps` làm nhảy vị trí, chỉ dịch xuống nếu thực sự giao cắt.\n- Gọi relayout trực tiếp trên `gZALatestWeatherLSView` khi `ZAWeatherLSPrefsChangedCB` nổ và ưu tiên đọc plist mới nhất theo `mtime` để kéo slider là áp dụng ngay realtime.",
           "useSpacing": true
         },
         {
@@ -211,13 +211,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.5 (`com.zunrin.aio`)",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.6 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Đẩy bản `1.5.4` ổn định lên gói Backup (`com.zunrin.aio.backup`) trên `0-Zunrin Repo`**: Lưu nguyên bản `1.5.4` để dự phòng bất cứ lúc nào.\n- **Tách hoàn toàn `Trim` và `BoardSwipe` ra thành gói V2 độc lập (`com.zunrin.trim.v2` & `com.zunrin.boardswipe.v2`)**:\n- Gỡ bỏ hoàn toàn `Trim` và `BoardSwipe` khỏi `A-ZunrinAIO` (giống `Lynx V2`, `Misaki V2`, `DockX V2`) để giảm tải và tránh xung đột khi gán quá nhiều tweak vào một gói.\n- Phát hành riêng **`Trim V2`** (`1.0.4.v2`, fix đọc cấu hình cho mọi app App Store + chọn `Không áp dụng cho app` qua `AltList`) và **`BoardSwipe V2`** (`1.0.0.v2`, hỗ trợ Laban Key + đầy đủ tùy chỉnh mở rộng: số lần vuốt 1–3, vuốt Trái/Phải, vuốt 2 ngón, cường độ rung, tắt xoay ngang & `Không áp dụng cho app`).",
+          "markdown": "- **Gỡ sạch mọi đoạn mã liên quan `Trim` và `BoardSwipe` khỏi `A-ZunrinAIO` (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Xóa hoàn toàn các nhánh nạp `TrimPrefs.bundle` / `BoardSwipePrefs.bundle`, danh mục thừa và tham chiếu `REF_TRIM` / `REF_BOARDSWIPE` khỏi `A-ZunrinAIO`.\n- Đưa `Trim` (`cc.igerman.trim` `1.0.4`) và `BoardSwipe` (`xyz.cypwn.boardswipe` `1.0.0`) bản gốc nguyên bản trở lại `0-Zunrin Repo`, xóa bỏ hoàn toàn các bản V2 tự viết.",
           "useSpacing": true
         },
         {
