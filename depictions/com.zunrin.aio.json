@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.5.2",
+          "title": "A-ZunrinAIO 1.5.3",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.5.2"
+          "text": "1.5.3"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.2)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.3 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Hotfix chống đơ máy khi Respring (`src/SpamGuard.m`, `src/ZATrim.m`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Gỡ hook `CSCoverSheetViewController` (`presentModalViewController:` / `_presentModalViewController:`) và `CSChargingViewController` mới thêm ở `1.5.2`.\n- Đưa `ZATrim.m` sang cơ chế an toàn tuyệt đối: bỏ qua hoàn toàn `SpringBoard` và tiến trình nền ngoài `.app`/`.appex`, không gọi `dlopen` hay `CFPreferences` trong `__attribute__((constructor))` và không đọc `CFPreferences` trên main thread trong `safeAreaInsets`.\n- Trả `BoardSwipe.dylib` và `BoardSwipePrefs.bundle/Root.plist` về nguyên bản ổn định của `1.5.1` (giữ nguyên sync `WiFiKeeper` trong `Wifi-3G` và bỏ cắt `...` WeatherLS).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix lỗi ZFB++ hiện 2 lần bảng xác nhận khi bấm Thích & khoảng trống dưới mô tả Reels (`src/SpamGuard.m`)**:\n- Giới hạn `ZAFBPHookCKForwarder` chỉ chặn ở Reels (`ZAFBPViewIsInReels`) và hook `+[FBPAlert showWithTitle:...]` để tự động bỏ qua hộp thoại `\"Confirm Like\"` thứ 2 của `FBP.dylib` ngay sau khi người dùng vừa bấm `\"Xác nhận\"` ở bảng Tiếng Việt.\n- Khi `ZAFBPHideReelsClutterInViewIfNeeded` ẩn thẻ Shopee / Khảo sát dưới mô tả video Reels, tự thu chiều cao card về `0` và dịch phần tác giả / nhạc / mô tả bên trái xuống lấp kín khoảng trống (~130–140pt) mà không ảnh hưởng cột nút bên phải.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.1 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Mở khóa các tweak khác trong `Reynard` (`app/helper.m`)**: Bỏ `tweakInjectionDisabled = YES` trên `com.minh-ton.Reynard` / `Reynard2` (vốn tắt sạch mọi tweak); chuyển sang chỉ deny riêng `ADockX` & `ZAIO_SwipeDual` (`customTweakConfigurationEnabled = YES`, `allowDenyMode = 1`) nếu chưa có cấu hình riêng trong Choicy để các tweak khác hoạt động bình thường trong `Reynard`.",
           "useSpacing": true
         },
         {
