@@ -51,20 +51,20 @@ SHA256: add755975f828eb8014cd2f0afd20b729be313f322f79f67b403990a1f716de6
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
-Version: 1.0.4.v2
+Version: 1.1.0.v2
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
 Maintainer: Zunrin
-Author: AnubisTweaks & Zunrin
+Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/boardswipe.png
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb
-Size: 487232
-MD5sum: 66a3f0ddfde5cb7ce55859ab9db8c578
-SHA256: ad666d0e5cdd0bf44b0471de51ef4f587ff5a8beb5ff072b72b97914becd5814
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
+Size: 38484
+MD5sum: 611dbe68bfd1c79754fe469690358a2f
+SHA256: d501e837b5cbe80478f9443659b1dd2b93a1dafae6079fa20719904649b69f47
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
