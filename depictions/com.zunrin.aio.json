@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.5.5",
+          "title": "A-ZunrinAIO 1.5.6",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.5.5"
+          "text": "1.5.6"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.5)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.6)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.6 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Gỡ sạch mọi đoạn mã liên quan `Trim` và `BoardSwipe` khỏi `A-ZunrinAIO` (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Xóa hoàn toàn các nhánh nạp `TrimPrefs.bundle` / `BoardSwipePrefs.bundle`, danh mục thừa và tham chiếu `REF_TRIM` / `REF_BOARDSWIPE` khỏi `A-ZunrinAIO`.\n- Đưa `Trim` (`cc.igerman.trim` `1.0.4`) và `BoardSwipe` (`xyz.cypwn.boardswipe` `1.0.0`) bản gốc nguyên bản trở lại `0-Zunrin Repo`, xóa bỏ hoàn toàn các bản V2 tự viết.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **WeatherLS chống mất BubbleApps & Status bar khi cắm sạc (`src/SpamGuard.m`)**: Hook thêm `CSBatteryChargingViewController` / `SBDashBoardBatteryChargingViewController` (`viewWillAppear:` & `viewDidAppear:`) để tự ẩn/thoát overlay sạc ngay lập tức khi bật `Ẩn Đồng hồ & Pin sạc mặc định`, giúp SpringBoard không fade-out `BubbleApps` và `Status bar` suốt ~2.4s lúc cắm sạc.\n- **Tùy chỉnh bố cục WeatherLS mới kèm công tắc ON/OFF (`src/SpamGuard.m`)**: Thêm 2 công tắc mới trong `Tùy chỉnh WeatherLS → HIỂN THỊ & KIỂU DÁNG`: `Đưa độ C (°C) xuống dòng Thời tiết` (`zaTempWithDesc`, tách `32°C` khỏi hàng Địa chỉ sang ghép với hàng Thời tiết `32°C · Trời nắng`) và `Hiện \"^.^\" kế bên icon thời tiết` (`zaShowIconKaomoji`, thêm nhãn `^.^` ngay bên phải icon thời tiết).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.4 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **WeatherLS: ẩn Đồng hồ & Pin sạc mặc định (`src/SpamGuard.m`)**: Thêm công tắc `Ẩn Đồng hồ & Pin sạc mặc định` (mặc định `BẬT` khi `WeatherLS` bật) trong `ZAWeatherLSPrefsController` và hook `SBFLockScreenDateView` (chỉ ẩn các subview đồng hồ hệ thống, giữ nguyên `BVNLockInfoView`), `CSBatteryChargingView`, `_CSSingleBatteryChargingView`, `_CSCombinedBatteryChargingView` để không đè lên widget thời tiết.\n- **Nâng cấp Wifi-3G (`src/SpamGuard.m`)**: Nâng ngưỡng ngủ yên `>= -65 dBm` (0 quét nền, 0 nhiễu mạng đang dùng); bỏ `wdDisassoc2` khi verify chuyển mạng để không rớt kết nối app đang mở; lọc bỏ hoàn toàn các mạng công cộng / không mật khẩu / captive portal (`WiFiNetworkIsCaptive`, `WiFiNetworkRequiresPassword`, `CaptiveProfile`); và tính thời gian yếu `sZAWeakWifiStartTs` trước kiểm tra backoff để `AutoFallback3GOnWeakWifi` đếm đủ `75s` chính xác.\n- **Fix lỗi âm lượng 100% & nâng cấp SpamGuard Log (`src/SpamGuard.m`)**: Bỏ ép `[player setVolume:1.0f]` trong `ZASpamCallBlockedMediaResumeCB` và bỏ unmute khi `AVAudioSession.outputVolume <= 0.01f`; trong `SGCXCallObserverDelegate` quét thêm `TUCallCenter.currentAudioAndVideoCalls` + `incomingCalls` khớp UUID để ghi log VoIP đầy đủ tên app ngoài Messenger.",
           "useSpacing": true
         },
         {

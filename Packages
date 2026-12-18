@@ -1,3 +1,20 @@
+Package: cc.igerman.trim
+Name: Trim
+Version: 1.0.4
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: com.zunrin.trim.v2
+Replaces: com.zunrin.trim.v2
+Description: Trim (Ban goc nguyen ban - Rootless).
+Maintainer: Zunrin
+Author: igerman
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/trim.png
+Filename: ./debs/cc.igerman.trim_1.0.4_iphoneos-arm64.deb
+Size: 13632
+MD5sum: 55bc250b9242ca155daca0f51b97c48e
+SHA256: 62ab309b17b3dc3e395b4f0dc44eaff1f840852d46091c6e669c5770b5cb35de
+
 Package: com.zunrin.aio.backup
 Name: A-ZunrinAIO (Backup)
 Version: 1.5.4
@@ -16,7 +33,7 @@ SHA256: 12a16c15c750a41db9216e4369f36973fcdee45ace1e2aeab3e9fcdf77ffa5dc
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.5.5
+Version: 1.5.6
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
@@ -27,27 +44,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.5.5_iphoneos-arm64.deb
-Size: 16208652
-MD5sum: f568e349cc410526e6544ed9e3b4b1a8
-SHA256: 3c4a757ebdf93b87acce6fc1cd657b2cb7a7aed27f11df5b18b78425d15428f3
-
-Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
-Version: 1.0.5.v2
-Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, com.opa334.altlist
-Conflicts: eg.anubistweaks.boardswipe, xyz.cypwn.boardswipe
-Replaces: eg.anubistweaks.boardswipe, xyz.cypwn.boardswipe
-Description: BoardSwipe V2 (Rootless) - Viet lai hoan toan bang BoardSwipeV2.m (UIPanGestureRecognizer + ho tro da lan vuot 1-3, chuyen ban phim lien tuc & appex).
-Maintainer: Zunrin
-Author: AnubisTweaks & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.5.v2_iphoneos-arm64.deb
-Size: 489396
-MD5sum: cb333c935f19c3d03ad86b41cc61378e
-SHA256: 77a2c5c238c51e55debe317b978fc97e25b3e19ff5867a4ddbe95b5ad28f3ec0
+Filename: ./debs/com.zunrin.aio_1.5.6_iphoneos-arm64.deb
+Size: 16209500
+MD5sum: 3c154e41f9eef86a594f4e4308b0f0d0
+SHA256: add755975f828eb8014cd2f0afd20b729be313f322f79f67b403990a1f716de6
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
@@ -119,22 +119,24 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.113
+Version: 1.2.101
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.113_iphoneos-arm64.deb
-Size: 554784
-MD5sum: 805b5205dad8ce6b0569e08caef0fd7b
-SHA256: 6c55415d73f24ae09ad2e891fca3b9f44993ce0402bc1126d347b9a95a32bdaa
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
+Size: 544232
+MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
+SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.114
+Version: 1.2.103
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -144,25 +146,25 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.114_iphoneos-arm64.deb
-Size: 556808
-MD5sum: 526c7be2d31e44cc68dec5debb34f40b
-SHA256: 24ae3e84f519655c1dddeec81df3e497280790e840c58493bdd9cd445fe047fe
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
+Size: 545736
+MD5sum: 02473bfc8e3796ca561581d7e609822a
+SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
 
-Package: com.zunrin.trim.v2
-Name: Trim V2
-Version: 1.0.9.v2
+Package: xyz.cypwn.boardswipe
+Name: BoardSwipe
+Version: 1.0.0
 Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, com.opa334.altlist
-Conflicts: cc.igerman.trim
-Replaces: cc.igerman.trim
-Description: Trim V2 (Rootless) - Viet lai hoan toan bang TrimV2.m, an Home Bar toan app App Store & giu nguyen DockX.
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: com.zunrin.boardswipe.v2, eg.anubistweaks.boardswipe
+Replaces: com.zunrin.boardswipe.v2, eg.anubistweaks.boardswipe
+Description: BoardSwipe (Ban goc nguyen ban - Rootless).
 Maintainer: Zunrin
-Author: igerman & Zunrin
+Author: AnubisTweaks
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/trim.png
-Filename: ./debs/com.zunrin.trim.v2_1.0.9.v2_iphoneos-arm64.deb
-Size: 19624
-MD5sum: 6f25776fb840eb1a5bdf96a0b5825655
-SHA256: 5f6df05b9ffcb02e7b3e317de4887a69464b233645b9dd439399a9548d0dbeea
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/xyz.cypwn.boardswipe_1.0.0_iphoneos-arm64.deb
+Size: 486744
+MD5sum: cac0a21592d54b801c214d3a24c59927
+SHA256: e1b4c9cc3aad6d063afabbcc835ff4ba45eec886f84d4ce6c3818eaef4ad7870
 
