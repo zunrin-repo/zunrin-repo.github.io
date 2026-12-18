@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.5.3",
+          "title": "A-ZunrinAIO 1.5.4",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.5.3"
+          "text": "1.5.4"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.3)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.4)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.4 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Rollback khẩn cấp toàn bộ runtime về nền `1.5.1` ổn định (`scripts/build.sh`, `scripts/build_aio.py`, `src/SpamGuard.m`)**:\n- Xóa bỏ hoàn toàn `src/ZATrim.m` (`Trim.dylib` tự biên dịch) và khôi phục `Trim.dylib` nguyên bản từ `REF_TRIM` (tránh tiêm hook `com.apple.UIKit` tự chế vào hệ thống / Dopamine).\n- Khôi phục `WiFiKeeperSettings.bundle` vào staging để `WiFiKeeper.dylib` trong `SpringBoard` không bị lỗi thiếu bundle (vẫn ẩn dòng `Cài đặt WiFiKeeper gốc` trong `Wifi-3G`, dùng 2 công tắc gốc `com.bvn.WiFiKeeper/SettingsChanged`).\n- Đưa observer khởi động trong `SpamGuard.m` về đúng nền `1.5.1` (chỉ giữ phần sửa bỏ cắt `...` WeatherLS).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix lỗi `dpkg` bị gián đoạn & mất thông báo thành công khi Auto-Update trong Settings (`app/helper.m`, `scripts/build_aio.py`)**: Khi chạy `zunrin-helper --install-deb` từ bên trong `Preferences` (`Settings.app`), đặt biến `ZA_INPLACE_UPDATE=1` để `DEBIAN/postinst` **không `killall -9 Preferences`** giữa chừng (nguyên nhân làm gián đoạn `dpkg` và đóng ngang Settings trước khi hiện `\"Đã cài xong!\"` & Respring); đồng thời tự chạy `dpkg --configure -a --force-confdef --force-confold` trước `dpkg -i` để tự chữa nếu `dpkg` từng bị kẹt trước đó.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.2 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix lỗi ZFB++ hiện 2 lần bảng xác nhận khi bấm Thích & khoảng trống dưới mô tả Reels (`src/SpamGuard.m`)**:\n- Giới hạn `ZAFBPHookCKForwarder` chỉ chặn ở Reels (`ZAFBPViewIsInReels`) và hook `+[FBPAlert showWithTitle:...]` để tự động bỏ qua hộp thoại `\"Confirm Like\"` thứ 2 của `FBP.dylib` ngay sau khi người dùng vừa bấm `\"Xác nhận\"` ở bảng Tiếng Việt.\n- Khi `ZAFBPHideReelsClutterInViewIfNeeded` ẩn thẻ Shopee / Khảo sát dưới mô tả video Reels, tự thu chiều cao card về `0` và dịch phần tác giả / nhạc / mô tả bên trái xuống lấp kín khoảng trống (~130–140pt) mà không ảnh hưởng cột nút bên phải.",
           "useSpacing": true
         },
         {
