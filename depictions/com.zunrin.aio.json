@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.0",
+          "title": "A-ZunrinAIO 1.6.1",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.0"
+          "text": "1.6.1"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,7 +49,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.0)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.1)",
           "useMargins": true
         },
         {
@@ -197,13 +197,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.0 (`com.zunrin.aio`)",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.1 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fix WeatherLS nháy chữ & `...` khi cập nhật thời tiết (`src/SpamGuard.m`)**:\n- Gắn subclass runtime `ZAWLCityLabel` / `ZAWLDescLabel` cho `cityTempLabel` và `descLabel` để tách `°C` sang `descLabel` và khóa `NSLineBreakByClipping` ngay thời điểm `setText:` (trước khi vẽ lên màn hình), kèm `performWithoutAnimation:` trong `ZAWeatherLSLayoutHook`, triệt tiêu hoàn toàn hiện tượng nháy chữ và dấu `...`.",
+          "markdown": "- **Fix WeatherLS hiện lại số nhiệt độ trên dòng Địa chỉ khi tắt/mở màn hình (`src/SpamGuard.m`)**: `WeatherLS.dylib` gốc dùng `setAttributedText:` trên `cityTempLabel`/`descLabel`, nên bổ sung override `setAttributedText:` vào `ZAWLCityLabel` và `ZAWLDescLabel` cùng regex bắt đủ mọi dấu ngăn cách (`, · • - –`).",
           "useSpacing": true
         },
         {
@@ -211,13 +211,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.9 (`com.zunrin.aio`)",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.0 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Wifi-3G (`src/SpamGuard.m`)**:\n- Sửa lỗi bỏ qua backoff khi `curSSID == \"(none)\"` gây bão `TRIGGER URGENT SCAN (-99 dBm)` mỗi 3s làm mất/nhiễu Wi-Fi; nếu đang mất sóng mà quét thấy mạng đã lưu > -84 dBm thì kết nối ngay thay vì `LOCKED_KEEP (-99 dBm)`.\n- Rút ngắn thời gian chờ tự động tắt nút Wi-Fi & bật 3G khi đi ra ngoài vùng sóng yếu (`<= -82 dBm` / mất sóng) xuống `18s` (thay vì `75s`).\n- Khi tắt 3G (`ZAKickWifiFastConnectOnce(YES, NO)`), truyền cờ tự động chuyển sang mạng Wi-Fi mạnh nhất vừa quét được trong `15ms` để có mạng liền không cần chờ lâu.\n- **Senri Records (`src/SpamGuard.m`)**: Tự động kiểm tra sau `0.6s` tại `NCNotificationDispatcher` (`postNotificationWithRequest:` & `modifyNotificationWithRequest:`) và chèn bổ sung vào `Records` nếu `Senri.dylib` gốc bỏ sót thông báo (như tin nhắn bot Telegram).",
+          "markdown": "- **Fix WeatherLS nháy chữ & `...` khi cập nhật thời tiết (`src/SpamGuard.m`)**:\n- Gắn subclass runtime `ZAWLCityLabel` / `ZAWLDescLabel` cho `cityTempLabel` và `descLabel` để tách `°C` sang `descLabel` và khóa `NSLineBreakByClipping` ngay thời điểm `setText:` (trước khi vẽ lên màn hình), kèm `performWithoutAnimation:` trong `ZAWeatherLSLayoutHook`, triệt tiêu hoàn toàn hiện tượng nháy chữ và dấu `...`.",
           "useSpacing": true
         },
         {
