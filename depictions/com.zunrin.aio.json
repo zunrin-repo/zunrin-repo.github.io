@@ -57,6 +57,146 @@
         },
         {
           "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.1.4.v2 — bản chẩn đoán chuỗi vuốt lên",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Chủ nhân xác nhận đã cập nhật1.1.3, Respring/đóng mởMessenger: xuống2ẩnđược, lên1đổiđược, lên2khôngđổi. Vì đường đổi1lần đang hoạt động, chưa có bằng chứng để quy nguyên nhân nhận vuốt/đếm/reset/gửi lệnh của mode2.\n- Giữ thuật toán nhận/đếm và đường lệnh1.1.3; thêm diagnosticsEnabled mặc địnhOFF ở cuối Settings → Chẩn đoán → Hiện chẩn đoán khi vuốt. Overlay chỉhiện metadata: runtimeBS1.1.4, app/extension, PID/bundleID, configcount, bướcgesture, Lên1/2 hoặc2/2, resetkey gầnnhất, controller/API nhậnlệnh. Không đọc/ghi nội dung nhập; không lưu trace rađĩa hay gửi mạng.\n- Mục đích: lần quaytiếp phải phânbiệt mấtcountthứ2/reset/callbackcancel vớiđãgửiadvance/khôngcónơinhậnlệnh; không gọi1.1.4 làbảnfixđãxácnhận. Cần bậtchẩnđoán, mởlạiMessenger, quay2lầnvuốtlên đểlấybằngchứng thực tế.\n- Build-Werror2binaryarm64/arm64e, signaturetừngtrang, archive, compiledactions, counter/classifier/intentASanUBSan, staticdiagnosticflag/progresscheck PASS; chưa runtimeiPhone.\n- Pages built,4metadata+DEBlive khớp byte/hash (evidence/boardswipe-1.1.4/live-verification.json). Commit0592d3e5688e2d9f7ed019aaf25afa8b5d63a65d; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.4.v2_iphoneos-arm64.deb:43712byte SHA256b41d53b83f31d034568627d03e80a7cff65de579c2b73b9fc7af4fc195fd6b6d. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.4-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.4. Giữ10packagekhác.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.1.3.v2 — đường nhận vuốt trong keyboard extension",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Đã xem C:/Users/duy04/Desktop/RPReplay_Final1797603529.mp4 (16,633s). Video xác nhận 1.1.2, cả hai count=2; tại11,8–14,5s vuốt lên liên tiếp nhưng Laban Key không đổi, nhập thêm77/7789/778999. Không có counter nội bộ trong video để khẳng định mọi cú vuốt được đếm.\n- Bổ sung tìm UIInputViewController qua cây view/responder và lifecycle layout/didMoveToWindow, phần hook UIView chỉ chạy trong extension có NSExtensionPointIdentifier=com.apple.keyboard-service. Giữ active controller weak để lệnh đổi ưu tiên gọi native advanceToNextInputMode ở keyboard controller.\n- Pan chỉ bắt đầu khi chuyển động dọc≥4pt, dọc≥1,25ngang; cancelsTouchesInView=YES để chạm đã nhận là vuốt không tiếp tục nhập phím. Vuốt ngang bị loại ở shouldBegin. Giữ phân loại cuối28pt, count1–3/2,5s/UI hiện có.\n- Build2binary -Werror arm64+arm64e; signature từng trang, archive, action metadata, counter/classifier/intent ASanUBSan PASS. Chưa có runtime Laban/UIKit trên iPhone; không khẳng định nguyên nhân duy nhất hoặc hết lỗi.\n- GitHub Pages built; tải4metadata+DEB live khớp byte/hash (evidence/boardswipe-1.1.3/live-verification.json). Commit49b9a176511f96edc1961d8643db10b267385b27; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.3.v2_iphoneos-arm64.deb:41272byte SHA2560e5547ea712a49523b8e4864fb41533abde6f66e64e56b1d9b72a35b257ffbad. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.3-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.3. Chỉ đổi5file public,10package khác giữ nguyên.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.1.2.v2 — ổn định chuỗi vuốt hai hướng",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Chủ nhân nghiệm thu1.1.1: đóng bàn phím2lần đã hoạt động nhưng lúc được/lúc không; đổi bàn phím chỉ1lần hoạt động. Đây là phản hồi runtime thật, chưa phải nghiệm thu đầy đủ.\n- Runtime chuyển sang1UIPanGestureRecognizer/root, xác định lên/xuống khi kết thúc; ngưỡngdọc28pt, dọc≥1,25ngang;1ngón, simultaneous/noncancelling, dedup touchstamp. Advance đếm theo thời gian hoàn tất (uptime), hạn2,5s thay1,2s tính từ chạm đầu. Không reset theo UIKeyboardDidHideNotification; chỉ reset khi5keyđiều khiển/count thực sự đổi, tránh thông báo bàn phím thoángqua làm mất chuỗi. UI mô tả2,5s, giữgiao diện1.1.1.\n- Build Runtime+Settings -Werror arm64/arm64e, signaturetừngtrang, actionmetadata, archive PASS. Counter+classifierproduction ASanUBSan: cả2hướng1/2/3, nhịp1,8s,duplicate,timeout,ngưỡngdọc và loại ngang PASS. Chưa thử recognizer/UIKit thật trên iPhone.\n- GitHub Pages built; tải4metadata+DEBlive khớp byte/hash/gzip/bz2 (evidence/boardswipe-1.1.2/live-verification.json). Commit a550333a6337258494c560e5e4bbd8c67794b38a. Gói E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb:40284byte SHA2563c891029b59caeb02d16096224086acc147674ed6b3ff3abc12f030840195317. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.2-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.2. Chỉ5filepublic,10packagekhác nguyênrecord.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.1.1.v2 — hoàn thiện viết lại và UI native",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Dùng source runtime mới src/BoardSwipeV2.m + bundle preferences/BoardSwipeSettings.m; Settings kế thừa PSViewController, tự quản UITableView, UISwitch/UISegmentedControl target-action biên dịch thật; không PSListController/Root.plist cũ/selector inject vàoSettings. Runtime khônghookSettings, khônglinkUIKit; giữđóng/đổi bànphím, count1–3/1,2s, haptic, prediction, domain/keycũ.\n- UI tiếngViệt, nhómhướngvuốtriêng, chữDynamicType/multiline/rowheighttheochữ, count44pt/row≥64pt, màuaccentlight#166534/dark#86EFAC, nền/labelsemantic. CóÁpdụng báo lưu và Respringxácnhận. Lưuthấtbại báo lỗi/khôi phụclựachọn; sửa reattach khi UIKittháorecognizer. Design notes/creditui-ux-pro-max+unslop: evidence/boardswipe-1.1.0/design-direction.md.\n- Build-Werror cảRuntime+Settings arm64/arm64e, chữkýtừngtrang, counterproduction ASanUBSan1/2/3+duplicate/timeout, archive/permissions, otoolmethodmetadata xácnhận mọi actioncountChanged/switchChanged/saveTapped tồn tại đúngclass/signaturecả2slice PASS. Không cósimulator/iPhone nên chưa nativeUI/runtimetest; không báo hếtcrash.\n- Đã tải4metadata+DEBlive, byte/hash/gzip/bz2khớp100% (evidence/boardswipe-1.1.1/live-verification.json). Tăng1.1.1 vìrepođãcó1.1.0. Commitfc112de1353050474bce68945ccf77c88b872b23; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb:40344byte SHA256369ed66cb842b51ad8e3632ae7e5d27d4f8049b402739945792548d287cba354. Chỉ5filepublic(4metadata+DEB),10góikhácnguyênrecord. Backupdraft E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-rewrite-draft-preserved-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.1.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.1.0.v2 — viết lại runtime và Settings theo yêu cầu",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Viết mới E:/VSCode-Python-Project/iOS-SpamGuard/src/BoardSwipeV2.m và preferences/BoardSwipeSettings.m. Native UISwitch/UISegmentedControl + compiled target/actions trong ZBSettingsController, không reuse prefs executable/Root.plist, không inject selector PSListController. Giao diện Việt, DynamicType, sáng/tối, control44pt, Save/Respring xácnhận. Settings giữ domain/key cũ; runtime dùng swipe roots, touch timestamp, count1–3/timeout1,2s, haptic/prediction và extension.\n- Build scripts/build_boardswipe_rewrite.py; verify scripts/verify_boardswipe_rewrite.py. Hai binary arm64+arm64e signature từngtrang, counterASanUBSan, archivepermissions/controls PASS. Chưa chạy Settings/UIKit trên iPhone; không cam kết hếtcrash. Backup backups/boardswipe-before-rewrite-1.1.0; evidence/boardswipe-1.1.0. Script test cũ dành1.0.x.\n- Đã publish và tải4metadata+DEBlive khớp byte/hash; commit b043b44aa4f65fc851bba281a16c2c904b3c09e3; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb 38484byte SHA256d501e837b5cbe80478f9443659b1dd2b93a1dafae6079fa20719904649b69f47.10packagekhácgiữ nguyên.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.0.4.v2 — sửa callback count theo crashlog",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Đã đọc C:/Users/duy04/Desktop/ZunrinAIO_FullNgay_18122026_204248.txt. Settings20:42:36 SIGABRT, LastException UIResponder doesNotRecognizeSelector → SFPerformSelector2 → PSControlTableCell controlChanged. Không có selector/receiver cụ thể trong summary; không khẳng định stack đệ quy như giả thuyết trước.\n- Bỏ get/set custom của cả2PSSegmentCell, dùng đường mặc định như switches nguyên bản. Chỉ thay Root.plist/control metadata; runtime1.0.3 và prefs executable gốc giữ nguyên. Gói test xác nhận absence2customcallbacks; counter ASanUBSan, signaturearm64/arm64e, archive PASS. Chưa nghiệm thu bấmSettings trên iPhone.\n- Đã publish; tải4metadata+DEBlive khớp byte/hash. Commit48be88909a81807e1f556ace59e22a8f93e2cb91. DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb 487232byte SHA256ad666d0e5cdd0bf44b0471de51ef4f587ff5a8beb5ff072b72b97914becd5814;10packagekhácgiữnguyên. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.4-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.4/crash-analysis.md.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — Video xác nhận Settings thoát khi chọn số lần BoardSwipe",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Đã xem C:/Users/duy04/Desktop/RPReplay_Final1797600851.mp4 (7,833s), overview và frame5,25–6,15s/10fps, không phát âm thanh.\n- 5,85s chạm nút2lần ở hàng Số lần vuốt xuống; 5,95s Settings chuyển đen;6,67s vềHome. Chưa bấmÁpdụng. Video không hiện packageversion nên chưa xác nhận clip đang chạy1.0.3.v2; chưa có crashlog/stack để quy nguyên nhân.\n- Cần Preferences .ips đúng lúc20:34 ngày18/12 và version Sileo của BoardSwipe V2; không phát hành thêm bản phỏng đoán từ video.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.0.3.v2 — vá crash khi chọn số lần",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Chủ nhân báo 1.0.2.v2 crash ngay khi bấm số lần. Chưa có crashlog Preferences trên máy; không khẳng định stack. Đã bỏ ZBSetCountPreference → ZBSetPrefValue → setter chung PSListController (nguy cơ tái nhập), bỏ hook setter chung; count setter kiểm spec/key/value, clamp1–3 và CFPreferencesSetAppValue trực tiếp. Giữ getter/control và runtime swipe.\n- Build -Werror arm64+arm64e, code signature từng trang, production counter ASan/UBSan/duplicate/timeout/reset, archive+resources và kiểm cấu trúc callback PASS. Chưa có kiểm runtime Settings trên iPhone.\n- Đã publish, tải4metadata+DEB live khớp byte/hash; commit d15a6991076ff9e6897b65e310e511849532f99c. Gói E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb:487256byte SHA256 d860a3c35168d5e5b00432274de14dacec0ff92cb7f36372b6e51e13c1379432. Giữ10package khác; backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.3-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.3. Cần user thử bấm1/2/3 sau Respring.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — Đã publish BoardSwipe V2 1.0.2.v2",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Chủ nhân yêu cầu theo quy trình Anti: sửa/build xong thì đẩy lên repo. Đã publish https://zunrin-repo.github.io/ commit 6047d78fa7c105851c2ae8048c030596f58f6a85; GitHub Pages built. Chỉ đổi 5 file (DEB + 4 metadata), 10 package records khác và 26 file cũ nguyên hash.\n- Tải thật Packages/gz/bz2/Release khớp byte; DEB live 487452 byte SHA256 ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631. Evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.2/live-verification.json. Chưa nghiệm thu iPhone.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — BoardSwipe V2 1.0.2.v2 — candidate cục bộ",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Đọc phần BoardSwipe phiên Anti 88d57bf7-38be-480a-80bf-19cb2aea6fb3 (partial toàn phiên). Source E:/VSCode-Python-Project/iOS-SpamGuard/src/BoardSwipeV2.m: CFPreferences thay trộn cache/ghi hai file, get/set count riêng, Settings lazy-load, ElleKit hooks, root gesture/touch timestamp, reset chuỗi và reload main queue.\n- Build riêng --boardswipe-only, giữ nguyên gói cũ/BoardSwipe gốc/Trim/ZAIO/TikTok, chưa publish. DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb: 487452 byte, SHA256 ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631.\n- arm64+arm64e build -Werror, chữ ký từng trang, counter production ASan/UBSan 1/2/3 + duplicate/timeout/reset, archive/resources/selectors PASS. Evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.2; backup code/script/DEB/dylib+manifest E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.2-20261218.\n- Chưa nghiệm thu UIKit/Settings/Laban trên iPhone; cần cài candidate và thử hai hướng 1/2/3 lần, khoảng cách giữa vuốt tối đa1,2s. Không khẳng định hết lỗi.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
           "title": "2026-12-18 — A-ZunrinAIO 1.5.6 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
@@ -78,146 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Đẩy bản `1.5.4` ổn định lên gói Backup (`com.zunrin.aio.backup`) trên `0-Zunrin Repo`**: Lưu nguyên bản `1.5.4` để dự phòng bất cứ lúc nào.\n- **Tách hoàn toàn `Trim` và `BoardSwipe` ra thành gói V2 độc lập (`com.zunrin.trim.v2` & `com.zunrin.boardswipe.v2`)**:\n- Gỡ bỏ hoàn toàn `Trim` và `BoardSwipe` khỏi `A-ZunrinAIO` (giống `Lynx V2`, `Misaki V2`, `DockX V2`) để giảm tải và tránh xung đột khi gán quá nhiều tweak vào một gói.\n- Phát hành riêng **`Trim V2`** (`1.0.4.v2`, fix đọc cấu hình cho mọi app App Store + chọn `Không áp dụng cho app` qua `AltList`) và **`BoardSwipe V2`** (`1.0.0.v2`, hỗ trợ Laban Key + đầy đủ tùy chỉnh mở rộng: số lần vuốt 1–3, vuốt Trái/Phải, vuốt 2 ngón, cường độ rung, tắt xoay ngang & `Không áp dụng cho app`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.4 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Rollback khẩn cấp toàn bộ runtime về nền `1.5.1` ổn định (`scripts/build.sh`, `scripts/build_aio.py`, `src/SpamGuard.m`)**:\n- Xóa bỏ hoàn toàn `src/ZATrim.m` (`Trim.dylib` tự biên dịch) và khôi phục `Trim.dylib` nguyên bản từ `REF_TRIM` (tránh tiêm hook `com.apple.UIKit` tự chế vào hệ thống / Dopamine).\n- Khôi phục `WiFiKeeperSettings.bundle` vào staging để `WiFiKeeper.dylib` trong `SpringBoard` không bị lỗi thiếu bundle (vẫn ẩn dòng `Cài đặt WiFiKeeper gốc` trong `Wifi-3G`, dùng 2 công tắc gốc `com.bvn.WiFiKeeper/SettingsChanged`).\n- Đưa observer khởi động trong `SpamGuard.m` về đúng nền `1.5.1` (chỉ giữ phần sửa bỏ cắt `...` WeatherLS).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.3 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Hotfix chống đơ máy khi Respring (`src/SpamGuard.m`, `src/ZATrim.m`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Gỡ hook `CSCoverSheetViewController` (`presentModalViewController:` / `_presentModalViewController:`) và `CSChargingViewController` mới thêm ở `1.5.2`.\n- Đưa `ZATrim.m` sang cơ chế an toàn tuyệt đối: bỏ qua hoàn toàn `SpringBoard` và tiến trình nền ngoài `.app`/`.appex`, không gọi `dlopen` hay `CFPreferences` trong `__attribute__((constructor))` và không đọc `CFPreferences` trên main thread trong `safeAreaInsets`.\n- Trả `BoardSwipe.dylib` và `BoardSwipePrefs.bundle/Root.plist` về nguyên bản ổn định của `1.5.1` (giữ nguyên sync `WiFiKeeper` trong `Wifi-3G` và bỏ cắt `...` WeatherLS).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.2 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix Trim (`src/ZATrim.m`, `scripts/build.sh`, `scripts/build_aio.py`)**: Biên dịch mới `Trim.dylib` chuẩn rootless đọc đồng thời `CFPreferencesCopyMultiple` và `/var/(jb/)var/mobile/Library/Preferences/cc.igerman.trimprefs.plist`, hook `UIWindow -safeAreaInsets`, `UIKeyboardImpl` (`+deviceSpecificPaddingForInterfaceOrientation:inputMode:`, `-showsGlobeAndDictationKeysExternally`) & `MTLumaDodgePillView`/`MTStaticColorPillView`, hỗ trợ `Không áp dụng cho app` (`ExcludedApps` trong `com.zunrin.aio.trim`).\n- **Mở rộng BoardSwipe (`src/ZABoardSwipe.m`, `scripts/build_aio.py`)**: Biên dịch `BoardSwipe.dylib` hỗ trợ cả host app lẫn extension (`Laban Key` / `Emoji`) và chèn thêm nhóm `TÙY CHỈNH MỞ RỘNG (ZAIO)` vào `BoardSwipePrefs.bundle/Root.plist`: số lần vuốt xuống (`1–3`), số lần vuốt lên (`1–3`), vuốt Trái/Phải đổi bàn phím, vuốt 2 ngón xuống đóng nhanh, cường độ rung (`Nhẹ/Vừa/Mạnh`), tắt khi xoay ngang và `Không áp dụng cho app`.\n- **Tích hợp 100% WiFiKeeper vào `Wifi-3G` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Gỡ bỏ trang `Cài đặt WiFiKeeper gốc` thừa; 2 công tắc `Giữ Wi-Fi` & `Giữ Điểm truy cập cá nhân` gửi `com.zunrin.aio.wifikeeper.sync` để ghi đĩa `/var/(jb/)var/mobile/Library/Preferences/com.bvn.WiFiKeeper.plist` (`0666`) trước khi phát `com.bvn.WiFiKeeper/SettingsChanged` cho `WiFiKeeper.dylib` (`SpringBoard`) & `HotspotKeeper.dylib` (`sharingd`).\n- **Chống ẩn BubbleApps & Status bar khi cắm/rút sạc (`src/SpamGuard.m`)**: Hook thêm `CSCoverSheetViewController` (`presentModalViewController:animated:completion:` / `_presentModalViewController:animated:completion:`) và `CSChargingViewController` (`aggregateAppearance:`, `presentWithCompletion:`, `viewWillAppear:`, `viewDidAppear:`).\n- **WeatherLS bỏ cắt `...` (`src/SpamGuard.m`)**: Mở rộng `cityLbl` / `descLbl` hết mép phải (`rightAvailToEdge`), bật `NSLineBreakByClipping` + `adjustsFontSizeToFitWidth` (`minimumScaleFactor = 0.65`) cho cả ngày dương/âm và địa chỉ/thời tiết.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.1 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix màn hình đen khi mở Trim, BoardSwipe & WiFiKeeper gốc (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Bổ sung 3 nhánh `TrimPrefsRootListController` (`/var/jb/Library/PreferenceBundles/TrimPrefs.bundle`), `BoardSwipeRootListController` (`/var/jb/Library/PreferenceBundles/BoardSwipePrefs.bundle`), và `WiFiKeeperSettingsController` (`/var/jb/Library/PreferenceBundles/WiFiKeeperSettings.bundle`) vào `ZAPushExternalSpecifier` (kèm cảnh báo lỗi nếu thiếu bundle và nút Respring ở thanh điều hướng), giúp Settings nạp đúng PreferenceBundle rootless thay vì push trang đen trống.\n- Chuẩn hóa đường dẫn `zaIconPath` đầy đủ (`/var/jb/Library/PreferenceBundles/GhostBoardPrefs.bundle/trim_icon@3x.png`, `boardswipe_icon@3x.png`, `wifikeeper_icon@3x.png`) để hiển thị đúng icon của cả 3 tweak.\n- **WeatherLS chống cắt dấu `...` ở tên địa chỉ (`src/SpamGuard.m`)**: Đặt `lineBreakMode = NSLineBreakByClipping` và `minimumScaleFactor = 0.72` cho `cityLbl`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.5.0 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Xóa sạch code tự chế & tích hợp nguyên bản 3 tweak gốc (`build/ref_trim`, `build/ref_wifikeep`, `build/ref_boardswipe`, `scripts/build_aio.py`)**:\n- **Trim (`Trim.dylib` + `Trim.plist` + `TrimPrefs.bundle`)**: Tích hợp nguyên bản `.dylib`, `Prefs.bundle` và đầy đủ icon gốc (`trim_icon@3x.png`), giữ `Replaces`/`Conflicts` với `cc.igerman.trim`, đồng thời chèn thêm mục `Không áp dụng cho app` (`ZAHJAppPickerController`) vào `TrimPrefs.bundle/Root.plist`.\n- **WiFiKeeper (`WiFiKeeper.dylib` + `HotspotKeeper.dylib` + `WiFiKeeperSettings.bundle`)**: Tích hợp nguyên bản `.dylib` + `.plist` (cả `SpringBoard` lẫn `sharingd`), đồng bộ trực tiếp 2 công tắc `Giữ Wi-Fi luôn kết nối khi khóa màn hình` (`WiFiEnabled`) & `Giữ Điểm truy cập cá nhân khi khóa màn hình` (`HotspotEnabled`) trong mục `Wifi-3G` sang `/var/mobile/Library/Preferences/com.bvn.WiFiKeeper.plist`.\n- **BoardSwipe (`BoardSwipe.dylib` + `BoardSwipe.plist` + `BoardSwipePrefs.bundle`)**: Tích hợp nguyên bản `.dylib`, `BoardSwipePrefs.bundle` và đầy đủ icon gốc (`boardswipe_icon@3x.png`, `swipeu`/`swiped`/`haptic`/`predict`/`power`) để hoạt động chuẩn trên mọi bàn phím kể cả Laban Key extension.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.9 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix triệt để cả 3 tweak tích hợp (`Trim`, `WiFiKeeper`, `BoardSwipe`) không hoạt động (`src/SpamGuard.m`, `resources/SpamGuard.plist`)**:\n- Đọc cấu hình trực tiếp từ `CFPreferencesCopyMultiple` / `CFPreferencesCopyAppValue` trước khi fallback sang file `.plist` cho `ZATrimReadPrefs`, `ZABoardSwipeKBReadPrefs` và `ZAWifi3GBoolKey`.\n- Sửa chữ ký `WiFiManagerClientCreate(kCFAllocatorDefault, 0)` (đủ 2 tham số) trong `ZASharingdApplyHotspotKeep` để `KeepHotspotWhileLocked` chạy chuẩn trong `sharingd`, kèm timer `8s` giữ trạng thái Hotspot khi bật.\n- Hook `becomeKeyWindow`, `makeKeyAndVisible` trên `UIRemoteKeyboardWindow`/`UITextEffectsWindow` và `UIKeyboardImpl -didMoveToWindow` cho `BoardSwipe` (thay cho `didMoveToWindow` trên window), kèm lắng nghe Darwin notification để cài hook `Trim` & `BoardSwipe` realtime và mở rộng danh sách app UI trong `SpamGuard.plist`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.8 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tích hợp chuẩn gốc `BoardSwipe` (`xyz.cypwn.boardswipe_1.0.0_iphoneos-arm64.deb`) + mở rộng (`src/SpamGuard.m`, `scripts/build_aio.py`, `control`)**:\n- Bổ sung `eg.anubistweaks.boardswipe` và `xyz.cypwn.boardswipe` vào `Replaces` & `Conflicts` để tự gỡ bản gốc khi cài ZAIO.\n- Giữ nguyên 100% cơ chế & keys gốc (`tweakEnabled`, `enabled` vuốt xuống đóng bàn phím, `keyboardSwitchEnabled` vuốt lên đổi bàn phím, `hapticEnabled` rung phản hồi, `predictionBarEnabled` luôn hiện thanh gợi ý từ) trên `UIRemoteKeyboardWindow`, `UITextEffectsWindow`, `UIInputViewController` và `UIKeyboardImpl`.\n- Mở rộng thêm tùy chọn: chỉnh **số lần vuốt xuống** (`1–3 lần`), chỉnh **số lần vuốt lên** (`1–3 lần`), **vuốt Trái/Phải đổi bàn phím trước/sau**, và bật/tắt áp dụng cho bàn phím bên thứ 3 (`Laban Key`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.7 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Chuẩn hóa gỡ tweak gốc (`control`) & gỡ bản `BoardSwipe` tự chế (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Bổ sung `cc.igerman.trim` và `com.bvn.wifikeep` vào `Replaces` & `Conflicts` để Sileo/dpkg tự gỡ tweak gốc khi cài `A-ZunrinAIO`; đồng thời gỡ bỏ bản `BoardSwipe` tự chế (chờ `.deb` thật của `eg.anubistweaks.boardswipe` vì file gửi lên là 91 bytes lỗi tải gói trả phí).\n- **Chốt cứng Wi-Fi sau tối đa 3 lần kiểm tra (`src/SpamGuard.m` theo `ZunrinAIO_WifiLog_18122026_104932.txt`)**: Sau tối đa 3 lần `KEEP` / `SCAN` mà mạng đang dùng vẫn tốt nhất, chuyển sang `LOCKED_KEEP` (ngưng quét nền hoàn toàn, `0` nhiễu gói tin / mất biểu tượng Wi-Fi); bỏ kích quét theo `curTx` lúc idle và chỉ mở khóa quét lại khi người dùng di chuyển làm sóng tụt `>= 10 dBm` so với mốc chốt hoặc `<= -82 dBm` trong 2 nhịp liên tiếp.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.6 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tích hợp `Trim` (`cc.igerman.trim.deb`) kèm mục `Không áp dụng cho app` (`src/SpamGuard.m`, `scripts/build_aio.py`, `resources/SpamGuard.plist`)**: Thu gọn khoảng đệm đáy giao diện (`SafeArea`), khoảng đệm bàn phím, ẩn thanh Home Bar (`MTLumaDodgePillView` / `MTStaticColorPillView`) và ẩn khoảng trống Quả cầu/Mic; bổ sung trang `Không áp dụng cho app` dùng `ZAHJAppPickerController` có tìm kiếm & công tắc ON/OFF cho từng app.\n- **Tích hợp `WiFiKeeper` (`com.bvn.wifikeep_1.1.0_iphoneos-arm64.deb`) vào mục `Wifi-3G`**: Thêm 2 công tắc `Giữ Wi-Fi luôn kết nối khi khóa màn hình` (hook `SBIdleTimerPolicyAggregator`) và `Giữ Điểm truy cập cá nhân khi khóa màn hình` (giữ `WiFiManagerClientSetMISDiscoveryState` trong `sharingd`).\n- **Tích hợp `BoardSwipe` (tự dựng sạch trên `SBIconController` vì file `.deb` gửi lên chỉ là 91 bytes lỗi tải gói trả phí)**: Cho phép vuốt lên/xuống `1–3` lần trên Màn hình chính để mở nhanh Đa nhiệm, Trung tâm điều khiển, Thông báo, Khóa màn hình, Chụp ảnh, Đèn pin hoặc Respring.\n- **Fix WeatherLS cắm sạc mất BubbleApps/StatusBar & giữ cố định Độ C (`src/SpamGuard.m`)**: Hook thêm `CSCoverSheetViewController._isBatteryChargingVisible` (`NO`) & `presentWithCompletion:`; lưu `lastKnownTempStr` và bật `adjustsFontSizeToFitWidth` trên `cityLbl` để không bị cắt `...` hay mất `°C`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — A-ZunrinAIO 1.4.5 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **WeatherLS chống mất BubbleApps & Status bar khi cắm sạc (`src/SpamGuard.m`)**: Hook thêm `CSBatteryChargingViewController` / `SBDashBoardBatteryChargingViewController` (`viewWillAppear:` & `viewDidAppear:`) để tự ẩn/thoát overlay sạc ngay lập tức khi bật `Ẩn Đồng hồ & Pin sạc mặc định`, giúp SpringBoard không fade-out `BubbleApps` và `Status bar` suốt ~2.4s lúc cắm sạc.\n- **Tùy chỉnh bố cục WeatherLS mới kèm công tắc ON/OFF (`src/SpamGuard.m`)**: Thêm 2 công tắc mới trong `Tùy chỉnh WeatherLS → HIỂN THỊ & KIỂU DÁNG`: `Đưa độ C (°C) xuống dòng Thời tiết` (`zaTempWithDesc`, tách `32°C` khỏi hàng Địa chỉ sang ghép với hàng Thời tiết `32°C · Trời nắng`) và `Hiện \"^.^\" kế bên icon thời tiết` (`zaShowIconKaomoji`, thêm nhãn `^.^` ngay bên phải icon thời tiết).",
           "useSpacing": true
         },
         {

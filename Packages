@@ -51,6 +51,142 @@ SHA256: add755975f828eb8014cd2f0afd20b729be313f322f79f67b403990a1f716de6
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
+Version: 1.0.1.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Maintainer: Zunrin
+Author: AnubisTweaks & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.0.1.v2_iphoneos-arm64.deb
+Size: 488168
+MD5sum: e17b6fa528004bd14a4ed15b0d8a2aca
+SHA256: dd66c7600e0b05a514136894052d2f27433be23ceea4a18ff996ebe501349447
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.0.2.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Maintainer: Zunrin
+Author: AnubisTweaks & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb
+Size: 487452
+MD5sum: 1cb74d5703c028a892bb8cd901c774f9
+SHA256: ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.0.3.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Maintainer: Zunrin
+Author: AnubisTweaks & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb
+Size: 487256
+MD5sum: 8649c7ccbf60b7b810b51854c03d14c7
+SHA256: d860a3c35168d5e5b00432274de14dacec0ff92cb7f36372b6e51e13c1379432
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.0.4.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Maintainer: Zunrin
+Author: AnubisTweaks & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb
+Size: 487232
+MD5sum: 66a3f0ddfde5cb7ce55859ab9db8c578
+SHA256: ad666d0e5cdd0bf44b0471de51ef4f587ff5a8beb5ff072b72b97914becd5814
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.1.0.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
+Size: 40496
+MD5sum: a67232e483948d221b0e4bc2d6747919
+SHA256: ad0ad0c114ed7632a68a24c0617884bc56a5735296e8ba40c045a7a69e746e0f
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.1.1.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb
+Size: 40344
+MD5sum: bef9a26439f9615c81289602c44a8d0b
+SHA256: 369ed66cb842b51ad8e3632ae7e5d27d4f8049b402739945792548d287cba354
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.1.2.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb
+Size: 40284
+MD5sum: 0a52aedf1dc8431e3027ec3aec7c03a6
+SHA256: 3c891029b59caeb02d16096224086acc147674ed6b3ff3abc12f030840195317
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.1.3.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.3.v2_iphoneos-arm64.deb
+Size: 41272
+MD5sum: 1d333d5e2e8fc1772b3ffe51faed3380
+SHA256: 0e5547ea712a49523b8e4864fb41533abde6f66e64e56b1d9b72a35b257ffbad
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
 Version: 1.1.4.v2
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
@@ -65,6 +201,23 @@ Filename: ./debs/com.zunrin.boardswipe.v2_1.1.4.v2_iphoneos-arm64.deb
 Size: 43712
 MD5sum: 692dd2784739f84984fc3a5fe99ff9c3
 SHA256: b41d53b83f31d034568627d03e80a7cff65de579c2b73b9fc7af4fc195fd6b6d
+
+Package: com.zunrin.boardswipe.v2
+Name: BoardSwipe V2
+Version: 1.1.5.v2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
+Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Maintainer: Zunrin
+Author: Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Filename: ./debs/com.zunrin.boardswipe.v2_1.1.5.v2_iphoneos-arm64.deb
+Size: 44432
+MD5sum: 721122bdc6a346e084cc05dfbb5841e3
+SHA256: d1d4c9fd825d608f9985d3bb29d047cf1a00d1c449a17ad4deacf67d810907ed
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
@@ -136,22 +289,24 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.113
+Version: 1.2.101
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.113_iphoneos-arm64.deb
-Size: 554784
-MD5sum: 805b5205dad8ce6b0569e08caef0fd7b
-SHA256: 6c55415d73f24ae09ad2e891fca3b9f44993ce0402bc1126d347b9a95a32bdaa
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
+Size: 544232
+MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
+SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.114
+Version: 1.2.103
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -161,10 +316,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.114_iphoneos-arm64.deb
-Size: 556808
-MD5sum: 526c7be2d31e44cc68dec5debb34f40b
-SHA256: 24ae3e84f519655c1dddeec81df3e497280790e840c58493bdd9cd445fe047fe
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
+Size: 545736
+MD5sum: 02473bfc8e3796ca561581d7e609822a
+SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
