@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.5.0",
+          "title": "A-ZunrinAIO 1.5.1",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.5.0"
+          "text": "1.5.1"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.0)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.5.1)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.5.1 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix màn hình đen khi mở Trim, BoardSwipe & WiFiKeeper gốc (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- Bổ sung 3 nhánh `TrimPrefsRootListController` (`/var/jb/Library/PreferenceBundles/TrimPrefs.bundle`), `BoardSwipeRootListController` (`/var/jb/Library/PreferenceBundles/BoardSwipePrefs.bundle`), và `WiFiKeeperSettingsController` (`/var/jb/Library/PreferenceBundles/WiFiKeeperSettings.bundle`) vào `ZAPushExternalSpecifier` (kèm cảnh báo lỗi nếu thiếu bundle và nút Respring ở thanh điều hướng), giúp Settings nạp đúng PreferenceBundle rootless thay vì push trang đen trống.\n- Chuẩn hóa đường dẫn `zaIconPath` đầy đủ (`/var/jb/Library/PreferenceBundles/GhostBoardPrefs.bundle/trim_icon@3x.png`, `boardswipe_icon@3x.png`, `wifikeeper_icon@3x.png`) để hiển thị đúng icon của cả 3 tweak.\n- **WeatherLS chống cắt dấu `...` ở tên địa chỉ (`src/SpamGuard.m`)**: Đặt `lineBreakMode = NSLineBreakByClipping` và `minimumScaleFactor = 0.72` cho `cityLbl`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Tách riêng `DockX` ra khỏi `A-ZunrinAIO` thành `DockX V2` (`scripts/build_aio.py`, `control`)**: Gỡ `ADockX.dylib`, `ADockX.plist`, `DockXPrefs.bundle` và mục `DockX` khỏi `A-ZunrinAIO`; xóa `com.zunrin.dockx.v2`, `xyz.cypwn.dockx`, `com.udevs.dockx` khỏi `Replaces` & `Conflicts` để cài song song `DockX V2` (`com.zunrin.dockx.v2`) trên `0-Zunrin Repo` giống `Lynx V2` & `Misaki V2`.\n- **Fix lỗi Auto-Update `dpkg` báo `sh/rm/tar/diff/dpkg-deb not found in PATH` (`INSTALL_DEB_RC=2`) (`app/helper.m`)**: Bổ sung `setenv(\"PATH\", \"/var/jb/usr/local/sbin:/var/jb/usr/local/bin:/var/jb/usr/sbin:/var/jb/usr/bin:/var/jb/sbin:/var/jb/bin:...\", 1)` trong `installDebPackage` trước khi gọi `/var/jb/usr/bin/dpkg -i /tmp/za_update.deb`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.99 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix crash Apple Music & các app media từ `ZAIO_SwipeDual.dylib` (`src/ZASwipeDual.m`, `resources/ZASwipeDual.plist`, `app/main.m`)**: Loại trừ hoàn toàn `com.apple.Music`, `com.apple.TV`, `com.apple.Podcasts` và `Reynard` khỏi `ZASwipeDual.plist`, `ZAUpdateSwipeDualPlistOnDevice` và `ZASwipeDualIsHideJailApp`; đồng thời chỉ hook `NSNotificationCenter -postNotificationName:object:userInfo:` khi `MatchEmojiHeightToLabanEnabled` được bật để tránh đụng luồng âm thanh nền.",
           "useSpacing": true
         },
         {
