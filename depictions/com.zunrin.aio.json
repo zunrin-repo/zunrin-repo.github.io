@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.4.8",
+          "title": "A-ZunrinAIO 1.4.9",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.4.8"
+          "text": "1.4.9"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.8)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.9)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.4.9 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix triệt để cả 3 tweak tích hợp (`Trim`, `WiFiKeeper`, `BoardSwipe`) không hoạt động (`src/SpamGuard.m`, `resources/SpamGuard.plist`)**:\n- Đọc cấu hình trực tiếp từ `CFPreferencesCopyMultiple` / `CFPreferencesCopyAppValue` trước khi fallback sang file `.plist` cho `ZATrimReadPrefs`, `ZABoardSwipeKBReadPrefs` và `ZAWifi3GBoolKey`.\n- Sửa chữ ký `WiFiManagerClientCreate(kCFAllocatorDefault, 0)` (đủ 2 tham số) trong `ZASharingdApplyHotspotKeep` để `KeepHotspotWhileLocked` chạy chuẩn trong `sharingd`, kèm timer `8s` giữ trạng thái Hotspot khi bật.\n- Hook `becomeKeyWindow`, `makeKeyAndVisible` trên `UIRemoteKeyboardWindow`/`UITextEffectsWindow` và `UIKeyboardImpl -didMoveToWindow` cho `BoardSwipe` (thay cho `didMoveToWindow` trên window), kèm lắng nghe Darwin notification để cài hook `Trim` & `BoardSwipe` realtime và mở rộng danh sách app UI trong `SpamGuard.plist`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix lỗi `MobilePhone` màn hình đen & thu gọn `SpamGuard.plist` (`src/SGRules.m`, `resources/SpamGuard.plist`, `src/SpamGuard.m`)**: Xóa bỏ `NSDistributedNotificationCenter` đồng bộ khỏi `SGAppendTraceLog`, đưa `sInitLogOnce` trở lại bên trong `isCallProc` (không ghi log thừa ở app khác), bỏ tiêm trực tiếp vào Zalo/Telegram và khôi phục `return` cho Messenger.\n- **Nâng cấp `SpamGuard Log` bắt cuộc gọi thường & Video mọi app + UI dễ nhìn (`src/SpamGuard.m`, `preferences/SGRootListController.m`)**: Khởi tạo `TUCallCenter.sharedInstance` + `CXCallObserver` sau `1.5s` trong `SpringBoard` để bắt vòng đời cuộc gọi thường & VoIP/Video của toàn bộ app (`App`, `Video/Thoại`, `dur`, lý do ngắt Tiếng Việt); lọc bỏ `[INIT]` khỏi tab `Log chi tiết` và hiển thị 2 dòng có chấm màu trực quan.\n- **Fix triệt để crash `Reynard` & `Reynard Helper` (`app/helper.m`)**: Bổ sung `com.minh-ton.Reynard.Helper`, `com.minh-ton.Reynard2.Helper` và daemon `Reynard Helper` vào Choicy Crash Shield, kèm gửi `com.opa334.choicyprefs/ReloadPrefs` & khởi động lại `cfprefsd` để Choicy nạp ngay không giữ cache cũ.\n- **Fix Auto-Update bản tweak & đặt đúng tên file xuất log (`src/SpamGuard.m`)**: Tách khối kiểm tra cập nhật ra ngoài `@try` `bvnCard` để không bị nuốt lỗi, đồng thời thêm thanh kiểm tra & cập nhật 1 chạm trực tiếp ngay đầu trang `Update Log`; sửa tên file xuất log thành `ZunrinAIO_WifiLog_*.txt` và `ZunrinAIO_DanhSachONOFF_*.txt` (thay cho tên cũ).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.97 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Nâng cấp SpamGuard Log bắt triệt để cuộc gọi VoIP Zalo / Messenger / `callservicesd` (`src/SGRules.h`, `src/SGRules.m`, `src/SpamGuard.m`, `resources/SpamGuard.plist`)**: Bổ sung `vn.com.vng.zingalo` (Zalo) & `ph.telegra.Telegraph` (Telegram) vào `SpamGuard.plist`; bỏ `return` sớm ở Messenger; thêm cầu nối `NSDistributedNotificationCenter` (`com.zunrin.aio.tracelog.ipc`) để các tiến trình bị sandbox (`callservicesd`, `Zalo`, `Messenger`) gửi log về `SpringBoard` ghi đĩa; đồng thời gắn `CXCallObserver` + `TUCallCenterCallStatusChangedNotification` trong `SpringBoard` và hook `CXProvider reportNewIncomingCallWithUUID:update:completion:` (`VOIP_PUSH`) / `reportCallWithUUID:endedAtDate:reason:` (`CALL_KILL`).",
           "useSpacing": true
         },
         {
