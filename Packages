@@ -62,9 +62,9 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
-Size: 38484
-MD5sum: 611dbe68bfd1c79754fe469690358a2f
-SHA256: d501e837b5cbe80478f9443659b1dd2b93a1dafae6079fa20719904649b69f47
+Size: 40496
+MD5sum: a67232e483948d221b0e4bc2d6747919
+SHA256: ad0ad0c114ed7632a68a24c0617884bc56a5735296e8ba40c045a7a69e746e0f
 
 Package: com.zunrin.dockx.v2
 Name: DockX V2
