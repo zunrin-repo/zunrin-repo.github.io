@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.4.4",
+          "title": "A-ZunrinAIO 1.4.5",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.4.4"
+          "text": "1.4.5"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.4)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.4.5)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-18 — A-ZunrinAIO 1.4.5 (`com.zunrin.aio`)",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **WeatherLS chống mất BubbleApps & Status bar khi cắm sạc (`src/SpamGuard.m`)**: Hook thêm `CSBatteryChargingViewController` / `SBDashBoardBatteryChargingViewController` (`viewWillAppear:` & `viewDidAppear:`) để tự ẩn/thoát overlay sạc ngay lập tức khi bật `Ẩn Đồng hồ & Pin sạc mặc định`, giúp SpringBoard không fade-out `BubbleApps` và `Status bar` suốt ~2.4s lúc cắm sạc.\n- **Tùy chỉnh bố cục WeatherLS mới kèm công tắc ON/OFF (`src/SpamGuard.m`)**: Thêm 2 công tắc mới trong `Tùy chỉnh WeatherLS → HIỂN THỊ & KIỂU DÁNG`: `Đưa độ C (°C) xuống dòng Thời tiết` (`zaTempWithDesc`, tách `32°C` khỏi hàng Địa chỉ sang ghép với hàng Thời tiết `32°C · Trời nắng`) và `Hiện \"^.^\" kế bên icon thời tiết` (`zaShowIconKaomoji`, thêm nhãn `^.^` ngay bên phải icon thời tiết).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Khóa cứng nút Wi-Fi trong Trung tâm điều khiển khi bật `Wifi-3G` (`src/SpamGuard.m`)**: Chặn hoàn toàn `ZACCWifiButtonTapped` & `ZACCWifiToggleState` ở cả hai trạng thái (kể cả khi đang dùng Wi-Fi lẫn khi đang bật 3G) nếu `LockAutoWifi` hoặc `AutoSwitchWifi3G` đang bật, phát rung cảnh báo nhẹ và không cho nút Wi-Fi tắt/mở mạng; chỉ duy nhất nút 3G điều khiển chuyển qua lại Wi-Fi ↔ 3G.\n- **Chuẩn hóa nhận diện & in nghiêng đề mục trong `Update Log` (`src/SpamGuard.m`, `scripts/build_aio.py`)**: Tăng giới hạn quét dấu `:` trong `ZAStyledUpdateLogAttributedText` và `_has_valid_heading_colon` từ `85` lên `130` ký tự (bỏ qua dấu `:` nằm trong ngoặc đơn `(...)`) để toàn bộ dòng dài kèm tên file đều được in nghiêng màu sáng; tinh chỉnh `_format_req_item` tránh cắt cụt giữa cụm từ hoặc dấu ngoặc đơn.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-17 — A-ZunrinAIO 1.3.93 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Tự kiểm tra & Cập nhật trực tiếp 1 chạm ngay trong ZAIO (`app/helper.m`, `src/SpamGuard.m`)**: Tự đọc `Packages` từ `0-Zunrin Repo` mỗi khi mở ZAIO; khi có bản mới hơn sẽ gắn nút/banner xanh ngay trên banner `ZunrinAIO`, bấm vào sẽ tải thẳng file `.deb` kèm thanh % tiến trình, kiểm tra toàn vẹn `SHA256`, cài đặt trực tiếp bằng `zunrin-helper --install-deb` (`dpkg -i`, Sileo tự nhận) và tự Respring ngay tại chỗ mà không phải chuyển sang Sileo.",
           "useSpacing": true
         },
         {
