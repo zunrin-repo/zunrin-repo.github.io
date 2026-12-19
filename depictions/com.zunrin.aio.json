@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.8",
+          "title": "A-ZunrinAIO 1.6.9",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.8"
+          "text": "1.6.9"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.8)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.9)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.9",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Gộp chung `File gốc` vào `Phân tích++` & nâng cấp đọc stackshot `bug_type 288` (`SpamGuard.m`)**:\n- Gộp `File gốc` vào `Phân tích++` (3 tab: `Phân tích++`, `Pin & Hao`, `Soi Tweak`), giữ nguyên hiển thị & sắp xếp theo `Phân tích++`; khi mở chi tiết sẽ hiển thị cả tóm tắt `Phân tích++` lẫn toàn bộ `=== NỘI DUNG FILE GỐC (.ips) ===` (tăng giới hạn đọc lên `2 MB` để không cắt mất phần cuối).\n- Bổ sung giải mã `bug_type: \"288\"` (`stacks+MobilePhone`, `Watchdog 0x8badf00d`) từ `processByPid` + `binaryImages` để trích xuất đúng stacktrace thread chính & nghi phạm Tweak.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Đã xem C:/Users/duy04/Desktop/RPReplay_Final1797600851.mp4 (7,833s), overview và frame5,25–6,15s/10fps, không phát âm thanh.\n- 5,85s chạm nút2lần ở hàng Số lần vuốt xuống; 5,95s Settings chuyển đen;6,67s vềHome. Chưa bấmÁpdụng. Video không hiện packageversion nên chưa xác nhận clip đang chạy1.0.3.v2; chưa có crashlog/stack để quy nguyên nhân.\n- Cần Preferences .ips đúng lúc20:34 ngày18/12 và version Sileo của BoardSwipe V2; không phát hành thêm bản phỏng đoán từ video.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.0.3.v2 — vá crash khi chọn số lần",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Chủ nhân báo 1.0.2.v2 crash ngay khi bấm số lần. Chưa có crashlog Preferences trên máy; không khẳng định stack. Đã bỏ ZBSetCountPreference → ZBSetPrefValue → setter chung PSListController (nguy cơ tái nhập), bỏ hook setter chung; count setter kiểm spec/key/value, clamp1–3 và CFPreferencesSetAppValue trực tiếp. Giữ getter/control và runtime swipe.\n- Build -Werror arm64+arm64e, code signature từng trang, production counter ASan/UBSan/duplicate/timeout/reset, archive+resources và kiểm cấu trúc callback PASS. Chưa có kiểm runtime Settings trên iPhone.\n- Đã publish, tải4metadata+DEB live khớp byte/hash; commit d15a6991076ff9e6897b65e310e511849532f99c. Gói E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb:487256byte SHA256 d860a3c35168d5e5b00432274de14dacec0ff92cb7f36372b6e51e13c1379432. Giữ10package khác; backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.3-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.3. Cần user thử bấm1/2/3 sau Respring.",
           "useSpacing": true
         },
         {
