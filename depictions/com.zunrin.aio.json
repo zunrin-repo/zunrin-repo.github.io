@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.6",
+          "title": "A-ZunrinAIO 1.6.7",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.6"
+          "text": "1.6.7"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.6)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.7)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.7",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Backup gói `1.6.6` thành `com.zunrin.aio.backup_1.6.6_iphoneos-arm64.deb` trên `0-Zunrin Repo`.\n- **Fix lỗi tự từ chối cuộc gọi Zalo & màn hình đen app Điện thoại `com.apple.mobilephone` (`SpamGuard.m`)**:\n- Gỡ bỏ `SGInstallCallAudioSessionGuard()` khỏi `callservicesd` (chỉ chạy ở `InCallService`) và thay thế kiểm tra `TUCallCenter.sharedInstance` bên trong `AVAudioSession setActive:` bằng cờ lock-free `gZAActiveSpamBlockUntil` (tránh deadlock `callservicesd` khiến CallKit hủy cuộc gọi Zalo trong tích tắc `0.x` giây và khiến `MobilePhone` kẹt XPC màn hình đen).\n- Bảo vệ tuyệt đối cuộc gọi VoIP (`SGCallIsVoIP`) trong `SGStatusChanged`, `SGNotifyStatusChanged`, `SGCheckCall`; gỡ bỏ nhánh thừa gọi `SGRejectCallNow` không qua kiểm tra khớp spam.\n- Không hook lặp lại `SGInstallHooks()` ở `DidBecomeActive` / `WillEnterForeground` và không hook `TUCall suppress` trong `MobilePhone`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Chủ nhân yêu cầu theo quy trình Anti: sửa/build xong thì đẩy lên repo. Đã publish https://zunrin-repo.github.io/ commit 6047d78fa7c105851c2ae8048c030596f58f6a85; GitHub Pages built. Chỉ đổi 5 file (DEB + 4 metadata), 10 package records khác và 26 file cũ nguyên hash.\n- Tải thật Packages/gz/bz2/Release khớp byte; DEB live 487452 byte SHA256 ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631. Evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.2/live-verification.json. Chưa nghiệm thu iPhone.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.0.2.v2 — candidate cục bộ",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Đọc phần BoardSwipe phiên Anti 88d57bf7-38be-480a-80bf-19cb2aea6fb3 (partial toàn phiên). Source E:/VSCode-Python-Project/iOS-SpamGuard/src/BoardSwipeV2.m: CFPreferences thay trộn cache/ghi hai file, get/set count riêng, Settings lazy-load, ElleKit hooks, root gesture/touch timestamp, reset chuỗi và reload main queue.\n- Build riêng --boardswipe-only, giữ nguyên gói cũ/BoardSwipe gốc/Trim/ZAIO/TikTok, chưa publish. DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb: 487452 byte, SHA256 ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631.\n- arm64+arm64e build -Werror, chữ ký từng trang, counter production ASan/UBSan 1/2/3 + duplicate/timeout/reset, archive/resources/selectors PASS. Evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.2; backup code/script/DEB/dylib+manifest E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.2-20261218.\n- Chưa nghiệm thu UIKit/Settings/Laban trên iPhone; cần cài candidate và thử hai hướng 1/2/3 lần, khoảng cách giữa vuốt tối đa1,2s. Không khẳng định hết lỗi.",
           "useSpacing": true
         },
         {
