@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.0",
+          "title": "A-ZunrinAIO 1.7.1",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.0"
+          "text": "1.7.1"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.0)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.1)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.7.1",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Khôi phục ZMSen (Messenger), Ghi chú Notes & X/Twitter (`src/SpamGuard.m`)**:\n- Sửa điều kiện lọc process đầu `SGInitialize`: cho phép `com.facebook.Messenger` và `com.atebits.Tweetie2` đi qua để gọi `SGInstallHooks()` -> `ZAMessengerInstallHooks` (`ZMSen`, `FlowFixNoteTap` đọc Ghi chú...) và `ZAXInstallHooks` hoạt động trở lại 100%.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Viết mới E:/VSCode-Python-Project/iOS-SpamGuard/src/BoardSwipeV2.m và preferences/BoardSwipeSettings.m. Native UISwitch/UISegmentedControl + compiled target/actions trong ZBSettingsController, không reuse prefs executable/Root.plist, không inject selector PSListController. Giao diện Việt, DynamicType, sáng/tối, control44pt, Save/Respring xácnhận. Settings giữ domain/key cũ; runtime dùng swipe roots, touch timestamp, count1–3/timeout1,2s, haptic/prediction và extension.\n- Build scripts/build_boardswipe_rewrite.py; verify scripts/verify_boardswipe_rewrite.py. Hai binary arm64+arm64e signature từngtrang, counterASanUBSan, archivepermissions/controls PASS. Chưa chạy Settings/UIKit trên iPhone; không cam kết hếtcrash. Backup backups/boardswipe-before-rewrite-1.1.0; evidence/boardswipe-1.1.0. Script test cũ dành1.0.x.\n- Đã publish và tải4metadata+DEBlive khớp byte/hash; commit b043b44aa4f65fc851bba281a16c2c904b3c09e3; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb 38484byte SHA256d501e837b5cbe80478f9443659b1dd2b93a1dafae6079fa20719904649b69f47.10packagekhácgiữ nguyên.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.0.4.v2 — sửa callback count theo crashlog",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Đã đọc C:/Users/duy04/Desktop/ZunrinAIO_FullNgay_18122026_204248.txt. Settings20:42:36 SIGABRT, LastException UIResponder doesNotRecognizeSelector → SFPerformSelector2 → PSControlTableCell controlChanged. Không có selector/receiver cụ thể trong summary; không khẳng định stack đệ quy như giả thuyết trước.\n- Bỏ get/set custom của cả2PSSegmentCell, dùng đường mặc định như switches nguyên bản. Chỉ thay Root.plist/control metadata; runtime1.0.3 và prefs executable gốc giữ nguyên. Gói test xác nhận absence2customcallbacks; counter ASanUBSan, signaturearm64/arm64e, archive PASS. Chưa nghiệm thu bấmSettings trên iPhone.\n- Đã publish; tải4metadata+DEBlive khớp byte/hash. Commit48be88909a81807e1f556ace59e22a8f93e2cb91. DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb 487232byte SHA256ad666d0e5cdd0bf44b0471de51ef4f587ff5a8beb5ff072b72b97914becd5814;10packagekhácgiữnguyên. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.4-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.4/crash-analysis.md.",
           "useSpacing": true
         },
         {
