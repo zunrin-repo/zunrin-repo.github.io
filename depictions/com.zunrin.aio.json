@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.1",
+          "title": "A-ZunrinAIO 1.7.2",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.1"
+          "text": "1.7.2"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.1)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.2)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.7.2",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Ghi chú (`SpamGuard.m`)**:\n- Thêm avatar tròn người đăng & trích xuất tên từ `UILabel`/`CATextLayer` vào `ZANoteViewerViewController`.\n- Sửa nút `Mở đoạn chat` (gán `openChatBlock` cho cả `ZAMsgTryOpenNoteFromTouch` & `ZAMsgCollectionDidSelect`, thêm `gZABypassNoteTapUntil`) để bấm là mở thẳng đoạn chat.\n- **Notification Center & WeatherLS (`SpamGuard.m`)**:\n- Giữ `hidden = NO`, `userInteractionEnabled = YES`, `alpha = 0.015` và chiều cao `24pt` cho `NCToggleControl`/`NCNotificationListCoalescingControlsView` để bấm vào khoảng trống vẫn thu gọn lại được nhóm thông báo.\n- Ngưng relayout `WeatherLS` khi đang fade/animation (`animationKeys.count > 0` hoặc `alpha < 0.08`) để hết chớp tắt khi kéo thông báo lên xuống.\n- **Quay màn hình khi khóa máy (`SpamGuard.m`)**:\n- Giữ tiếp tục quay màn hình khi lỡ bấm nút khóa màn hình (`gZALockScreenJustTriggeredUntil` trong `SBBacklightController` + chặn `RPScreenRecorder stopSystemRecording*` lúc khóa máy).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Dùng source runtime mới src/BoardSwipeV2.m + bundle preferences/BoardSwipeSettings.m; Settings kế thừa PSViewController, tự quản UITableView, UISwitch/UISegmentedControl target-action biên dịch thật; không PSListController/Root.plist cũ/selector inject vàoSettings. Runtime khônghookSettings, khônglinkUIKit; giữđóng/đổi bànphím, count1–3/1,2s, haptic, prediction, domain/keycũ.\n- UI tiếngViệt, nhómhướngvuốtriêng, chữDynamicType/multiline/rowheighttheochữ, count44pt/row≥64pt, màuaccentlight#166534/dark#86EFAC, nền/labelsemantic. CóÁpdụng báo lưu và Respringxácnhận. Lưuthấtbại báo lỗi/khôi phụclựachọn; sửa reattach khi UIKittháorecognizer. Design notes/creditui-ux-pro-max+unslop: evidence/boardswipe-1.1.0/design-direction.md.\n- Build-Werror cảRuntime+Settings arm64/arm64e, chữkýtừngtrang, counterproduction ASanUBSan1/2/3+duplicate/timeout, archive/permissions, otoolmethodmetadata xácnhận mọi actioncountChanged/switchChanged/saveTapped tồn tại đúngclass/signaturecả2slice PASS. Không cósimulator/iPhone nên chưa nativeUI/runtimetest; không báo hếtcrash.\n- Đã tải4metadata+DEBlive, byte/hash/gzip/bz2khớp100% (evidence/boardswipe-1.1.1/live-verification.json). Tăng1.1.1 vìrepođãcó1.1.0. Commitfc112de1353050474bce68945ccf77c88b872b23; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb:40344byte SHA256369ed66cb842b51ad8e3632ae7e5d27d4f8049b402739945792548d287cba354. Chỉ5filepublic(4metadata+DEB),10góikhácnguyênrecord. Backupdraft E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-rewrite-draft-preserved-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.1.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.1.0.v2 — viết lại runtime và Settings theo yêu cầu",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Viết mới E:/VSCode-Python-Project/iOS-SpamGuard/src/BoardSwipeV2.m và preferences/BoardSwipeSettings.m. Native UISwitch/UISegmentedControl + compiled target/actions trong ZBSettingsController, không reuse prefs executable/Root.plist, không inject selector PSListController. Giao diện Việt, DynamicType, sáng/tối, control44pt, Save/Respring xácnhận. Settings giữ domain/key cũ; runtime dùng swipe roots, touch timestamp, count1–3/timeout1,2s, haptic/prediction và extension.\n- Build scripts/build_boardswipe_rewrite.py; verify scripts/verify_boardswipe_rewrite.py. Hai binary arm64+arm64e signature từngtrang, counterASanUBSan, archivepermissions/controls PASS. Chưa chạy Settings/UIKit trên iPhone; không cam kết hếtcrash. Backup backups/boardswipe-before-rewrite-1.1.0; evidence/boardswipe-1.1.0. Script test cũ dành1.0.x.\n- Đã publish và tải4metadata+DEBlive khớp byte/hash; commit b043b44aa4f65fc851bba281a16c2c904b3c09e3; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb 38484byte SHA256d501e837b5cbe80478f9443659b1dd2b93a1dafae6079fa20719904649b69f47.10packagekhácgiữ nguyên.",
           "useSpacing": true
         },
         {
