@@ -321,7 +321,7 @@ SHA256: 75f79c3d213b21b385907775278f25f103dbb2438b1237dbbb60016c18b69cfd
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.125
+Version: 1.2.126
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -331,10 +331,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.125_iphoneos-arm64.deb
-Size: 560840
-MD5sum: 6fe4ed1c9c4f7a1dc1604d9b661c09df
-SHA256: 117c89128700a4fb109aca6dd7062e3000568b2ca990db73d4e2015e53bcb8b8
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.126_iphoneos-arm64.deb
+Size: 561500
+MD5sum: aebeefe4f8731a0c85569bf407a13d8f
+SHA256: 7e2deb8cdb7ac3bc38ca90421436359b025d9f855ee84556eb61446b579cb33f
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
