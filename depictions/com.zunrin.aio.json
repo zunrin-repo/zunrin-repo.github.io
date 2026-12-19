@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.7",
+          "title": "A-ZunrinAIO 1.6.8",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.7"
+          "text": "1.6.8"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.7)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.8)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.8",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Gỡ tiêm khỏi `callservicesd` (`resources/SpamGuard.plist`, `src/SpamGuard.m`)**:\n- Xóa `callservicesd` / `com.apple.callservicesd` khỏi `SpamGuard.plist` (`ZAIO_ZunrinCore.plist`) và `return` ngay đầu `SGInitialize` nếu gặp `callservicesd`, giải phóng hoàn toàn daemon `callservicesd` (khắc phục nguyên nhân `callservicesd` không chạy làm `MobilePhone` đen màn hình, `Cài đặt -> Điện thoại` bị đơ `stacks+Preferences`, và Zalo CallKit tự ngắt cuộc gọi).\n- Bỏ hook `UIKeyboardDockView` / `UISystemKeyboardDockController` trong `MobilePhone`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Chủ nhân báo 1.0.2.v2 crash ngay khi bấm số lần. Chưa có crashlog Preferences trên máy; không khẳng định stack. Đã bỏ ZBSetCountPreference → ZBSetPrefValue → setter chung PSListController (nguy cơ tái nhập), bỏ hook setter chung; count setter kiểm spec/key/value, clamp1–3 và CFPreferencesSetAppValue trực tiếp. Giữ getter/control và runtime swipe.\n- Build -Werror arm64+arm64e, code signature từng trang, production counter ASan/UBSan/duplicate/timeout/reset, archive+resources và kiểm cấu trúc callback PASS. Chưa có kiểm runtime Settings trên iPhone.\n- Đã publish, tải4metadata+DEB live khớp byte/hash; commit d15a6991076ff9e6897b65e310e511849532f99c. Gói E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb:487256byte SHA256 d860a3c35168d5e5b00432274de14dacec0ff92cb7f36372b6e51e13c1379432. Giữ10package khác; backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.3-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.3. Cần user thử bấm1/2/3 sau Respring.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — Đã publish BoardSwipe V2 1.0.2.v2",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Chủ nhân yêu cầu theo quy trình Anti: sửa/build xong thì đẩy lên repo. Đã publish https://zunrin-repo.github.io/ commit 6047d78fa7c105851c2ae8048c030596f58f6a85; GitHub Pages built. Chỉ đổi 5 file (DEB + 4 metadata), 10 package records khác và 26 file cũ nguyên hash.\n- Tải thật Packages/gz/bz2/Release khớp byte; DEB live 487452 byte SHA256 ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631. Evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.2/live-verification.json. Chưa nghiệm thu iPhone.",
           "useSpacing": true
         },
         {
