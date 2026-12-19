@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.3",
+          "title": "A-ZunrinAIO 1.7.4",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.3"
+          "text": "1.7.4"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.3)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.4)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.4",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Ghi chú (`src/SpamGuard.m`)**:\n- Sửa `ZAMsgTryOpenNoteFromTouch` nới rộng `searchRoot` lên `UICollectionViewCell` (hoặc view cha bao trọn cả bong bóng ghi chú + avatar + tên tác giả, tối đa `150x205pt`) thay vì dừng sớm ở bong bóng ghi chú con.\n- Quét `ZAMsgCollectNoteLabels`, `ZAMsgFindNoteAuthorInCell` (bổ sung fallback `accessibilityLabel`) và `ZAMsgFindNoteAvatarInCell` trên `searchRoot`.\n- Bổ sung fallback trong `openChatBlock`: nếu không có `cv`/`ip`, tự tìm `UIControl` vùng avatar phía dưới `searchRoot` và gửi `UIControlEventTouchUpInside` để mở đoạn chat.\n- **Giữ quay màn hình khi bấm khóa máy (`src/ZAKeepRecord.m`, `resources/ZAKeepRecord.plist`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Thêm dylib nhẹ `ZAIO_KeepRecord.dylib` tiêm trực tiếp vào daemon `replayd` (kết hợp `libnotify` hook `notify_register_dispatch`, `notify_register_check`, `notify_get_state` cho `com.apple.springboard.lockstate`) để `replayd` không dừng quay khi bấm khóa máy.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Đã xem C:/Users/duy04/Desktop/RPReplay_Final1797603529.mp4 (16,633s). Video xác nhận 1.1.2, cả hai count=2; tại11,8–14,5s vuốt lên liên tiếp nhưng Laban Key không đổi, nhập thêm77/7789/778999. Không có counter nội bộ trong video để khẳng định mọi cú vuốt được đếm.\n- Bổ sung tìm UIInputViewController qua cây view/responder và lifecycle layout/didMoveToWindow, phần hook UIView chỉ chạy trong extension có NSExtensionPointIdentifier=com.apple.keyboard-service. Giữ active controller weak để lệnh đổi ưu tiên gọi native advanceToNextInputMode ở keyboard controller.\n- Pan chỉ bắt đầu khi chuyển động dọc≥4pt, dọc≥1,25ngang; cancelsTouchesInView=YES để chạm đã nhận là vuốt không tiếp tục nhập phím. Vuốt ngang bị loại ở shouldBegin. Giữ phân loại cuối28pt, count1–3/2,5s/UI hiện có.\n- Build2binary -Werror arm64+arm64e; signature từng trang, archive, action metadata, counter/classifier/intent ASanUBSan PASS. Chưa có runtime Laban/UIKit trên iPhone; không khẳng định nguyên nhân duy nhất hoặc hết lỗi.\n- GitHub Pages built; tải4metadata+DEB live khớp byte/hash (evidence/boardswipe-1.1.3/live-verification.json). Commit49b9a176511f96edc1961d8643db10b267385b27; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.3.v2_iphoneos-arm64.deb:41272byte SHA2560e5547ea712a49523b8e4864fb41533abde6f66e64e56b1d9b72a35b257ffbad. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.3-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.3. Chỉ đổi5file public,10package khác giữ nguyên.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.1.2.v2 — ổn định chuỗi vuốt hai hướng",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Chủ nhân nghiệm thu1.1.1: đóng bàn phím2lần đã hoạt động nhưng lúc được/lúc không; đổi bàn phím chỉ1lần hoạt động. Đây là phản hồi runtime thật, chưa phải nghiệm thu đầy đủ.\n- Runtime chuyển sang1UIPanGestureRecognizer/root, xác định lên/xuống khi kết thúc; ngưỡngdọc28pt, dọc≥1,25ngang;1ngón, simultaneous/noncancelling, dedup touchstamp. Advance đếm theo thời gian hoàn tất (uptime), hạn2,5s thay1,2s tính từ chạm đầu. Không reset theo UIKeyboardDidHideNotification; chỉ reset khi5keyđiều khiển/count thực sự đổi, tránh thông báo bàn phím thoángqua làm mất chuỗi. UI mô tả2,5s, giữgiao diện1.1.1.\n- Build Runtime+Settings -Werror arm64/arm64e, signaturetừngtrang, actionmetadata, archive PASS. Counter+classifierproduction ASanUBSan: cả2hướng1/2/3, nhịp1,8s,duplicate,timeout,ngưỡngdọc và loại ngang PASS. Chưa thử recognizer/UIKit thật trên iPhone.\n- GitHub Pages built; tải4metadata+DEBlive khớp byte/hash/gzip/bz2 (evidence/boardswipe-1.1.2/live-verification.json). Commit a550333a6337258494c560e5e4bbd8c67794b38a. Gói E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb:40284byte SHA2563c891029b59caeb02d16096224086acc147674ed6b3ff3abc12f030840195317. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.2-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.2. Chỉ5filepublic,10packagekhác nguyênrecord.",
           "useSpacing": true
         },
         {
