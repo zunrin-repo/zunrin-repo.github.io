@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.9",
+          "title": "A-ZunrinAIO 1.7.0",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.9"
+          "text": "1.7.0"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.9)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.0)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.7.0",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Wifi-3G (`SpamGuard.m`)**:\n- Nâng ngưỡng `FALLBACK_3G` từ `<= -82 dBm` lên `<= -88 dBm` (>= 20s) hoặc mất SSID (`>= 15s`) để không tắt nhầm Wi-Fi `-80..-85 dBm` vẫn đang dùng được.\n- Bỏ điều kiện `|| curRSSI <= -78` trong `UNLOCK_MOVE` (chỉ mở khóa quét lại khi thực sự tụt thêm `>= 6 dBm` so với `sZALastKeepRSSI`), và tăng chu kỳ quét nhẹ vùng `-61..-72 dBm` lên `35s`.\n- **Zalo VoIP & SpamGuard Log (`ZAImmortalSnap.plist`, `SGRootListController.m`)**:\n- Gỡ `vn.com.vng.zalo` khỏi `ZAImmortalSnap.plist` để không can thiệp background/PushKit của Zalo.\n- Lọc bỏ `[INIT_VOIP]` khỏi tab Log chi tiết trong `SpamGuard` giống `[INIT]`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Đã đọc C:/Users/duy04/Desktop/ZunrinAIO_FullNgay_18122026_204248.txt. Settings20:42:36 SIGABRT, LastException UIResponder doesNotRecognizeSelector → SFPerformSelector2 → PSControlTableCell controlChanged. Không có selector/receiver cụ thể trong summary; không khẳng định stack đệ quy như giả thuyết trước.\n- Bỏ get/set custom của cả2PSSegmentCell, dùng đường mặc định như switches nguyên bản. Chỉ thay Root.plist/control metadata; runtime1.0.3 và prefs executable gốc giữ nguyên. Gói test xác nhận absence2customcallbacks; counter ASanUBSan, signaturearm64/arm64e, archive PASS. Chưa nghiệm thu bấmSettings trên iPhone.\n- Đã publish; tải4metadata+DEBlive khớp byte/hash. Commit48be88909a81807e1f556ace59e22a8f93e2cb91. DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb 487232byte SHA256ad666d0e5cdd0bf44b0471de51ef4f587ff5a8beb5ff072b72b97914becd5814;10packagekhácgiữnguyên. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-v2-before-1.0.4-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-v2-1.0.4/crash-analysis.md.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — Video xác nhận Settings thoát khi chọn số lần BoardSwipe",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Đã xem C:/Users/duy04/Desktop/RPReplay_Final1797600851.mp4 (7,833s), overview và frame5,25–6,15s/10fps, không phát âm thanh.\n- 5,85s chạm nút2lần ở hàng Số lần vuốt xuống; 5,95s Settings chuyển đen;6,67s vềHome. Chưa bấmÁpdụng. Video không hiện packageversion nên chưa xác nhận clip đang chạy1.0.3.v2; chưa có crashlog/stack để quy nguyên nhân.\n- Cần Preferences .ips đúng lúc20:34 ngày18/12 và version Sileo của BoardSwipe V2; không phát hành thêm bản phỏng đoán từ video.",
           "useSpacing": true
         },
         {
