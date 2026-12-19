@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.4",
+          "title": "A-ZunrinAIO 1.6.5",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.4"
+          "text": "1.6.5"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.4)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.5)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.5",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Backup gói `1.6.4` thành `com.zunrin.aio.backup_1.6.4_iphoneos-arm64.deb` trên `0-Zunrin Repo`.\n- **Wifi-3G (`SpamGuard.m`)**:\n- Tuyệt đối không quét nền khi Wi-Fi đang full vạch (`SBWiFiManager.signalStrengthBars >= 3` hoặc `curRSSI >= -70 dBm`), không dùng `curTx` khi máy idle để tránh hiểu nhầm thành sóng yếu.\n- Chuyển `wdScan` sang quét nhẹ (`SCAN_TYPE: @0`, `SCAN_DWELL_TIME: @10`) thay cho Active Scan `@1` gây nghẽn gói tin; rút nhịp timer về `2.5s`, quét ngay ở nhịp đầu khi `<= -75 dBm`, giảm cooldown sau switch còn `15s`, backoff `KEEP` còn `10s/20s`, ngưỡng đổi Wi-Fi mạnh hơn còn `+3 dBm`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **WeatherLS (`src/SpamGuard.m`)**: Chuyển sang theo dõi trạng thái hiển thị thật của `CSCoverSheetViewController` (`gZACoverSheetVisible` qua `viewWillAppear:`/`viewDidDisappear:`) và chỉ gắn lớp tối lên `CSCoverSheetViewController.view` (`index 0`), tuyệt đối không gắn lên `UIWindow` để không bao giờ làm tối ra bên ngoài màn hình khóa.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.3 (`com.zunrin.aio`)",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **WeatherLS (`src/SpamGuard.m`)**: Gắn lớp tối nền màn hình khóa (`tag 918274`) trực tiếp vào `wv.window` (`index 0`, `sendSubviewToBack`) thay vì container trung gian di chuyển theo cử chỉ vuốt, giúp giữ nguyên độ tối nền khi vuốt lên/xuống trên màn hình khóa.",
           "useSpacing": true
         },
         {
