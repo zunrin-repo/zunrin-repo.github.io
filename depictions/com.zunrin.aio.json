@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.2",
+          "title": "A-ZunrinAIO 1.6.3",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.2"
+          "text": "1.6.3"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,7 +49,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.2)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.3)",
           "useMargins": true
         },
         {
@@ -197,13 +197,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.2 (`com.zunrin.aio`)",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.3 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Wifi-3G (`src/SpamGuard.m`)**: Tăng cooldown miễn nhiễm quét sau khi Switch thành công từ `15s` lên `60s`; nâng ngưỡng sóng khỏe (`isStrongHealthy`) từ `-65 dBm` lên `-72 dBm` (ngủ yên hoàn toàn, không gọi `wdScan` gây nghẽn/rớt gói khi đang ở mạng khỏe như `Duy_plus`), hạ ngưỡng bắt đầu quét yếu xuống `-76 dBm` (urgent `-82 dBm`), tăng backoff `KEEP` lên `30s/60s` và chu kỳ timer lên `6s`.\n- **WeatherLS (`src/SpamGuard.m`)**: Thêm công tắc `Làm tối nền màn hình khóa (Chế độ tối)` (`zaDarkModeDimWallpaper`, mặc định `OFF`) trong `ZAWeatherLSPrefsController` để tự phủ lớp tối dịu (`black 0.42`) phía sau toàn bộ widget/nội dung màn hình khóa khi iOS đang bật Dark Mode.",
+          "markdown": "- **WeatherLS (`src/SpamGuard.m`)**: Gắn lớp tối nền màn hình khóa (`tag 918274`) trực tiếp vào `wv.window` (`index 0`, `sendSubviewToBack`) thay vì container trung gian di chuyển theo cử chỉ vuốt, giúp giữ nguyên độ tối nền khi vuốt lên/xuống trên màn hình khóa.",
           "useSpacing": true
         },
         {
@@ -211,13 +211,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.1 (`com.zunrin.aio`)",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.2 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fix WeatherLS hiện lại số nhiệt độ trên dòng Địa chỉ khi tắt/mở màn hình (`src/SpamGuard.m`)**: `WeatherLS.dylib` gốc dùng `setAttributedText:` trên `cityTempLabel`/`descLabel`, nên bổ sung override `setAttributedText:` vào `ZAWLCityLabel` và `ZAWLDescLabel` cùng regex bắt đủ mọi dấu ngăn cách (`, · • - –`).",
+          "markdown": "- **Wifi-3G (`src/SpamGuard.m`)**: Tăng cooldown miễn nhiễm quét sau khi Switch thành công từ `15s` lên `60s`; nâng ngưỡng sóng khỏe (`isStrongHealthy`) từ `-65 dBm` lên `-72 dBm` (ngủ yên hoàn toàn, không gọi `wdScan` gây nghẽn/rớt gói khi đang ở mạng khỏe như `Duy_plus`), hạ ngưỡng bắt đầu quét yếu xuống `-76 dBm` (urgent `-82 dBm`), tăng backoff `KEEP` lên `30s/60s` và chu kỳ timer lên `6s`.\n- **WeatherLS (`src/SpamGuard.m`)**: Thêm công tắc `Làm tối nền màn hình khóa (Chế độ tối)` (`zaDarkModeDimWallpaper`, mặc định `OFF`) trong `ZAWeatherLSPrefsController` để tự phủ lớp tối dịu (`black 0.42`) phía sau toàn bộ widget/nội dung màn hình khóa khi iOS đang bật Dark Mode.",
           "useSpacing": true
         },
         {
