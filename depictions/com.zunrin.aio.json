@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.2",
+          "title": "A-ZunrinAIO 1.7.3",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.2"
+          "text": "1.7.3"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.2)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-19 — A-ZunrinAIO 1.7.3",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Notification Center (`SpamGuard.m`)**: Nâng `ZANCCoalescingSizeThatFits` từ `4.0pt` lên `24.0pt` và `ZANCSectionHeaderSizeThatFits`/`Intrinsic`/`SetFrame` từ `8.0pt` lên `24.0pt` để vùng bấm khoảng trống thu gọn nhóm thông báo đủ rộng.\n- **ZMSen Ghi chú (`SpamGuard.m`)**: Nới kích thước quét avatar (`24..110pt`) và ưu tiên ảnh bo tròn (`cornerRadius`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Chủ nhân nghiệm thu1.1.1: đóng bàn phím2lần đã hoạt động nhưng lúc được/lúc không; đổi bàn phím chỉ1lần hoạt động. Đây là phản hồi runtime thật, chưa phải nghiệm thu đầy đủ.\n- Runtime chuyển sang1UIPanGestureRecognizer/root, xác định lên/xuống khi kết thúc; ngưỡngdọc28pt, dọc≥1,25ngang;1ngón, simultaneous/noncancelling, dedup touchstamp. Advance đếm theo thời gian hoàn tất (uptime), hạn2,5s thay1,2s tính từ chạm đầu. Không reset theo UIKeyboardDidHideNotification; chỉ reset khi5keyđiều khiển/count thực sự đổi, tránh thông báo bàn phím thoángqua làm mất chuỗi. UI mô tả2,5s, giữgiao diện1.1.1.\n- Build Runtime+Settings -Werror arm64/arm64e, signaturetừngtrang, actionmetadata, archive PASS. Counter+classifierproduction ASanUBSan: cả2hướng1/2/3, nhịp1,8s,duplicate,timeout,ngưỡngdọc và loại ngang PASS. Chưa thử recognizer/UIKit thật trên iPhone.\n- GitHub Pages built; tải4metadata+DEBlive khớp byte/hash/gzip/bz2 (evidence/boardswipe-1.1.2/live-verification.json). Commit a550333a6337258494c560e5e4bbd8c67794b38a. Gói E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb:40284byte SHA2563c891029b59caeb02d16096224086acc147674ed6b3ff3abc12f030840195317. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.2-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.2. Chỉ5filepublic,10packagekhác nguyênrecord.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.1.1.v2 — hoàn thiện viết lại và UI native",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Dùng source runtime mới src/BoardSwipeV2.m + bundle preferences/BoardSwipeSettings.m; Settings kế thừa PSViewController, tự quản UITableView, UISwitch/UISegmentedControl target-action biên dịch thật; không PSListController/Root.plist cũ/selector inject vàoSettings. Runtime khônghookSettings, khônglinkUIKit; giữđóng/đổi bànphím, count1–3/1,2s, haptic, prediction, domain/keycũ.\n- UI tiếngViệt, nhómhướngvuốtriêng, chữDynamicType/multiline/rowheighttheochữ, count44pt/row≥64pt, màuaccentlight#166534/dark#86EFAC, nền/labelsemantic. CóÁpdụng báo lưu và Respringxácnhận. Lưuthấtbại báo lỗi/khôi phụclựachọn; sửa reattach khi UIKittháorecognizer. Design notes/creditui-ux-pro-max+unslop: evidence/boardswipe-1.1.0/design-direction.md.\n- Build-Werror cảRuntime+Settings arm64/arm64e, chữkýtừngtrang, counterproduction ASanUBSan1/2/3+duplicate/timeout, archive/permissions, otoolmethodmetadata xácnhận mọi actioncountChanged/switchChanged/saveTapped tồn tại đúngclass/signaturecả2slice PASS. Không cósimulator/iPhone nên chưa nativeUI/runtimetest; không báo hếtcrash.\n- Đã tải4metadata+DEBlive, byte/hash/gzip/bz2khớp100% (evidence/boardswipe-1.1.1/live-verification.json). Tăng1.1.1 vìrepođãcó1.1.0. Commitfc112de1353050474bce68945ccf77c88b872b23; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb:40344byte SHA256369ed66cb842b51ad8e3632ae7e5d27d4f8049b402739945792548d287cba354. Chỉ5filepublic(4metadata+DEB),10góikhácnguyênrecord. Backupdraft E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-rewrite-draft-preserved-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.1.",
           "useSpacing": true
         },
         {
