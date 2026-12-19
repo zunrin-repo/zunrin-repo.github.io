@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.6.1",
+          "title": "A-ZunrinAIO 1.6.2",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.6.1"
+          "text": "1.6.2"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,7 +49,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.1)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.6.2)",
           "useMargins": true
         },
         {
@@ -197,13 +197,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.1 (`com.zunrin.aio`)",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.2 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fix WeatherLS hiện lại số nhiệt độ trên dòng Địa chỉ khi tắt/mở màn hình (`src/SpamGuard.m`)**: `WeatherLS.dylib` gốc dùng `setAttributedText:` trên `cityTempLabel`/`descLabel`, nên bổ sung override `setAttributedText:` vào `ZAWLCityLabel` và `ZAWLDescLabel` cùng regex bắt đủ mọi dấu ngăn cách (`, · • - –`).",
+          "markdown": "- **Wifi-3G (`src/SpamGuard.m`)**: Tăng cooldown miễn nhiễm quét sau khi Switch thành công từ `15s` lên `60s`; nâng ngưỡng sóng khỏe (`isStrongHealthy`) từ `-65 dBm` lên `-72 dBm` (ngủ yên hoàn toàn, không gọi `wdScan` gây nghẽn/rớt gói khi đang ở mạng khỏe như `Duy_plus`), hạ ngưỡng bắt đầu quét yếu xuống `-76 dBm` (urgent `-82 dBm`), tăng backoff `KEEP` lên `30s/60s` và chu kỳ timer lên `6s`.\n- **WeatherLS (`src/SpamGuard.m`)**: Thêm công tắc `Làm tối nền màn hình khóa (Chế độ tối)` (`zaDarkModeDimWallpaper`, mặc định `OFF`) trong `ZAWeatherLSPrefsController` để tự phủ lớp tối dịu (`black 0.42`) phía sau toàn bộ widget/nội dung màn hình khóa khi iOS đang bật Dark Mode.",
           "useSpacing": true
         },
         {
@@ -211,13 +211,13 @@
         },
         {
           "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.0 (`com.zunrin.aio`)",
+          "title": "2026-12-19 — A-ZunrinAIO 1.6.1 (`com.zunrin.aio`)",
           "useMargins": true,
           "useBoldText": true
         },
         {
           "class": "DepictionMarkdownView",
-          "markdown": "- **Fix WeatherLS nháy chữ & `...` khi cập nhật thời tiết (`src/SpamGuard.m`)**:\n- Gắn subclass runtime `ZAWLCityLabel` / `ZAWLDescLabel` cho `cityTempLabel` và `descLabel` để tách `°C` sang `descLabel` và khóa `NSLineBreakByClipping` ngay thời điểm `setText:` (trước khi vẽ lên màn hình), kèm `performWithoutAnimation:` trong `ZAWeatherLSLayoutHook`, triệt tiêu hoàn toàn hiện tượng nháy chữ và dấu `...`.",
+          "markdown": "- **Fix WeatherLS hiện lại số nhiệt độ trên dòng Địa chỉ khi tắt/mở màn hình (`src/SpamGuard.m`)**: `WeatherLS.dylib` gốc dùng `setAttributedText:` trên `cityTempLabel`/`descLabel`, nên bổ sung override `setAttributedText:` vào `ZAWLCityLabel` và `ZAWLDescLabel` cùng regex bắt đủ mọi dấu ngăn cách (`, · • - –`).",
           "useSpacing": true
         },
         {
