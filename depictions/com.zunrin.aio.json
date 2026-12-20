@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.7",
+          "title": "A-ZunrinAIO 1.7.8",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.7"
+          "text": "1.7.8"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.7)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.8)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.8",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn SafeMode `EXC_BAD_ACCESS 0x1` (`src/SpamGuard.m`)**: Sửa kiểu tham số block hook `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` từ `id` sang `BOOL` (tránh ARC gọi `objc_retain((id)0x1)` khi `WeatherLS` mở `WALockscreenWidgetViewController`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Backup gói `1.6.6` thành `com.zunrin.aio.backup_1.6.6_iphoneos-arm64.deb` trên `0-Zunrin Repo`.\n- **Fix lỗi tự từ chối cuộc gọi Zalo & màn hình đen app Điện thoại `com.apple.mobilephone` (`SpamGuard.m`)**:\n- Gỡ bỏ `SGInstallCallAudioSessionGuard()` khỏi `callservicesd` (chỉ chạy ở `InCallService`) và thay thế kiểm tra `TUCallCenter.sharedInstance` bên trong `AVAudioSession setActive:` bằng cờ lock-free `gZAActiveSpamBlockUntil` (tránh deadlock `callservicesd` khiến CallKit hủy cuộc gọi Zalo trong tích tắc `0.x` giây và khiến `MobilePhone` kẹt XPC màn hình đen).\n- Bảo vệ tuyệt đối cuộc gọi VoIP (`SGCallIsVoIP`) trong `SGStatusChanged`, `SGNotifyStatusChanged`, `SGCheckCall`; gỡ bỏ nhánh thừa gọi `SGRejectCallNow` không qua kiểm tra khớp spam.\n- Không hook lặp lại `SGInstallHooks()` ở `DidBecomeActive` / `WillEnterForeground` và không hook `TUCall suppress` trong `MobilePhone`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.6",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Wifi-3G (`SpamGuard.m`)**:\n- Bỏ `sbBars >= 3` khỏi `isStrongHealthy` (tránh repeater `Duy_plus` hiện 3 vạch làm ngưng quét hoàn toàn không chịu đổi sang `Duy 5G` mạnh hơn ở gần); chỉ ngủ tuyệt đối khi `curRSSI >= -60 dBm`, và ở khoảng `-61 .. -72 dBm` quét cực nhẹ (`SCAN_TYPE: @0`, `dwell 8ms`) mỗi `18s` để bắt mạng mạnh hơn mà không nghẽn mạng.\n- Hạ `minCandRSSI` xuống `-82 dBm` khi sóng yếu `<= -78 dBm`; bỏ qua `sZADeprioritizedSSIDs` nếu ứng viên mạnh hơn `>= +8 dBm`; ghi thêm danh sách Wi-Fi đã lưu thấy được & `curTx Mbps` vào log.\n- **Log Quét Wi-Fi Realtime (`ZAWifiLogViewController` trong `SpamGuard.m`)**:\n- Thêm timer `1.5s` tự reload khi nội dung log thay đổi trong lúc mở trang Log.",
           "useSpacing": true
         },
         {
