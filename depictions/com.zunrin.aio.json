@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.9",
+          "title": "A-ZunrinAIO 1.7.10",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.9"
+          "text": "1.7.10"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.9)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.10)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.10",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix khẩn stack overflow SafeMode (`src/SpamGuard.m`)**: Thêm `gNauiHooked` và re-entrancy guard `inNaui` cho hook `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` để chặn hoàn toàn vòng lặp đệ quy vô hạn khi `SGInstallHooks` chạy lại.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Gộp chung `File gốc` vào `Phân tích++` & nâng cấp đọc stackshot `bug_type 288` (`SpamGuard.m`)**:\n- Gộp `File gốc` vào `Phân tích++` (3 tab: `Phân tích++`, `Pin & Hao`, `Soi Tweak`), giữ nguyên hiển thị & sắp xếp theo `Phân tích++`; khi mở chi tiết sẽ hiển thị cả tóm tắt `Phân tích++` lẫn toàn bộ `=== NỘI DUNG FILE GỐC (.ips) ===` (tăng giới hạn đọc lên `2 MB` để không cắt mất phần cuối).\n- Bổ sung giải mã `bug_type: \"288\"` (`stacks+MobilePhone`, `Watchdog 0x8badf00d`) từ `processByPid` + `binaryImages` để trích xuất đúng stacktrace thread chính & nghi phạm Tweak.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.8",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Gỡ tiêm khỏi `callservicesd` (`resources/SpamGuard.plist`, `src/SpamGuard.m`)**:\n- Xóa `callservicesd` / `com.apple.callservicesd` khỏi `SpamGuard.plist` (`ZAIO_ZunrinCore.plist`) và `return` ngay đầu `SGInitialize` nếu gặp `callservicesd`, giải phóng hoàn toàn daemon `callservicesd` (khắc phục nguyên nhân `callservicesd` không chạy làm `MobilePhone` đen màn hình, `Cài đặt -> Điện thoại` bị đơ `stacks+Preferences`, và Zalo CallKit tự ngắt cuộc gọi).\n- Bỏ hook `UIKeyboardDockView` / `UISystemKeyboardDockController` trong `MobilePhone`.",
           "useSpacing": true
         },
         {
