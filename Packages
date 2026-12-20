@@ -288,8 +288,8 @@ MD5sum: 1568ec854fc2c72cf1e8c6d185301d8e
 SHA256: 405fc0bcd3842727d1c361ba95a3cf55d022c5a07cb309abb0fb5ecba1331772
 
 Package: com.zunrin.snowboard.v2
-Name: SnowBoard V2 (Ổn định 1.5.37 + Fonts 1.1.0 - Tối ưu tốc độ)
-Version: 2.0.5.v5-legacy
+Name: SnowBoard V2 (Ổn định 1.5.37 + Fonts 1.1.0 - Fix Widget)
+Version: 2.0.5.v6-legacy
 Architecture: iphoneos-arm64
 Depends: ellekit | mobilesubstrate, preferenceloader, firmware (>= 15.0)
 Conflicts: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
@@ -299,11 +299,11 @@ Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1
 Maintainer: Zunrin
 Author: SparkDev (packaged & optimized by Zunrin)
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
-Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v5-legacy_iphoneos-arm64.deb
-Size: 1964388
-MD5sum: 467ca1bf7f0c170489166890c1c40efa
-SHA256: 95f2da4c0042143eebf7ecdd18c56e577dfa5b963c774784a9dabb5515388c55
+Icon: https://zunrin-repo.github.io/icon.png
+Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
+Size: 1963864
+MD5sum: f2c82154dd31ebe2d75a22483caa0074
+SHA256: f6167da192e38ec8802c74ae72e23d929f8859016e73c98a1c23a015d3a7df55
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
@@ -324,22 +324,24 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.122
+Version: 1.2.101
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.122_iphoneos-arm64.deb
-Size: 664192
-MD5sum: 7260529d9ce9eb4c19eda83ecc55eb91
-SHA256: 75f79c3d213b21b385907775278f25f103dbb2438b1237dbbb60016c18b69cfd
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
+Size: 544232
+MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
+SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.132
+Version: 1.2.103
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -349,10 +351,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.132_iphoneos-arm64.deb
-Size: 566416
-MD5sum: 087bd2144bfe114e20d1be87294f547a
-SHA256: 94d687b040a470daf43ac172daa1a91053d0b9a2e7afc1feaa9177ac4296920d
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
+Size: 545736
+MD5sum: 02473bfc8e3796ca561581d7e609822a
+SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
