@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.5",
+          "title": "A-ZunrinAIO 1.7.6",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.5"
+          "text": "1.7.6"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.5)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.6)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.6",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **SpamGuard (`src/SpamGuard.m`, `resources/SpamGuardModule.plist`)**:\n- Thêm `SGReadableCallAppName` chuẩn hóa tên app (`Zalo`, `Messenger`, `WhatsApp`, `Telegram`, `Điện thoại`) cho toàn bộ log `VOIP_*`, `CALL_*`, `REJECT` và `CX_CALL`.\n- Chặn lặp `SGRejectCallNow` trên cuộc gọi đã reject (`SGRejectedKey`), đồng thời trong `SGCXCallObserverDelegate` kích hoạt ngay `SGCheckCall` (spam GSM) và `ZAWakeDisplayForCallIfNeeded` (cuộc gọi VoIP như Zalo) ngay khi CallKit báo cuộc gọi đến.\n- Sửa giao diện: đổi `\"Hiện Spam trong Gần đây\"` → `\"Hiện Spam trong gần đây\"`, chuyển `\"Lịch sử chặn & xóa\"` lên ngay bên dưới dạng `PSLinkCell` (`detail: SGHistoryLogController`, cùng font/màu với mục `Cuộc gọi`, hết chữ xanh dương).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Backup gói `1.6.4` thành `com.zunrin.aio.backup_1.6.4_iphoneos-arm64.deb` trên `0-Zunrin Repo`.\n- **Wifi-3G (`SpamGuard.m`)**:\n- Tuyệt đối không quét nền khi Wi-Fi đang full vạch (`SBWiFiManager.signalStrengthBars >= 3` hoặc `curRSSI >= -70 dBm`), không dùng `curTx` khi máy idle để tránh hiểu nhầm thành sóng yếu.\n- Chuyển `wdScan` sang quét nhẹ (`SCAN_TYPE: @0`, `SCAN_DWELL_TIME: @10`) thay cho Active Scan `@1` gây nghẽn gói tin; rút nhịp timer về `2.5s`, quét ngay ở nhịp đầu khi `<= -75 dBm`, giảm cooldown sau switch còn `15s`, backoff `KEEP` còn `10s/20s`, ngưỡng đổi Wi-Fi mạnh hơn còn `+3 dBm`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-18 — BoardSwipe V2 1.1.4.v2 — bản chẩn đoán chuỗi vuốt lên",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Chủ nhân xác nhận đã cập nhật1.1.3, Respring/đóng mởMessenger: xuống2ẩnđược, lên1đổiđược, lên2khôngđổi. Vì đường đổi1lần đang hoạt động, chưa có bằng chứng để quy nguyên nhân nhận vuốt/đếm/reset/gửi lệnh của mode2.\n- Giữ thuật toán nhận/đếm và đường lệnh1.1.3; thêm diagnosticsEnabled mặc địnhOFF ở cuối Settings → Chẩn đoán → Hiện chẩn đoán khi vuốt. Overlay chỉhiện metadata: runtimeBS1.1.4, app/extension, PID/bundleID, configcount, bướcgesture, Lên1/2 hoặc2/2, resetkey gầnnhất, controller/API nhậnlệnh. Không đọc/ghi nội dung nhập; không lưu trace rađĩa hay gửi mạng.\n- Mục đích: lần quaytiếp phải phânbiệt mấtcountthứ2/reset/callbackcancel vớiđãgửiadvance/khôngcónơinhậnlệnh; không gọi1.1.4 làbảnfixđãxácnhận. Cần bậtchẩnđoán, mởlạiMessenger, quay2lầnvuốtlên đểlấybằngchứng thực tế.\n- Build-Werror2binaryarm64/arm64e, signaturetừngtrang, archive, compiledactions, counter/classifier/intentASanUBSan, staticdiagnosticflag/progresscheck PASS; chưa runtimeiPhone.\n- Pages built,4metadata+DEBlive khớp byte/hash (evidence/boardswipe-1.1.4/live-verification.json). Commit0592d3e5688e2d9f7ed019aaf25afa8b5d63a65d; DEB E:/VSCode-Python-Project/iOS-SpamGuard/repo/debs/com.zunrin.boardswipe.v2_1.1.4.v2_iphoneos-arm64.deb:43712byte SHA256b41d53b83f31d034568627d03e80a7cff65de579c2b73b9fc7af4fc195fd6b6d. Backup E:/VSCode-Python-Project/iOS-SpamGuard/backups/boardswipe-before-1.1.4-20261218; evidence E:/VSCode-Python-Project/iOS-SpamGuard/evidence/boardswipe-1.1.4. Giữ10packagekhác.",
           "useSpacing": true
         },
         {
