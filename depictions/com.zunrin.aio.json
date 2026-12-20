@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.23",
+          "title": "A-ZunrinAIO 1.7.24",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.23"
+          "text": "1.7.24"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,36 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.23)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.24)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.24",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **WeatherLS / Chống respring Jetsam (`src/SpamGuard.m`)**: Xác nhận từ log `ZunrinAIO_FullNgay_20122026_224647.txt` (`22:46:22`, `22:46:41`) SpringBoard bị Jetsam do `CADisplayLink` chạy vô hạn không pause. Đã bọc `@autoreleasepool`, tự pause `zaWLLink` khi đứng yên (`zaWLIdleTicks >= 18`), và hook an toàn `UIScrollView._notifyDidScroll` để WeatherLS bám trực tiếp cùng frame cuộn (0 delay, 0 CPU khi đứng yên).\n- **ZMSen ↔ Senri (`src/SpamGuard.m`)**: `ZACacheMessengerSnippetFromBulletin` bắn ngay Darwin notify `com.zunrin.aio.flow.scanunread` sau khi ghi `com.zunrin.aio.senri_snippets.plist`; thêm `ZAMsgSyncSenriIfChanged()` kiểm tra `stat()` (`mtime`/`size`) khi app mở lại/active để đồng bộ tức thì mà không tốn CPU nền.",
+          "useSpacing": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.23",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen (`src/SpamGuard.m`)**: Đổi nút thành \"Làm mới & đối chiếu Senri ngay\" (0 tốn CPU nền).\n- **WeatherLS (`src/SpamGuard.m`)**: Gỡ implicit animation & khóa `CAFrameRateRange` theo `maximumFramesPerSecond`.\n- **SpamGuard & VoIP (`src/SpamGuard.m`)**: Nâng timeout chống lọt lên `4.5s` ở cả `SGNotifyStatusChanged` & `SGStatusChanged`, đánh thức màn hình VoIP trước chuông.\n- **Notifications (`src/SpamGuard.m`)**: Chuyển log `ZARecordNotifEvent` sang background queue & cache đường dẫn container Messenger.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -190,34 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix dứt điểm lỗi Sileo đứng ở `Configuring` (`src/ZASBFontGuard.m`, `resources/ZASBFontGuard.plist`, `scripts/build_aio.py`)**:\n- Bỏ gọi `dlopen(\"/var/jb/usr/lib/libsubstrate.dylib\", RTLD_NOW)` bên trong constructor `ZASBFontGuardInit` (tránh giữ dyld loader lock khi `dpkg`/`postinst` chạy) và chỉ cài hook khi `AAAASnowBoardFontsSB.dylib` thực sự đã nạp.\n- Gỡ `com.zunrin.aio.app`, `com.zunrin.aiolog`, `ZunrinAIO`, `ZAIOLog` khỏi `ZASBFontGuard.plist`.\n- Đóng toàn bộ fd phụ (`exec 3>&- 4>&- 5>&- 6>&- 7>&- 8>&- 9>&-`) trong các subshell nền của `DEBIAN/postinst` và đưa `zunrin-helper --apply-crash-shield`, `ZunrinAIO --update-swipedual-plist`, `uicache`, `killall` vào chạy nền để `dpkg --configure` thoát ngay.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.12",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZSileo / Tự bắt & đặt tên `.deb` gốc (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- `ZASileoURLSessionDLReq` / `ZASileoURLSessionDLURL`: Tự động tải bản sao file `.deb` gốc trực tiếp vào `/var/mobile/Documents/GhostDebSave/` mỗi khi Sileo tải (Cài đặt / Cài đặt lại / Nâng cấp), có chống trùng lặp 30s và banner báo tên file.\n- Tự động đặt tên chuẩn `<Tên_Tweak>__<Package>_<Version>_<Arch>.deb` dựa trên `Name:` trong `/var/jb/var/lib/dpkg/status` hoặc nhãn đã lọc sạch rác (`Sileo`, `Get`, `Modify`, version thuần số...) từ `ZASileoDisplayName`.\n- Thêm nút **`Cài đặt lại & Tải .deb gốc`** ngay trong alert `Đã trích xuất file DEB` / `Chưa trích xuất được file DEB` để mở gói và kích hoạt tự động bắt file gốc.\n- Thêm công tắc **`Tự bắt & đặt tên .deb khi tải/cài lại`** (`DebAutoCaptureOnDownload`, mặc định BẬT) trong `ZSileo`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.11",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Chặn crash & xung đột CoreText của SnowBoard Fonts 2.0.5 (`src/ZASBFontGuard.m`, `resources/ZASBFontGuard.plist`, `scripts/build.sh`, `scripts/build_aio.py`)**: Thêm `ZAIO_SBFontGuard.dylib` (thuần C, `pthread_mutex_t` đệ quy) để tuần tự hóa `CTFontDescriptorCopyAttribute` và `CTFontManagerCreateFontDescriptorsFromURL`, ngăn lỗi `SIGBUS` tại `CGFontNameTableRelease / _CFRelease` khi `AAAASnowBoardFontsSB.dylib` gọi CoreText song song bằng `dispatch_group_async`. Không sửa nhị phân đã ký của SnowBoard.",
           "useSpacing": true
         },
         {
