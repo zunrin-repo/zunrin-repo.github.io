@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.13",
+          "title": "A-ZunrinAIO 1.7.14",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.13"
+          "text": "1.7.14"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.13)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.14)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.14",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Gỡ hoàn toàn `ZAIO_SBFontGuard.dylib` (`scripts/build.sh`, `scripts/build_aio.py`, `DEBIAN/postinst`)**: Loại bỏ dylib khóa mutex CoreText gây treo mở app `0x8badf00d` (20s trên `ZunrinAIO`/`Sileo`) và kẹt màn hình Respring (`respring_stuck`) trong log `ZunrinAIO_FullNgay_20122026_132700.txt`. Xóa sạch file cũ khi nâng cấp.\n- **Cập nhật thông báo làm mới cho SnowBoard 2.0.5 (`app/helper.m`)**: Bắn thêm `com.spark.snowboard.refresh` và `com.spark.snowboard.refreshNow` đúng với `AAAASnowBoardFontsSB.dylib 2.0.5`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Notification Center (`SpamGuard.m`)**: Nâng `ZANCCoalescingSizeThatFits` từ `4.0pt` lên `24.0pt` và `ZANCSectionHeaderSizeThatFits`/`Intrinsic`/`SetFrame` từ `8.0pt` lên `24.0pt` để vùng bấm khoảng trống thu gọn nhóm thông báo đủ rộng.\n- **ZMSen Ghi chú (`SpamGuard.m`)**: Nới kích thước quét avatar (`24..110pt`) và ưu tiên ảnh bo tròn (`cornerRadius`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.7.2",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZMSen Ghi chú (`SpamGuard.m`)**:\n- Thêm avatar tròn người đăng & trích xuất tên từ `UILabel`/`CATextLayer` vào `ZANoteViewerViewController`.\n- Sửa nút `Mở đoạn chat` (gán `openChatBlock` cho cả `ZAMsgTryOpenNoteFromTouch` & `ZAMsgCollectionDidSelect`, thêm `gZABypassNoteTapUntil`) để bấm là mở thẳng đoạn chat.\n- **Notification Center & WeatherLS (`SpamGuard.m`)**:\n- Giữ `hidden = NO`, `userInteractionEnabled = YES`, `alpha = 0.015` và chiều cao `24pt` cho `NCToggleControl`/`NCNotificationListCoalescingControlsView` để bấm vào khoảng trống vẫn thu gọn lại được nhóm thông báo.\n- Ngưng relayout `WeatherLS` khi đang fade/animation (`animationKeys.count > 0` hoặc `alpha < 0.08`) để hết chớp tắt khi kéo thông báo lên xuống.\n- **Quay màn hình khi khóa máy (`SpamGuard.m`)**:\n- Giữ tiếp tục quay màn hình khi lỡ bấm nút khóa màn hình (`gZALockScreenJustTriggeredUntil` trong `SBBacklightController` + chặn `RPScreenRecorder stopSystemRecording*` lúc khóa máy).",
           "useSpacing": true
         },
         {
