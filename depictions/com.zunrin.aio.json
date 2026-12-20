@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.20",
+          "title": "A-ZunrinAIO 1.7.21",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.20"
+          "text": "1.7.21"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.20)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.21)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.21",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Đồng bộ màu nút lịch sử SpamGuard.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix khẩn stack overflow SafeMode (`src/SpamGuard.m`)**: Thêm `gNauiHooked` và re-entrancy guard `inNaui` cho hook `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` để chặn hoàn toàn vòng lặp đệ quy vô hạn khi `SGInstallHooks` chạy lại.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.9",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix lỗi Sileo đứng ở `Configuring` (`scripts/build_aio.py` → `DEBIAN/postinst`)**: Đóng toàn bộ stdin/stdout/stderr (`</dev/null >/dev/null 2>&1 &`) cho cả subshell `uicache` của `ZunrinAIO.app` lẫn `BVNRecorder.app`, để `dpkg` / Sileo không bị treo chờ pipe fd.",
           "useSpacing": true
         },
         {
