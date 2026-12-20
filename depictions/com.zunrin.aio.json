@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.16",
+          "title": "A-ZunrinAIO 1.7.17",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.16"
+          "text": "1.7.17"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.16)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.17)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.17",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- WeatherLS theo chuyển động dọc của Bubble Apps khi cuộn thông báo, không cộng hai lần phần chuyển động chung.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **SpamGuard (`src/SpamGuard.m`, `resources/SpamGuardModule.plist`)**:\n- Thêm `SGReadableCallAppName` chuẩn hóa tên app (`Zalo`, `Messenger`, `WhatsApp`, `Telegram`, `Điện thoại`) cho toàn bộ log `VOIP_*`, `CALL_*`, `REJECT` và `CX_CALL`.\n- Chặn lặp `SGRejectCallNow` trên cuộc gọi đã reject (`SGRejectedKey`), đồng thời trong `SGCXCallObserverDelegate` kích hoạt ngay `SGCheckCall` (spam GSM) và `ZAWakeDisplayForCallIfNeeded` (cuộc gọi VoIP như Zalo) ngay khi CallKit báo cuộc gọi đến.\n- Sửa giao diện: đổi `\"Hiện Spam trong Gần đây\"` → `\"Hiện Spam trong gần đây\"`, chuyển `\"Lịch sử chặn & xóa\"` lên ngay bên dưới dạng `PSLinkCell` (`detail: SGHistoryLogController`, cùng font/màu với mục `Cuộc gọi`, hết chữ xanh dương).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.5",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **SwipeLeftRight (`src/ZASwipeDual.m`)**:\n- Hook `UINavigationController popViewControllerAnimated:` cập nhật `gZASDLastPopTs` dùng chung cho cả pop gốc iOS, pop tùy biến của app và pop do `ZASwipeDual` kích hoạt.\n- Nâng cooldown chống back kép từ `0.35s` lên `0.75s`, kiểm tra `viewControllers.count > 1` trước khi pop, và không cho gesture trái→phải (`99701`) chạy đồng thời với `UIScreenEdgePanGestureRecognizer` gốc.",
           "useSpacing": true
         },
         {
