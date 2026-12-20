@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.18",
+          "title": "A-ZunrinAIO 1.7.19",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.18"
+          "text": "1.7.19"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.18)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.19)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.19",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- WeatherLS theo vị trí cuộn hiện tại, bỏ dựng lại bố cục theo từng 2pt và giữ nhịp màn hình.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix khẩn SafeMode `EXC_BAD_ACCESS 0x1` (`src/SpamGuard.m`)**: Sửa kiểu tham số block hook `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` từ `id` sang `BOOL` (tránh ARC gọi `objc_retain((id)0x1)` khi `WeatherLS` mở `WALockscreenWidgetViewController`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.7",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix SafeMode khi kéo Notification Center (`src/SpamGuard.m`)**: Bọc `@try/@catch` quanh `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` trong `SpringBoard` để chặn triệt để ngoại lệ `NSLayoutConstraint` khi `WeatherLS` khởi tạo `WALockscreenWidgetViewController` sau khi cập nhật SnowBoard.\n- **Fix `replayd` crash loop mỗi 10 giây (`src/ZAKeepRecord.m`)**: Thay `NSProcessInfo.processInfo.processName isEqualToString:` (gây `EXC_BAD_ACCESS` / PAC failure trong constructor `arm64e`) bằng `getprogname()` + `strcmp()` thuần C.",
           "useSpacing": true
         },
         {
