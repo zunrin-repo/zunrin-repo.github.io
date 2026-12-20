@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.12",
+          "title": "A-ZunrinAIO 1.7.13",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.12"
+          "text": "1.7.13"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.12)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.13)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.13",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix dứt điểm lỗi Sileo đứng ở `Configuring` (`src/ZASBFontGuard.m`, `resources/ZASBFontGuard.plist`, `scripts/build_aio.py`)**:\n- Bỏ gọi `dlopen(\"/var/jb/usr/lib/libsubstrate.dylib\", RTLD_NOW)` bên trong constructor `ZASBFontGuardInit` (tránh giữ dyld loader lock khi `dpkg`/`postinst` chạy) và chỉ cài hook khi `AAAASnowBoardFontsSB.dylib` thực sự đã nạp.\n- Gỡ `com.zunrin.aio.app`, `com.zunrin.aiolog`, `ZunrinAIO`, `ZAIOLog` khỏi `ZASBFontGuard.plist`.\n- Đóng toàn bộ fd phụ (`exec 3>&- 4>&- 5>&- 6>&- 7>&- 8>&- 9>&-`) trong các subshell nền của `DEBIAN/postinst` và đưa `zunrin-helper --apply-crash-shield`, `ZunrinAIO --update-swipedual-plist`, `uicache`, `killall` vào chạy nền để `dpkg --configure` thoát ngay.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZMSen Ghi chú (`SpamGuard.m`)**:\n- Thêm avatar tròn người đăng & trích xuất tên từ `UILabel`/`CATextLayer` vào `ZANoteViewerViewController`.\n- Sửa nút `Mở đoạn chat` (gán `openChatBlock` cho cả `ZAMsgTryOpenNoteFromTouch` & `ZAMsgCollectionDidSelect`, thêm `gZABypassNoteTapUntil`) để bấm là mở thẳng đoạn chat.\n- **Notification Center & WeatherLS (`SpamGuard.m`)**:\n- Giữ `hidden = NO`, `userInteractionEnabled = YES`, `alpha = 0.015` và chiều cao `24pt` cho `NCToggleControl`/`NCNotificationListCoalescingControlsView` để bấm vào khoảng trống vẫn thu gọn lại được nhóm thông báo.\n- Ngưng relayout `WeatherLS` khi đang fade/animation (`animationKeys.count > 0` hoặc `alpha < 0.08`) để hết chớp tắt khi kéo thông báo lên xuống.\n- **Quay màn hình khi khóa máy (`SpamGuard.m`)**:\n- Giữ tiếp tục quay màn hình khi lỡ bấm nút khóa màn hình (`gZALockScreenJustTriggeredUntil` trong `SBBacklightController` + chặn `RPScreenRecorder stopSystemRecording*` lúc khóa máy).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.7.1",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Khôi phục ZMSen (Messenger), Ghi chú Notes & X/Twitter (`src/SpamGuard.m`)**:\n- Sửa điều kiện lọc process đầu `SGInitialize`: cho phép `com.facebook.Messenger` và `com.atebits.Tweetie2` đi qua để gọi `SGInstallHooks()` -> `ZAMessengerInstallHooks` (`ZMSen`, `FlowFixNoteTap` đọc Ghi chú...) và `ZAXInstallHooks` hoạt động trở lại 100%.",
           "useSpacing": true
         },
         {
