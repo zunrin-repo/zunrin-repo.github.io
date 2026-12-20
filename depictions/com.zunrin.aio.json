@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.6",
+          "title": "A-ZunrinAIO 1.7.7",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.6"
+          "text": "1.7.7"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.6)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.7)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.7",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix SafeMode khi kéo Notification Center (`src/SpamGuard.m`)**: Bọc `@try/@catch` quanh `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` trong `SpringBoard` để chặn triệt để ngoại lệ `NSLayoutConstraint` khi `WeatherLS` khởi tạo `WALockscreenWidgetViewController` sau khi cập nhật SnowBoard.\n- **Fix `replayd` crash loop mỗi 10 giây (`src/ZAKeepRecord.m`)**: Thay `NSProcessInfo.processInfo.processName isEqualToString:` (gây `EXC_BAD_ACCESS` / PAC failure trong constructor `arm64e`) bằng `getprogname()` + `strcmp()` thuần C.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Wifi-3G (`SpamGuard.m`)**:\n- Bỏ `sbBars >= 3` khỏi `isStrongHealthy` (tránh repeater `Duy_plus` hiện 3 vạch làm ngưng quét hoàn toàn không chịu đổi sang `Duy 5G` mạnh hơn ở gần); chỉ ngủ tuyệt đối khi `curRSSI >= -60 dBm`, và ở khoảng `-61 .. -72 dBm` quét cực nhẹ (`SCAN_TYPE: @0`, `dwell 8ms`) mỗi `18s` để bắt mạng mạnh hơn mà không nghẽn mạng.\n- Hạ `minCandRSSI` xuống `-82 dBm` khi sóng yếu `<= -78 dBm`; bỏ qua `sZADeprioritizedSSIDs` nếu ứng viên mạnh hơn `>= +8 dBm`; ghi thêm danh sách Wi-Fi đã lưu thấy được & `curTx Mbps` vào log.\n- **Log Quét Wi-Fi Realtime (`ZAWifiLogViewController` trong `SpamGuard.m`)**:\n- Thêm timer `1.5s` tự reload khi nội dung log thay đổi trong lúc mở trang Log.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.5",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Backup gói `1.6.4` thành `com.zunrin.aio.backup_1.6.4_iphoneos-arm64.deb` trên `0-Zunrin Repo`.\n- **Wifi-3G (`SpamGuard.m`)**:\n- Tuyệt đối không quét nền khi Wi-Fi đang full vạch (`SBWiFiManager.signalStrengthBars >= 3` hoặc `curRSSI >= -70 dBm`), không dùng `curTx` khi máy idle để tránh hiểu nhầm thành sóng yếu.\n- Chuyển `wdScan` sang quét nhẹ (`SCAN_TYPE: @0`, `SCAN_DWELL_TIME: @10`) thay cho Active Scan `@1` gây nghẽn gói tin; rút nhịp timer về `2.5s`, quét ngay ở nhịp đầu khi `<= -75 dBm`, giảm cooldown sau switch còn `15s`, backoff `KEEP` còn `10s/20s`, ngưỡng đổi Wi-Fi mạnh hơn còn `+3 dBm`.",
           "useSpacing": true
         },
         {
