@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.19",
+          "title": "A-ZunrinAIO 1.7.20",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.19"
+          "text": "1.7.20"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.19)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.20)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.20",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- Mở lịch sử SpamGuard bằng nút trực tiếp, kiểm tra dữ liệu cũ. WeatherLS giảm giật khi đổi hướng cuộn.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix lỗi Sileo đứng ở `Configuring` (`scripts/build_aio.py` → `DEBIAN/postinst`)**: Đóng toàn bộ stdin/stdout/stderr (`</dev/null >/dev/null 2>&1 &`) cho cả subshell `uicache` của `ZunrinAIO.app` lẫn `BVNRecorder.app`, để `dpkg` / Sileo không bị treo chờ pipe fd.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.8",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix khẩn SafeMode `EXC_BAD_ACCESS 0x1` (`src/SpamGuard.m`)**: Sửa kiểu tham số block hook `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` từ `id` sang `BOOL` (tránh ARC gọi `objc_retain((id)0x1)` khi `WeatherLS` mở `WALockscreenWidgetViewController`).",
           "useSpacing": true
         },
         {
