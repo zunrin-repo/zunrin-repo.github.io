@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.24",
+          "title": "A-ZunrinAIO 1.7.25",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.24"
+          "text": "1.7.25"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.24)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.25)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.25",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- ZMSen gọi trực tiếp thao tác đối chiếu Senri dùng chung với Flow.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Gỡ hoàn toàn `ZAIO_SBFontGuard.dylib` (`scripts/build.sh`, `scripts/build_aio.py`, `DEBIAN/postinst`)**: Loại bỏ dylib khóa mutex CoreText gây treo mở app `0x8badf00d` (20s trên `ZunrinAIO`/`Sileo`) và kẹt màn hình Respring (`respring_stuck`) trong log `ZunrinAIO_FullNgay_20122026_132700.txt`. Xóa sạch file cũ khi nâng cấp.\n- **Cập nhật thông báo làm mới cho SnowBoard 2.0.5 (`app/helper.m`)**: Bắn thêm `com.spark.snowboard.refresh` và `com.spark.snowboard.refreshNow` đúng với `AAAASnowBoardFontsSB.dylib 2.0.5`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.13",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Fix dứt điểm lỗi Sileo đứng ở `Configuring` (`src/ZASBFontGuard.m`, `resources/ZASBFontGuard.plist`, `scripts/build_aio.py`)**:\n- Bỏ gọi `dlopen(\"/var/jb/usr/lib/libsubstrate.dylib\", RTLD_NOW)` bên trong constructor `ZASBFontGuardInit` (tránh giữ dyld loader lock khi `dpkg`/`postinst` chạy) và chỉ cài hook khi `AAAASnowBoardFontsSB.dylib` thực sự đã nạp.\n- Gỡ `com.zunrin.aio.app`, `com.zunrin.aiolog`, `ZunrinAIO`, `ZAIOLog` khỏi `ZASBFontGuard.plist`.\n- Đóng toàn bộ fd phụ (`exec 3>&- 4>&- 5>&- 6>&- 7>&- 8>&- 9>&-`) trong các subshell nền của `DEBIAN/postinst` và đưa `zunrin-helper --apply-crash-shield`, `ZunrinAIO --update-swipedual-plist`, `uicache`, `killall` vào chạy nền để `dpkg --configure` thoát ngay.",
           "useSpacing": true
         },
         {
