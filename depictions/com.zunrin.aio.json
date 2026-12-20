@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.14",
+          "title": "A-ZunrinAIO 1.7.15",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.14"
+          "text": "1.7.15"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.14)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.15)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.15",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZSileo / Sửa triệt để đặt tên `.deb` khi URL là `iphoneos-arm64.deb` (`src/SpamGuard.m`)**:\n- Đọc thêm header `Content-Disposition` (`filename=`), `response.suggestedFilename`, query param (`?package=`, `?pkg=`, `?id=`, `?bundle=`), đường dẫn reverse-DNS và tiêu đề màn hình gói Sileo đang mở.\n- Đối chiếu chuẩn với `/var/jb/var/lib/dpkg/status` để luôn xuất đúng `<Tên_Tweak>__<Package>_<Version>_<Arch>.deb` thay vì `iphoneos-arm64.deb`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZMSen Ghi chú (`src/SpamGuard.m`)**:\n- Sửa `ZAMsgTryOpenNoteFromTouch` nới rộng `searchRoot` lên `UICollectionViewCell` (hoặc view cha bao trọn cả bong bóng ghi chú + avatar + tên tác giả, tối đa `150x205pt`) thay vì dừng sớm ở bong bóng ghi chú con.\n- Quét `ZAMsgCollectNoteLabels`, `ZAMsgFindNoteAuthorInCell` (bổ sung fallback `accessibilityLabel`) và `ZAMsgFindNoteAvatarInCell` trên `searchRoot`.\n- Bổ sung fallback trong `openChatBlock`: nếu không có `cv`/`ip`, tự tìm `UIControl` vùng avatar phía dưới `searchRoot` và gửi `UIControlEventTouchUpInside` để mở đoạn chat.\n- **Giữ quay màn hình khi bấm khóa máy (`src/ZAKeepRecord.m`, `resources/ZAKeepRecord.plist`, `scripts/build.sh`, `scripts/build_aio.py`)**:\n- Thêm dylib nhẹ `ZAIO_KeepRecord.dylib` tiêm trực tiếp vào daemon `replayd` (kết hợp `libnotify` hook `notify_register_dispatch`, `notify_register_check`, `notify_get_state` cho `com.apple.springboard.lockstate`) để `replayd` không dừng quay khi bấm khóa máy.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.7.3",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Notification Center (`SpamGuard.m`)**: Nâng `ZANCCoalescingSizeThatFits` từ `4.0pt` lên `24.0pt` và `ZANCSectionHeaderSizeThatFits`/`Intrinsic`/`SetFrame` từ `8.0pt` lên `24.0pt` để vùng bấm khoảng trống thu gọn nhóm thông báo đủ rộng.\n- **ZMSen Ghi chú (`SpamGuard.m`)**: Nới kích thước quét avatar (`24..110pt`) và ưu tiên ảnh bo tròn (`cornerRadius`).",
           "useSpacing": true
         },
         {

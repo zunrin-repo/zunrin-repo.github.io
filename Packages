@@ -33,7 +33,7 @@ SHA256: 0d98f229b43ceb4003fb30745d1ab8a34fee1060ee1b3989dd3a0098c9638401
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.7.14
+Version: 1.7.15
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
@@ -44,10 +44,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.7.14_iphoneos-arm64.deb
-Size: 16258316
-MD5sum: 4913e35a3d18a6da83dbaf46bdcb23cd
-SHA256: 1918df7815196aafe9392945045a8673d0b064b68fd5cb7ae7fefee1f07837c6
+Filename: ./debs/com.zunrin.aio_1.7.15_iphoneos-arm64.deb
+Size: 16276464
+MD5sum: edb78238ff5e826c6240bf769359074e
+SHA256: 3cad5f2acb75f37dd5ac5ba26927e816ccc75fa8ab7bdddb381580545b8f2727
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
@@ -288,22 +288,22 @@ MD5sum: 1568ec854fc2c72cf1e8c6d185301d8e
 SHA256: 405fc0bcd3842727d1c361ba95a3cf55d022c5a07cb309abb0fb5ecba1331772
 
 Package: com.zunrin.snowboard.v2
-Name: SnowBoard V2 (Trọn bộ 15 Extension)
-Version: 2.0.5.v2
+Name: SnowBoard V2 (Trọn bộ lõi + 15 Extension)
+Version: 2.0.5.v3
 Architecture: iphoneos-arm64
-Depends: com.spark.snowboard (>= 2.0.4), firmware (>= 15.0), ellekit | mobilesubstrate
-Conflicts: com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3
-Replaces: com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3
-Provides: com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3
-Description: Goi hop nhat toan bo 15 tien ich mo rong SnowBoard 2.0.5 (App, Fonts, Labels, UI, Dock, StatusBar, Sounds, ShareSheet, Settings Icons, Icon Blur/Effects/Masks, Page Dots, Presets, Resprings). Cai/go 1 lan dong bo tat ca, toi uu filter chong vien den widget, tat tiem am thanh toan cuc giam lag khoi dong TikTok/Sileo/ZAIO, va tu cap nhat cache font.
+Depends: ellekit | mobilesubstrate, preferenceloader, firmware (>= 15.0)
+Conflicts: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
+Replaces: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
+Provides: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
+Description: Goi hop nhat doc lap toan bo 16 goi SnowBoard 2.0.5 (Loi com.spark.snowboard + App + 14 Extension: Fonts, Labels, UI, Dock, StatusBar, Sounds, ShareSheet, Settings Icons, Icon Blur/Effects/Masks, Page Dots, Presets, Resprings). Cai/go 1 lan dong bo tat ca, toi uu filter chong vien den widget & Jetsam sharingd, giam lag khoi dong TikTok/Sileo/ZAIO, fix ket loa/mat am thanh.
 Maintainer: Zunrin
 Author: SparkDev (packaged & optimized by Zunrin)
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
-Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v2_iphoneos-arm64.deb
-Size: 632524
-MD5sum: 9a4548c6f329c47592e0fa0ed3ccc078
-SHA256: 943f69948f7e9431e6bfcc1b91f05414b733fe93b33bc95be0282c1372104ea3
+Icon: https://zunrin-repo.github.io/icon.png
+Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v3_iphoneos-arm64.deb
+Size: 2040660
+MD5sum: 90dfc11d071b65126f24ebd51a6ce557
+SHA256: e855cf6ba2ba2557d08aa3aba325cd8add2bf45dc9676396f76a245518276f79
 
 Package: com.zunrin.spamguard.backup
 Name: SpamGuard (Backup)
@@ -324,22 +324,24 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.122
+Version: 1.2.101
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.122_iphoneos-arm64.deb
-Size: 664192
-MD5sum: 7260529d9ce9eb4c19eda83ecc55eb91
-SHA256: 75f79c3d213b21b385907775278f25f103dbb2438b1237dbbb60016c18b69cfd
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
+Size: 544232
+MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
+SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.127
+Version: 1.2.103
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -349,10 +351,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.127_iphoneos-arm64.deb
-Size: 563656
-MD5sum: 2b9b047060bfbf75d1fe56c18db8501f
-SHA256: ac485b38331d566ec6fde5f0cf51a2d74b2531c75391a93006dc51eeb5a0964b
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
+Size: 545736
+MD5sum: 02473bfc8e3796ca561581d7e609822a
+SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
