@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.8",
+          "title": "A-ZunrinAIO 1.7.9",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.8"
+          "text": "1.7.9"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.8)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.9)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.9",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Fix lỗi Sileo đứng ở `Configuring` (`scripts/build_aio.py` → `DEBIAN/postinst`)**: Đóng toàn bộ stdin/stdout/stderr (`</dev/null >/dev/null 2>&1 &`) cho cả subshell `uicache` của `ZunrinAIO.app` lẫn `BVNRecorder.app`, để `dpkg` / Sileo không bị treo chờ pipe fd.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Gỡ tiêm khỏi `callservicesd` (`resources/SpamGuard.plist`, `src/SpamGuard.m`)**:\n- Xóa `callservicesd` / `com.apple.callservicesd` khỏi `SpamGuard.plist` (`ZAIO_ZunrinCore.plist`) và `return` ngay đầu `SGInitialize` nếu gặp `callservicesd`, giải phóng hoàn toàn daemon `callservicesd` (khắc phục nguyên nhân `callservicesd` không chạy làm `MobilePhone` đen màn hình, `Cài đặt -> Điện thoại` bị đơ `stacks+Preferences`, và Zalo CallKit tự ngắt cuộc gọi).\n- Bỏ hook `UIKeyboardDockView` / `UISystemKeyboardDockController` trong `MobilePhone`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.7",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Backup gói `1.6.6` thành `com.zunrin.aio.backup_1.6.6_iphoneos-arm64.deb` trên `0-Zunrin Repo`.\n- **Fix lỗi tự từ chối cuộc gọi Zalo & màn hình đen app Điện thoại `com.apple.mobilephone` (`SpamGuard.m`)**:\n- Gỡ bỏ `SGInstallCallAudioSessionGuard()` khỏi `callservicesd` (chỉ chạy ở `InCallService`) và thay thế kiểm tra `TUCallCenter.sharedInstance` bên trong `AVAudioSession setActive:` bằng cờ lock-free `gZAActiveSpamBlockUntil` (tránh deadlock `callservicesd` khiến CallKit hủy cuộc gọi Zalo trong tích tắc `0.x` giây và khiến `MobilePhone` kẹt XPC màn hình đen).\n- Bảo vệ tuyệt đối cuộc gọi VoIP (`SGCallIsVoIP`) trong `SGStatusChanged`, `SGNotifyStatusChanged`, `SGCheckCall`; gỡ bỏ nhánh thừa gọi `SGRejectCallNow` không qua kiểm tra khớp spam.\n- Không hook lặp lại `SGInstallHooks()` ở `DidBecomeActive` / `WillEnterForeground` và không hook `TUCall suppress` trong `MobilePhone`.",
           "useSpacing": true
         },
         {
