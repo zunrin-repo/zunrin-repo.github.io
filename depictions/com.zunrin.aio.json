@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.17",
+          "title": "A-ZunrinAIO 1.7.18",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.17"
+          "text": "1.7.18"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.17)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.18)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.18",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- WeatherLS bám theo hàng biểu tượng Bubble Apps trong khi kéo và thả danh sách thông báo.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Fix SafeMode khi kéo Notification Center (`src/SpamGuard.m`)**: Bọc `@try/@catch` quanh `-[NAUIContentSizeLayoutConstraint _reloadPreferredContentSize:]` trong `SpringBoard` để chặn triệt để ngoại lệ `NSLayoutConstraint` khi `WeatherLS` khởi tạo `WALockscreenWidgetViewController` sau khi cập nhật SnowBoard.\n- **Fix `replayd` crash loop mỗi 10 giây (`src/ZAKeepRecord.m`)**: Thay `NSProcessInfo.processInfo.processName isEqualToString:` (gây `EXC_BAD_ACCESS` / PAC failure trong constructor `arm64e`) bằng `getprogname()` + `strcmp()` thuần C.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.6",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **SpamGuard (`src/SpamGuard.m`, `resources/SpamGuardModule.plist`)**:\n- Thêm `SGReadableCallAppName` chuẩn hóa tên app (`Zalo`, `Messenger`, `WhatsApp`, `Telegram`, `Điện thoại`) cho toàn bộ log `VOIP_*`, `CALL_*`, `REJECT` và `CX_CALL`.\n- Chặn lặp `SGRejectCallNow` trên cuộc gọi đã reject (`SGRejectedKey`), đồng thời trong `SGCXCallObserverDelegate` kích hoạt ngay `SGCheckCall` (spam GSM) và `ZAWakeDisplayForCallIfNeeded` (cuộc gọi VoIP như Zalo) ngay khi CallKit báo cuộc gọi đến.\n- Sửa giao diện: đổi `\"Hiện Spam trong Gần đây\"` → `\"Hiện Spam trong gần đây\"`, chuyển `\"Lịch sử chặn & xóa\"` lên ngay bên dưới dạng `PSLinkCell` (`detail: SGHistoryLogController`, cùng font/màu với mục `Cuộc gọi`, hết chữ xanh dương).",
           "useSpacing": true
         },
         {
