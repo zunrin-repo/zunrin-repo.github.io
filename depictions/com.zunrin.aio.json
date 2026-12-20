@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.10",
+          "title": "A-ZunrinAIO 1.7.11",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.10"
+          "text": "1.7.11"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.10)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.11)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.11",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Chặn crash & xung đột CoreText của SnowBoard Fonts 2.0.5 (`src/ZASBFontGuard.m`, `resources/ZASBFontGuard.plist`, `scripts/build.sh`, `scripts/build_aio.py`)**: Thêm `ZAIO_SBFontGuard.dylib` (thuần C, `pthread_mutex_t` đệ quy) để tuần tự hóa `CTFontDescriptorCopyAttribute` và `CTFontManagerCreateFontDescriptorsFromURL`, ngăn lỗi `SIGBUS` tại `CGFontNameTableRelease / _CFRelease` khi `AAAASnowBoardFontsSB.dylib` gọi CoreText song song bằng `dispatch_group_async`. Không sửa nhị phân đã ký của SnowBoard.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Wifi-3G (`SpamGuard.m`)**:\n- Nâng ngưỡng `FALLBACK_3G` từ `<= -82 dBm` lên `<= -88 dBm` (>= 20s) hoặc mất SSID (`>= 15s`) để không tắt nhầm Wi-Fi `-80..-85 dBm` vẫn đang dùng được.\n- Bỏ điều kiện `|| curRSSI <= -78` trong `UNLOCK_MOVE` (chỉ mở khóa quét lại khi thực sự tụt thêm `>= 6 dBm` so với `sZALastKeepRSSI`), và tăng chu kỳ quét nhẹ vùng `-61..-72 dBm` lên `35s`.\n- **Zalo VoIP & SpamGuard Log (`ZAImmortalSnap.plist`, `SGRootListController.m`)**:\n- Gỡ `vn.com.vng.zalo` khỏi `ZAImmortalSnap.plist` để không can thiệp background/PushKit của Zalo.\n- Lọc bỏ `[INIT_VOIP]` khỏi tab Log chi tiết trong `SpamGuard` giống `[INIT]`.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.6.9",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Gộp chung `File gốc` vào `Phân tích++` & nâng cấp đọc stackshot `bug_type 288` (`SpamGuard.m`)**:\n- Gộp `File gốc` vào `Phân tích++` (3 tab: `Phân tích++`, `Pin & Hao`, `Soi Tweak`), giữ nguyên hiển thị & sắp xếp theo `Phân tích++`; khi mở chi tiết sẽ hiển thị cả tóm tắt `Phân tích++` lẫn toàn bộ `=== NỘI DUNG FILE GỐC (.ips) ===` (tăng giới hạn đọc lên `2 MB` để không cắt mất phần cuối).\n- Bổ sung giải mã `bug_type: \"288\"` (`stacks+MobilePhone`, `Watchdog 0x8badf00d`) từ `processByPid` + `binaryImages` để trích xuất đúng stacktrace thread chính & nghi phạm Tweak.",
           "useSpacing": true
         },
         {
