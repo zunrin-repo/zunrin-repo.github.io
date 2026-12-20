@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.11",
+          "title": "A-ZunrinAIO 1.7.12",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.11"
+          "text": "1.7.12"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.11)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.12)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-20 — A-ZunrinAIO 1.7.12",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZSileo / Tự bắt & đặt tên `.deb` gốc (`src/SpamGuard.m`, `scripts/build_aio.py`)**:\n- `ZASileoURLSessionDLReq` / `ZASileoURLSessionDLURL`: Tự động tải bản sao file `.deb` gốc trực tiếp vào `/var/mobile/Documents/GhostDebSave/` mỗi khi Sileo tải (Cài đặt / Cài đặt lại / Nâng cấp), có chống trùng lặp 30s và banner báo tên file.\n- Tự động đặt tên chuẩn `<Tên_Tweak>__<Package>_<Version>_<Arch>.deb` dựa trên `Name:` trong `/var/jb/var/lib/dpkg/status` hoặc nhãn đã lọc sạch rác (`Sileo`, `Get`, `Modify`, version thuần số...) từ `ZASileoDisplayName`.\n- Thêm nút **`Cài đặt lại & Tải .deb gốc`** ngay trong alert `Đã trích xuất file DEB` / `Chưa trích xuất được file DEB` để mở gói và kích hoạt tự động bắt file gốc.\n- Thêm công tắc **`Tự bắt & đặt tên .deb khi tải/cài lại`** (`DebAutoCaptureOnDownload`, mặc định BẬT) trong `ZSileo`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Khôi phục ZMSen (Messenger), Ghi chú Notes & X/Twitter (`src/SpamGuard.m`)**:\n- Sửa điều kiện lọc process đầu `SGInitialize`: cho phép `com.facebook.Messenger` và `com.atebits.Tweetie2` đi qua để gọi `SGInstallHooks()` -> `ZAMessengerInstallHooks` (`ZMSen`, `FlowFixNoteTap` đọc Ghi chú...) và `ZAXInstallHooks` hoạt động trở lại 100%.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-19 — A-ZunrinAIO 1.7.0",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Wifi-3G (`SpamGuard.m`)**:\n- Nâng ngưỡng `FALLBACK_3G` từ `<= -82 dBm` lên `<= -88 dBm` (>= 20s) hoặc mất SSID (`>= 15s`) để không tắt nhầm Wi-Fi `-80..-85 dBm` vẫn đang dùng được.\n- Bỏ điều kiện `|| curRSSI <= -78` trong `UNLOCK_MOVE` (chỉ mở khóa quét lại khi thực sự tụt thêm `>= 6 dBm` so với `sZALastKeepRSSI`), và tăng chu kỳ quét nhẹ vùng `-61..-72 dBm` lên `35s`.\n- **Zalo VoIP & SpamGuard Log (`ZAImmortalSnap.plist`, `SGRootListController.m`)**:\n- Gỡ `vn.com.vng.zalo` khỏi `ZAImmortalSnap.plist` để không can thiệp background/PushKit của Zalo.\n- Lọc bỏ `[INIT_VOIP]` khỏi tab Log chi tiết trong `SpamGuard` giống `[INIT]`.",
           "useSpacing": true
         },
         {
