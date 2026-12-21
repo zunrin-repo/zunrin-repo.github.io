@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.27",
+          "title": "A-ZunrinAIO 1.7.28",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.27"
+          "text": "1.7.28"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.27)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.28)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.28",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Thanh Ghim cục bộ nổi (`src/SpamGuard.m`)**: Thêm `ZAMsgRefreshLocalPinBarInWindow` (tag `0x5A4D504E`, cao `38pt`) hiển thị dải chip `📌 <Tên>` ngay trên hộp thư chính Messenger khi bật `FlowShowLocalPinBar` và có dữ liệu `FlowLocalPinnedThreads`. Chạm chip sao chép tên + tự tìm mở hội thoại đang hiển thị kèm toast.\n- **ZMSen Âm thanh gốc Messenger & nghe thử (`src/SpamGuard.m`)**: Thêm `ZAPlayPreviewSound` (`dlopen` `AVFoundation`/`AudioToolbox`, phát được `1007` mặc định lẫn file `.m4a` dài). Nâng cấp `ZAMsgSoundPickerViewController` với `UISegmentedControl` **`Tin nhắn` / `Cuộc gọi`** và 3 mục: Âm thanh riêng, Âm thanh gốc Messenger (quét bundle `com.facebook.Messenger`), Mặc định & Hệ thống iOS.\n- **Senri / VoIP / ZMSen độ trễ (`src/SpamGuard.m`)**: Bỏ điều kiện `!ZASenriBoostEnabled()` trong `ZAWakeDisplayForCallIfNeeded()` và chạy trực tiếp nếu đang ở main thread. Bỏ `ZADetectNotifCulprit()` đồng bộ và ghi `ZARecordNotifEvent` bất đồng bộ trong `ZANCDispatcherPost`. Debounce Darwin notify `com.zunrin.aio.flow.scanunread` (`0.15s`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- WeatherLS theo chuyển động dọc của Bubble Apps khi cuộn thông báo, không cộng hai lần phần chuyển động chung.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.16",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Mở rộng vùng chạm Ẩn bớt trên nhóm thông báo, tách khỏi nút Xóa.",
           "useSpacing": true
         },
         {
