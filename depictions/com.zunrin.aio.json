@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.38",
+          "title": "A-ZunrinAIO 1.7.39",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.38"
+          "text": "1.7.39"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.38)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.39)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.39",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Thanh ghim mở rộng & chọn từ danh sách chat hiện tại (`src/SpamGuard.m`)**: Bỏ hẳn việc ép cell/đẩy xuống 3 ghim gốc. Ẩn nút `\"Tin nhắn mới\"` (compose) ở header góc phải (`ZAMsgHideComposeButtonInHeader`) để mở rộng thanh ghim tới gần nút `ZMSen` (`width - barX - 48`). Lưu `FlowSeenInboxNames` từ các dòng chat đã hiển thị và thêm nút **`+ Chọn từ danh sách chat hiện tại`** ngay trong `ZAMsgLocalPinsViewController`.\n- **ZMSen Xóa `\"Lưu trữ\"` khỏi menu giữ lâu (`src/SpamGuard.m`)**: Chặn `UIAlertAction` chứa `\"lưu trữ\"`/`\"archive\"` qua hook `UIAlertController -addAction:` và lọc khỏi `UIContextMenuConfiguration` trên cả `UITableView` lẫn `UICollectionView`.\n- **ZMSen Senri preview thông minh hơn (`src/SpamGuard.m`)**: Không ghi đè snippet Senri cũ nếu dòng chat có `\"Bạn:\"`/`\"You:\"`/`\"Đã gửi\"`/`\"Đã xem\"` hoặc vừa được mở/trả lời trong phiên (`gZAMsgRepliedThreadNorms`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZMSen Thanh Ghim cục bộ nổi (`src/SpamGuard.m`)**: Thêm `ZAMsgRefreshLocalPinBarInWindow` (tag `0x5A4D504E`, cao `38pt`) hiển thị dải chip `📌 <Tên>` ngay trên hộp thư chính Messenger khi bật `FlowShowLocalPinBar` và có dữ liệu `FlowLocalPinnedThreads`. Chạm chip sao chép tên + tự tìm mở hội thoại đang hiển thị kèm toast.\n- **ZMSen Âm thanh gốc Messenger & nghe thử (`src/SpamGuard.m`)**: Thêm `ZAPlayPreviewSound` (`dlopen` `AVFoundation`/`AudioToolbox`, phát được `1007` mặc định lẫn file `.m4a` dài). Nâng cấp `ZAMsgSoundPickerViewController` với `UISegmentedControl` **`Tin nhắn` / `Cuộc gọi`** và 3 mục: Âm thanh riêng, Âm thanh gốc Messenger (quét bundle `com.facebook.Messenger`), Mặc định & Hệ thống iOS.\n- **Senri / VoIP / ZMSen độ trễ (`src/SpamGuard.m`)**: Bỏ điều kiện `!ZASenriBoostEnabled()` trong `ZAWakeDisplayForCallIfNeeded()` và chạy trực tiếp nếu đang ở main thread. Bỏ `ZADetectNotifCulprit()` đồng bộ và ghi `ZARecordNotifEvent` bất đồng bộ trong `ZANCDispatcherPost`. Debounce Darwin notify `com.zunrin.aio.flow.scanunread` (`0.15s`).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-21 — A-ZunrinAIO 1.7.27",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZMSen Menu & Ghim cục bộ >3 (`src/SpamGuard.m`)**: Hợp nhất `ZAMsgLocalPinsViewController` (ghim không giới hạn người, chọn nhanh từ Senri hoặc nhập tên, vuốt trái xóa, 0 đụng server Meta). Đưa đủ 3 nút thao tác (`Làm mới & đối chiếu Senri`, `Âm thanh thông báo Messenger`, `Ghim nhanh ZMSen >3`) vào cả **`ZAZMSenSettingsController`** (trong Messenger) lẫn **`ZAFlowSettingsController`** (trong ZAIO) kèm nút `Đóng` khi present modal.\n- **SnowBoard Fonts Bridge (`src/SpamGuard.m`)**: Ưu tiên đặt đường dẫn đã copy trong `/var/jb/var/mobile/Library/Caches/ZASnowFonts/` lên đầu `fontPaths` trong `com.zunrin.snowboardfonts.plist` để vượt App Sandbox của TikTok 100%.",
           "useSpacing": true
         },
         {
