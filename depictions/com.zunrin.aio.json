@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.39",
+          "title": "A-ZunrinAIO 1.7.40",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.39"
+          "text": "1.7.40"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.39)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.40)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.40",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen lọc sạch danh sách chọn người ghim (`src/SpamGuard.m`)**: Thêm `ZAMsgIsJunkChatTitle` loại bỏ `\"Hỏi Meta AI hoặc tìm kiếm\"`/`\"Tìm kiếm\"`/`\"Search\"`/`\"Tạo tin\"` khỏi `ZAMsgExtractChatNameFromView`, `ZAMsgRecordSeenInboxName` và `ZAMsgLocalPinsViewController`; gộp thêm danh sách người gửi gần đây từ Senri (`senri_snippets.plist` + `za_msg_snippets.plist`).\n- **ZMSen kéo dài thanh ghim sát nút `ZMSen` (`src/SpamGuard.m`)**: Leo lên container `navHost` đầy đủ chiều ngang (`>= 85%` width màn hình thay vì `headerHost` nhỏ của chữ `\"messenger\"`), ẩn nút Compose icon bút vuông trên toàn `navHost` (`midX > hw - 140 && midX < hw - 52`), và đo trực tiếp cạnh trái nút `ZMSen` (`tag 99412` / nhãn `ZMSen`) để kéo rộng `barW` tới sát nút `ZMSen`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Senri / Thông báo / VoIP tức thì (`src/SpamGuard.m`)**: Tăng TTL cache `ZASenriReloadNotifPrefsIfNeeded` lên `30s` (giữ vô hiệu hóa tức thì qua Darwin notify) và cache luôn `sZACachedSenriEnabled` để gỡ 2 lệnh `ZAReadDomainBool` đồng bộ trên `ZASenriBackupRecordFromNCRequest`. Cache `FlowCustomNotifSound`/`FlowCustomCallRingtone` trong RAM (`30s`) và phát âm thanh async trên `QOS_CLASS_USER_INTERACTIVE`. Gỡ `ZADetectNotifCulprit()` đồng bộ khỏi `ZASBNCAlertingHook`. Mở rộng `ZABulletinIsCallNotification` nhận diện cuộc gọi Zalo/Messenger/tiếng Việt. Giảm debounce `scanunread` còn `0.05s` và backup Senri `0.25s`.\n- **ZMSen Chống vuốt nhầm mất menu (`src/SpamGuard.m`)**: `ZAMsgWinSendEvent` kiểm tra toàn bộ modal stack và chặn swipe-dismiss đối với `ZAZMSenSettingsController`, `ZAFlowSettingsController`, `ZAMsgSoundPickerViewController`, `ZAMsgLocalPinsViewController`, `UIDocumentPickerViewController`.\n- **ZMSen Âm thanh gốc Messenger (`src/SpamGuard.m`)**: Lọc gọn đúng bộ âm thanh \"Thông báo và âm thanh\" của Messenger gốc (`Pop Ding`, `Pop Swing`, `Tóp tinh (Percolate)`, `Chim hót (Bird)`, `Blip`, `Ngọc (Gem)`, `Xoáy (Whirl)`, `Nhắc tên`, `Business Ding`) + 8 nhạc chuông cuộc gọi gốc Messenger + 12 âm/nhạc chuông iOS quen thuộc.\n- **ZMSen Ghim góc trái & dưới ghim >3 (`src/SpamGuard.m`)**: Ẩn chữ `\"messenger\"` góc trái và đặt hộp ghim ngang đúng vị trí đó; đồng thời hook `tableView:heightForFooterInSection:` / `viewForFooterInSection:` của hộp thư chính để hiển thị danh sách chat ghim ZMSen ngay dưới nhóm ghim gốc của Messenger.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-21 — A-ZunrinAIO 1.7.28",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZMSen Thanh Ghim cục bộ nổi (`src/SpamGuard.m`)**: Thêm `ZAMsgRefreshLocalPinBarInWindow` (tag `0x5A4D504E`, cao `38pt`) hiển thị dải chip `📌 <Tên>` ngay trên hộp thư chính Messenger khi bật `FlowShowLocalPinBar` và có dữ liệu `FlowLocalPinnedThreads`. Chạm chip sao chép tên + tự tìm mở hội thoại đang hiển thị kèm toast.\n- **ZMSen Âm thanh gốc Messenger & nghe thử (`src/SpamGuard.m`)**: Thêm `ZAPlayPreviewSound` (`dlopen` `AVFoundation`/`AudioToolbox`, phát được `1007` mặc định lẫn file `.m4a` dài). Nâng cấp `ZAMsgSoundPickerViewController` với `UISegmentedControl` **`Tin nhắn` / `Cuộc gọi`** và 3 mục: Âm thanh riêng, Âm thanh gốc Messenger (quét bundle `com.facebook.Messenger`), Mặc định & Hệ thống iOS.\n- **Senri / VoIP / ZMSen độ trễ (`src/SpamGuard.m`)**: Bỏ điều kiện `!ZASenriBoostEnabled()` trong `ZAWakeDisplayForCallIfNeeded()` và chạy trực tiếp nếu đang ở main thread. Bỏ `ZADetectNotifCulprit()` đồng bộ và ghi `ZARecordNotifEvent` bất đồng bộ trong `ZANCDispatcherPost`. Debounce Darwin notify `com.zunrin.aio.flow.scanunread` (`0.15s`).",
           "useSpacing": true
         },
         {
