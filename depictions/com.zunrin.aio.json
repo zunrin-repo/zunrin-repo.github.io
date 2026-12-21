@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.31",
+          "title": "A-ZunrinAIO 1.7.32",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.31"
+          "text": "1.7.32"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.31)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.32)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.32",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Hero banner (`src/SpamGuard.m`)**: Cố định chiều rộng khởi tạo `MAX(320, width)` và tự cập nhật frame card + `CAGradientLayer` (`ZAMsgHeroGrad`) + nhãn trong `viewDidLayoutSubviews` để hết hẳn lỗi banner co hẹp/cắt chữ ở góc trái.\n- **ZMSen Huy hiệu `📌` cạnh avatar (`src/SpamGuard.m`)**: Dời badge `📌` từ góc phải trên (bị đè bởi thời gian) xuống góc phải dưới avatar tròn (`x=50, y=h/2+4, 18x18` có viền tím & nền tối).\n- **ZMSen Hộp ghim góc trái không đi theo vào chat (`src/SpamGuard.m`)**: Bổ sung kiểm tra trực tiếp `UITextView`/`UITextField`/composer `\"Aa\"` ở vùng đáy (`sh - 180pt`) và yêu cầu bottom tab bar (`Đoạn chat`/`Mọi người`/`Menu`) thực sự hiển thị trong `ZAMsgIsRootInboxNavStack`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Đồng bộ màu nút lịch sử SpamGuard.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.20",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Mở lịch sử SpamGuard bằng nút trực tiếp, kiểm tra dữ liệu cũ. WeatherLS giảm giật khi đổi hướng cuộn.",
           "useSpacing": true
         },
         {
