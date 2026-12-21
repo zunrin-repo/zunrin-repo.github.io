@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.37",
+          "title": "A-ZunrinAIO 1.7.38",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.37"
+          "text": "1.7.38"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.37)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.38)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.38",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen viết lại hoàn toàn bấm thanh ghim (`src/SpamGuard.m`)**: Bỏ hoàn toàn `ZAMsgOpenSearchAndFillName` (hay tự bấm mù/xung đột với ô Meta AI/Search) và bỏ giới hạn BFS `visited < 460` trên toàn window. Chuyển sang tìm thẳng `UITableView` hộp thư chính (`ZAMsgFindMainInboxTableView`), duyệt trực tiếp `visibleCells` với chuẩn hóa bỏ dấu tiếng Việt + `attributedText` + `accessibilityLabel`.\n- **ZMSen cache `indexPath` mở chat tức thì (`src/SpamGuard.m`)**: Thêm `gZAMsgCachedNameToIndexPath` tự ghi nhớ `tên -> NSIndexPath` mỗi khi chạm/ghim dòng chat; khi bấm chip người ghim thứ 2/3/N dù đang cuộn khỏi màn hình vẫn gọi thẳng `tableView:didSelectRowAtIndexPath:` mở đúng chat mà không ghi đè clipboard. Chỉ chép tên khi thực sự chưa từng thấy dòng chat trong phiên.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **ZMSen Menu & Ghim cục bộ >3 (`src/SpamGuard.m`)**: Hợp nhất `ZAMsgLocalPinsViewController` (ghim không giới hạn người, chọn nhanh từ Senri hoặc nhập tên, vuốt trái xóa, 0 đụng server Meta). Đưa đủ 3 nút thao tác (`Làm mới & đối chiếu Senri`, `Âm thanh thông báo Messenger`, `Ghim nhanh ZMSen >3`) vào cả **`ZAZMSenSettingsController`** (trong Messenger) lẫn **`ZAFlowSettingsController`** (trong ZAIO) kèm nút `Đóng` khi present modal.\n- **SnowBoard Fonts Bridge (`src/SpamGuard.m`)**: Ưu tiên đặt đường dẫn đã copy trong `/var/jb/var/mobile/Library/Caches/ZASnowFonts/` lên đầu `fontPaths` trong `com.zunrin.snowboardfonts.plist` để vượt App Sandbox của TikTok 100%.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-21 — A-ZunrinAIO 1.7.26",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **Senri & ZMSen Notification Sound (`src/SpamGuard.m`)**: Đảm bảo 100% thông báo Senri/ZMSen luôn có tiếng (`setPlaysSoundForModify:`, fallback `BBSound alertSoundWithSystemSoundID:1007`, và hỗ trợ phát file âm thanh riêng qua `dlopen` `AudioToolbox`).\n- **ZMSen Sound Picker & Pin Limit (`src/SpamGuard.m`)**: Thêm màn hình `ZAMsgSoundPickerViewController` (thêm nhiều file `.caf`/`.m4a`/`.wav`/`.mp3`, nghe thử, đồng bộ sang `<Messenger>/Library/Sounds/`, vuốt trái xóa) và tùy chọn `FlowUnlimitedPins` chặn cảnh báo giới hạn 3 ghim phía client.",
           "useSpacing": true
         },
         {
