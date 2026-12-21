@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.32",
+          "title": "A-ZunrinAIO 1.7.33",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.32"
+          "text": "1.7.33"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.32)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.33)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.33",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Hộp ghim gắn thẳng vào header hộp thư (`src/SpamGuard.m`)**: Bỏ hoàn toàn `[win addSubview:bar]`, chuyển sang gắn `kZAMsgLocalPinBarTag` trực tiếp vào `titleView.superview` (thanh tiêu đề của màn hình hộp thư). Khi mở chat/chuyển tab, UIKit tự trượt & ẩn hộp ghim cùng header (0 nháy, 0 đu theo).\n- **ZMSen Huy hiệu `📌` sát bên phải tên người dùng (`src/SpamGuard.m`)**: Đo độ rộng chữ thực tế của `matchedNameLbl` (`sizeThatFits:`) và đặt `📌` trong suốt ngay sát bên phải tên (giống Messenger gốc, không nằm giữa avatar hay đè giờ nhắn).\n- **ZMSen Footer ghim dưới ghim gốc >3 (`src/SpamGuard.m`)**: Gỡ điều kiện thoát sớm `if (!hm || !vm) return;` khi hook `tableView:heightForFooterInSection:` / `viewForFooterInSection:` và gọi `reloadData` một lần khi danh sách ghim thay đổi.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **SpamGuard (`preferences/SGRootListController.m`, `src/SpamGuard.m`)**: Đồng bộ màu chữ `UIColor.labelColor` + mũi tên `DisclosureIndicator` cho nút `\"Lịch sử chặn & xóa\"` ngay trong `SGRootListController` (giữ nguyên `PSButtonCell` + `openHistoryLog` an toàn không crash). Nâng cửa sổ bảo vệ âm thanh `gZAActiveSpamBlockUntil` lên `4.5s` và bắn thêm 2 nhịp `SGTriggerSpamAudioResume` (`0.45s`, `1.1s`) khi từ chối cuộc gọi Spam để hạn chế tắt tiếng/dừng video.\n- **WeatherLS (`src/SpamGuard.m`)**: Bám trực tiếp 1:1 theo `presentationLayer` (bỏ độ trễ `exp(-dt/.014)` và ngưỡng `100pt`) giúp WeatherLS di chuyển mượt, tức thì theo Bubble Apps & Notifications.\n- **ZMSen (`src/SpamGuard.m`)**: Thêm `ZAMsgMergeSnippet` luôn chọn tin nhắn có timestamp `ts` mới nhất khi merge từ `com.zunrin.aio.senri_snippets.plist` (Senri) và `UNUserNotificationCenter.getDeliveredNotifications` (dùng `notif.date` thật, sắp xếp cũ→mới), chấm dứt lỗi kẹt tin nhắn cũ đầu tiên (vẫn giữ nguyên chặn đã xem).",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.21",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- Đồng bộ màu nút lịch sử SpamGuard.",
           "useSpacing": true
         },
         {
