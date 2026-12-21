@@ -299,7 +299,7 @@ Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1
 Maintainer: Zunrin
 Author: SparkDev (packaged & optimized by Zunrin)
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
 Size: 1963864
 MD5sum: f2c82154dd31ebe2d75a22483caa0074
@@ -324,24 +324,22 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.101
+Version: 1.2.122
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
-Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
-Size: 544232
-MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
-SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.122_iphoneos-arm64.deb
+Size: 664192
+MD5sum: 7260529d9ce9eb4c19eda83ecc55eb91
+SHA256: 75f79c3d213b21b385907775278f25f103dbb2438b1237dbbb60016c18b69cfd
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.103
+Version: 1.2.154
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -351,10 +349,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
-Size: 545736
-MD5sum: 02473bfc8e3796ca561581d7e609822a
-SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.154_iphoneos-arm64.deb
+Size: 579580
+MD5sum: 8746632ed24b715f3dfbbf9078ab517e
+SHA256: 273b3d26f56cbfdca528973f52ca480432fd455fcd450ee96a74ae8f25fadba2
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
