@@ -45,9 +45,9 @@ Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 Filename: ./debs/com.zunrin.aio_1.7.28_iphoneos-arm64.deb
-Size: 16304668
-MD5sum: 17c828c55d1714483ab2405a1ec799e8
-SHA256: 59b26db0f9093a9e921485d9c096c4659ce5ee3bbe0c7eb9ed63fadafe8fa5ba
+Size: 16313684
+MD5sum: 46e27fd7be305c2a1b783dbb0fff7c94
+SHA256: 4ce9eb51cac48d117a8910fbed90ef8647b96951e318e2dd95df85dd4edc233d
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
