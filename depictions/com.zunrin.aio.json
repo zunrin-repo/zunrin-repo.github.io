@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.29",
+          "title": "A-ZunrinAIO 1.7.30",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.29"
+          "text": "1.7.30"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.29)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.30)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.30",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Menu Dark Gradient chuẩn ZTTok++ (`src/SpamGuard.m`)**: Thiết kế lại `ZAZMSenSettingsController` và `ZAMsgSoundPickerViewController` theo phong cách nền tối `#0D0D12`, card `#19191F`, nhấn tím/xanh/tiffany (`#A855F7`/`#38BDF8`/`#2DD4BF`), banner gradient đầu trang `ZMSen • Messenger Pro` và badge SF Symbols.\n- **ZMSen Âm thanh riêng từng đoạn chat & đồng bộ (`src/SpamGuard.m`)**: Thêm `FlowPerChatSounds` (gán/xóa riêng từng người/nhóm trong `ZAMsgSoundPickerViewController`), `ZAPlayCustomMessengerSoundIfConfigured` ưu tiên âm riêng từng người trước âm chung, tự đồng bộ file sang `<Messenger>/Library/Sounds` & App Group `group.com.facebook.Messenger`.\n- **ZMSen Ghim góc trái 0 nháy & cuộn tin mới (`src/SpamGuard.m`)**: Hook `UINavigationController -pushViewController:animated:` ẩn ngay thanh ghim góc trái + trả chữ `\"messenger\"` trước khi chuyển màn hình; tự cuộn xuống tin nhắn gần nhất sau khi mở chat từ thanh ghim.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- WeatherLS theo vị trí cuộn hiện tại, bỏ dựng lại bố cục theo từng 2pt và giữ nhịp màn hình.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.18",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- WeatherLS bám theo hàng biểu tượng Bubble Apps trong khi kéo và thả danh sách thông báo.",
           "useSpacing": true
         },
         {
