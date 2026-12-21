@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.36",
+          "title": "A-ZunrinAIO 1.7.37",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.36"
+          "text": "1.7.37"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.36)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.37)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.37",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen sửa triệt để lỗi đè cell & tự cuộn hộp thư (`src/SpamGuard.m`)**: Gỡ hẳn cơ chế dịch `cell.transform` + `contentInset.bottom` + overlay inline (`kZAMsgInlinePinnedStripTag`) khỏi `ZAMsgRenderInlinePinOverlayForTable` (reset về `CGAffineTransformIdentity` sạch sẽ để không đè dòng với Meta ListKit). Chặn `scrollLatest` trong `ZAMsgPinChipTarget` bằng `if (ZAMsgIsRootInboxNavStack(win)) return;` để khi vuốt từ chat ra lại không bao giờ tự cuộn hộp thư xuống đáy.\n- **ZMSen nâng cấp bấm thanh ghim mở tìm nhanh (`src/SpamGuard.m`)**: Mở rộng `ZAMsgOpenSearchAndFillName` quét `UITextField`/`UISearchBar`/`UILabel` chứa `\"tìm kiếm\"`/`\"search\"`/`\"meta ai\"` (`maxY = safeTop + 190pt`), tự focus và điền sẵn tên khi người ghim chưa hiển thị trên màn hình.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **Senri & ZMSen Notification Sound (`src/SpamGuard.m`)**: Đảm bảo 100% thông báo Senri/ZMSen luôn có tiếng (`setPlaysSoundForModify:`, fallback `BBSound alertSoundWithSystemSoundID:1007`, và hỗ trợ phát file âm thanh riêng qua `dlopen` `AudioToolbox`).\n- **ZMSen Sound Picker & Pin Limit (`src/SpamGuard.m`)**: Thêm màn hình `ZAMsgSoundPickerViewController` (thêm nhiều file `.caf`/`.m4a`/`.wav`/`.mp3`, nghe thử, đồng bộ sang `<Messenger>/Library/Sounds/`, vuốt trái xóa) và tùy chọn `FlowUnlimitedPins` chặn cảnh báo giới hạn 3 ghim phía client.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-21 — A-ZunrinAIO 1.7.25",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- ZMSen gọi trực tiếp thao tác đối chiếu Senri dùng chung với Flow.",
           "useSpacing": true
         },
         {
