@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.35",
+          "title": "A-ZunrinAIO 1.7.36",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.35"
+          "text": "1.7.36"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.35)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.36)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.36",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **SpamGuard diệt tận gốc lỗi tự bật nhạc (`src/SpamGuard.m`)**: Xóa hẳn lời gọi mù `MRMediaRemoteSendCommand(kMRPlay)` và `AVAudioSession`/`AVAudioSessionInterruptionNotification` ép phát trong `ZASpamCallBlockedMediaResumeCB`; đồng thời trong `SGTriggerSpamAudioResume` chỉ post Darwin notify `com.zunrin.spamguard.callblocked` khi `hadMedia == YES`.\n- **ZMSen lõi ghim inline chuẩn `MSGThreadListViewController` ListKit (`src/SpamGuard.m`)**: Từ phân tích trực tiếp `LightSpeedCore` IPA Messenger 570 (`-[MSGThreadListViewController _configureTableViewWithListKit]`), thêm `ZAMsgRenderInlinePinOverlayForTable` gắn dải ghim `kZAMsgInlinePinnedStripTag` trực tiếp vào `UITableView` hộp thư ngay dưới 3 dòng chat ghim gốc (cuộn 1:1 theo `scrollViewDidScroll:`, dịch mượt cell bên dưới bằng `transform`, 0% đụng dataSource ListKit).\n- **ZMSen bấm thanh ghim tự mở tìm nhanh (`src/SpamGuard.m`)**: Chuẩn hóa chuỗi (`\\u00a0`, `accessibilityLabel`) trong `ZAMsgTryOpenChatMatchingName`; nếu người mới thêm chưa nằm trong `visibleCells` thì tự gọi `ZAMsgOpenSearchAndFillName` chạm ô tìm kiếm Messenger và điền sẵn tên.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- ZMSen gọi trực tiếp thao tác đối chiếu Senri dùng chung với Flow.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.24",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **WeatherLS / Chống respring Jetsam (`src/SpamGuard.m`)**: Xác nhận từ log `ZunrinAIO_FullNgay_20122026_224647.txt` (`22:46:22`, `22:46:41`) SpringBoard bị Jetsam do `CADisplayLink` chạy vô hạn không pause. Đã bọc `@autoreleasepool`, tự pause `zaWLLink` khi đứng yên (`zaWLIdleTicks >= 18`), và hook an toàn `UIScrollView._notifyDidScroll` để WeatherLS bám trực tiếp cùng frame cuộn (0 delay, 0 CPU khi đứng yên).\n- **ZMSen ↔ Senri (`src/SpamGuard.m`)**: `ZACacheMessengerSnippetFromBulletin` bắn ngay Darwin notify `com.zunrin.aio.flow.scanunread` sau khi ghi `com.zunrin.aio.senri_snippets.plist`; thêm `ZAMsgSyncSenriIfChanged()` kiểm tra `stat()` (`mtime`/`size`) khi app mở lại/active để đồng bộ tức thì mà không tốn CPU nền.",
           "useSpacing": true
         },
         {
