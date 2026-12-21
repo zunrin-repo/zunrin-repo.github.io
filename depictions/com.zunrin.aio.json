@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.30",
+          "title": "A-ZunrinAIO 1.7.31",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.30"
+          "text": "1.7.31"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.30)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.31)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.31",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Ghim góc trái & huy hiệu `📌` (`src/SpamGuard.m`)**: Sửa triệt để lỗi hộp ghim đi theo khi vào chat bằng `ZAMsgIsRootInboxNavStack` (bỏ điều kiện `[win viewWithTag:99412] != nil` luôn đúng trong `UIWindow`, kiểm tra `nav.viewControllers.count == 1` & `tab.selectedIndex == 0`). Thêm `ZAMsgMarkPinnedInboxCells` (tag `0x5A4D5042`) gắn huy hiệu `📌` trực tiếp lên các cell hội thoại gốc trùng tên đã ghim (tự ẩn khi reuse cell).\n- **ZMSen Âm thanh gọn & nhận diện âm gốc Messenger (`src/SpamGuard.m`)**: Thêm `ZAMsgDetectNativeMessengerSoundName` quét `NSUserDefaults`/`MsngrUserDefaults`/`group.com.facebook.Messenger` để đánh dấu `✓ Đang dùng trên Messenger gốc`. Bỏ hoàn toàn mục âm thanh hệ thống iOS rườm rà (chỉ giữ 3 mục: Âm gốc Messenger, Âm riêng đã thêm, Âm riêng từng đoạn chat).\n- **ZMSen Menu cân đối (`src/SpamGuard.m`)**: Viết lại cell section 0 trong `ZAZMSenSettingsController` với badge icon cố định `32x32` + vector SF Symbols `UIImageSymbolConfiguration` + nhãn căn chỉnh bằng tọa độ cố định, hết hẳn lỗi co kéo/lệch dòng khi dùng `renderInContext:`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Mở lịch sử SpamGuard bằng nút trực tiếp, kiểm tra dữ liệu cũ. WeatherLS giảm giật khi đổi hướng cuộn.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.19",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- WeatherLS theo vị trí cuộn hiện tại, bỏ dựng lại bố cục theo từng 2pt và giữ nhịp màn hình.",
           "useSpacing": true
         },
         {
