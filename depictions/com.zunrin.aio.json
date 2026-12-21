@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.28",
+          "title": "A-ZunrinAIO 1.7.29",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.28"
+          "text": "1.7.29"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.28)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.29)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.29",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Senri / Thông báo / VoIP tức thì (`src/SpamGuard.m`)**: Tăng TTL cache `ZASenriReloadNotifPrefsIfNeeded` lên `30s` (giữ vô hiệu hóa tức thì qua Darwin notify) và cache luôn `sZACachedSenriEnabled` để gỡ 2 lệnh `ZAReadDomainBool` đồng bộ trên `ZASenriBackupRecordFromNCRequest`. Cache `FlowCustomNotifSound`/`FlowCustomCallRingtone` trong RAM (`30s`) và phát âm thanh async trên `QOS_CLASS_USER_INTERACTIVE`. Gỡ `ZADetectNotifCulprit()` đồng bộ khỏi `ZASBNCAlertingHook`. Mở rộng `ZABulletinIsCallNotification` nhận diện cuộc gọi Zalo/Messenger/tiếng Việt. Giảm debounce `scanunread` còn `0.05s` và backup Senri `0.25s`.\n- **ZMSen Chống vuốt nhầm mất menu (`src/SpamGuard.m`)**: `ZAMsgWinSendEvent` kiểm tra toàn bộ modal stack và chặn swipe-dismiss đối với `ZAZMSenSettingsController`, `ZAFlowSettingsController`, `ZAMsgSoundPickerViewController`, `ZAMsgLocalPinsViewController`, `UIDocumentPickerViewController`.\n- **ZMSen Âm thanh gốc Messenger (`src/SpamGuard.m`)**: Lọc gọn đúng bộ âm thanh \"Thông báo và âm thanh\" của Messenger gốc (`Pop Ding`, `Pop Swing`, `Tóp tinh (Percolate)`, `Chim hót (Bird)`, `Blip`, `Ngọc (Gem)`, `Xoáy (Whirl)`, `Nhắc tên`, `Business Ding`) + 8 nhạc chuông cuộc gọi gốc Messenger + 12 âm/nhạc chuông iOS quen thuộc.\n- **ZMSen Ghim góc trái & dưới ghim >3 (`src/SpamGuard.m`)**: Ẩn chữ `\"messenger\"` góc trái và đặt hộp ghim ngang đúng vị trí đó; đồng thời hook `tableView:heightForFooterInSection:` / `viewForFooterInSection:` của hộp thư chính để hiển thị danh sách chat ghim ZMSen ngay dưới nhóm ghim gốc của Messenger.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- WeatherLS bám theo hàng biểu tượng Bubble Apps trong khi kéo và thả danh sách thông báo.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.17",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- WeatherLS theo chuyển động dọc của Bubble Apps khi cuộn thông báo, không cộng hai lần phần chuyển động chung.",
           "useSpacing": true
         },
         {
