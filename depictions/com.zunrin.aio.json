@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.34",
+          "title": "A-ZunrinAIO 1.7.35",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.34"
+          "text": "1.7.35"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.34)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.35)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.35",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Lõi ghim dưới ghim gốc >3 cho cả `UICollectionView` (`src/SpamGuard.m`)**: Thêm `ZAMsgPinFooterReusableView` (`@\"ZAMsgPinFooter\"`), hook `collectionView:layout:referenceSizeForFooterInSection:` trên delegate và `collectionView:viewForSupplementaryElementOfKind:atIndexPath:` trên dataSource khi hộp thư Messenger dùng `UICollectionView`; đồng bộ reload bằng biến toàn cục `gZAMsgLastFooterSig`.\n- **ZMSen Nút `Ghim ZMSen` / `Bỏ ghim ZMSen` trong menu giữ lâu (`src/SpamGuard.m`)**: Thêm `ZAMsgExtractChatNameFromView`, `ZAMsgIsPinnedName`, `ZAMsgToggleLocalPinForName` (cùng `gZAMsgLastLongPressedChatName` bắt ở `ZAMsgWinSendEvent`). Chèn nút vào cả `UIContextMenuConfiguration` (`tableView:contextMenuConfigurationForRowAtIndexPath:point:` / `collectionView:contextMenuConfigurationForItemAtIndexPath:point:`) lẫn `UIAlertController` action sheet cạnh nút Ghim gốc của Messenger.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- **WeatherLS / Chống respring Jetsam (`src/SpamGuard.m`)**: Xác nhận từ log `ZunrinAIO_FullNgay_20122026_224647.txt` (`22:46:22`, `22:46:41`) SpringBoard bị Jetsam do `CADisplayLink` chạy vô hạn không pause. Đã bọc `@autoreleasepool`, tự pause `zaWLLink` khi đứng yên (`zaWLIdleTicks >= 18`), và hook an toàn `UIScrollView._notifyDidScroll` để WeatherLS bám trực tiếp cùng frame cuộn (0 delay, 0 CPU khi đứng yên).\n- **ZMSen ↔ Senri (`src/SpamGuard.m`)**: `ZACacheMessengerSnippetFromBulletin` bắn ngay Darwin notify `com.zunrin.aio.flow.scanunread` sau khi ghi `com.zunrin.aio.senri_snippets.plist`; thêm `ZAMsgSyncSenriIfChanged()` kiểm tra `stat()` (`mtime`/`size`) khi app mở lại/active để đồng bộ tức thì mà không tốn CPU nền.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.23",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZMSen (`src/SpamGuard.m`)**: Đổi nút thành \"Làm mới & đối chiếu Senri ngay\" (0 tốn CPU nền).\n- **WeatherLS (`src/SpamGuard.m`)**: Gỡ implicit animation & khóa `CAFrameRateRange` theo `maximumFramesPerSecond`.\n- **SpamGuard & VoIP (`src/SpamGuard.m`)**: Nâng timeout chống lọt lên `4.5s` ở cả `SGNotifyStatusChanged` & `SGStatusChanged`, đánh thức màn hình VoIP trước chuông.\n- **Notifications (`src/SpamGuard.m`)**: Chuyển log `ZARecordNotifEvent` sang background queue & cache đường dẫn container Messenger.",
           "useSpacing": true
         },
         {
