@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.7.26",
+          "title": "A-ZunrinAIO 1.7.27",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "1.7.26"
+          "text": "1.7.27"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,8 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.26)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v1.7.27)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-21 — A-ZunrinAIO 1.7.27",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **ZMSen Menu & Ghim cục bộ >3 (`src/SpamGuard.m`)**: Hợp nhất `ZAMsgLocalPinsViewController` (ghim không giới hạn người, chọn nhanh từ Senri hoặc nhập tên, vuốt trái xóa, 0 đụng server Meta). Đưa đủ 3 nút thao tác (`Làm mới & đối chiếu Senri`, `Âm thanh thông báo Messenger`, `Ghim nhanh ZMSen >3`) vào cả **`ZAZMSenSettingsController`** (trong Messenger) lẫn **`ZAFlowSettingsController`** (trong ZAIO) kèm nút `Đóng` khi present modal.\n- **SnowBoard Fonts Bridge (`src/SpamGuard.m`)**: Ưu tiên đặt đường dẫn đã copy trong `/var/jb/var/mobile/Library/Caches/ZASnowFonts/` lên đầu `fontPaths` trong `com.zunrin.snowboardfonts.plist` để vượt App Sandbox của TikTok 100%.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
@@ -204,20 +218,6 @@
         {
           "class": "DepictionMarkdownView",
           "markdown": "- Mở rộng vùng chạm Ẩn bớt trên nhóm thông báo, tách khỏi nút Xóa.",
-          "useSpacing": true
-        },
-        {
-          "class": "DepictionSeparatorView"
-        },
-        {
-          "class": "DepictionSubheaderView",
-          "title": "2026-12-20 — A-ZunrinAIO 1.7.15",
-          "useMargins": true,
-          "useBoldText": true
-        },
-        {
-          "class": "DepictionMarkdownView",
-          "markdown": "- **ZSileo / Sửa triệt để đặt tên `.deb` khi URL là `iphoneos-arm64.deb` (`src/SpamGuard.m`)**:\n- Đọc thêm header `Content-Disposition` (`filename=`), `response.suggestedFilename`, query param (`?package=`, `?pkg=`, `?id=`, `?bundle=`), đường dẫn reverse-DNS và tiêu đề màn hình gói Sileo đang mở.\n- Đối chiếu chuẩn với `/var/jb/var/lib/dpkg/status` để luôn xuất đúng `<Tên_Tweak>__<Package>_<Version>_<Arch>.deb` thay vì `iphoneos-arm64.deb`.",
           "useSpacing": true
         },
         {

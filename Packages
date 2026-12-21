@@ -33,7 +33,7 @@ SHA256: 0d98f229b43ceb4003fb30745d1ab8a34fee1060ee1b3989dd3a0098c9638401
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.7.26
+Version: 1.7.27
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
@@ -44,10 +44,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.7.26_iphoneos-arm64.deb
-Size: 16283576
-MD5sum: 36206ed574e19bbd95fd9db18b58793f
-SHA256: d58c6430a2a047e97167b0eb0771a06ff54c9e7e37507acf2bf7844b3b1a0857
+Filename: ./debs/com.zunrin.aio_1.7.27_iphoneos-arm64.deb
+Size: 16297516
+MD5sum: 4948979e58afff384b2fef0832c0c839
+SHA256: a8d0a073d7ec4b41a5516ea1dc9ecdbf1183d83e27fd93582c12404555e0b983
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
@@ -299,7 +299,7 @@ Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1
 Maintainer: Zunrin
 Author: SparkDev (packaged & optimized by Zunrin)
 Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
+Icon: https://zunrin-repo.github.io/icon.png
 Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
 Size: 1963864
 MD5sum: f2c82154dd31ebe2d75a22483caa0074
@@ -324,22 +324,24 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.122
+Version: 1.2.101
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.122_iphoneos-arm64.deb
-Size: 664192
-MD5sum: 7260529d9ce9eb4c19eda83ecc55eb91
-SHA256: 75f79c3d213b21b385907775278f25f103dbb2438b1237dbbb60016c18b69cfd
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
+Size: 544232
+MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
+SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.153
+Version: 1.2.103
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -349,10 +351,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.153_iphoneos-arm64.deb
-Size: 579312
-MD5sum: 08c369fb70cf8dceac6f1b0d50b5f6ac
-SHA256: 26d528ad58590bde09060a8c8e1e240659b67d295d9a901a8a3a1ec8faff2acd
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
+Size: 545736
+MD5sum: 02473bfc8e3796ca561581d7e609822a
+SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
