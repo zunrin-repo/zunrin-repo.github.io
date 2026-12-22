@@ -35,7 +35,7 @@ SHA256: f50f350b6d44af8d151dd6a27059fd95f1c1e3d667d9206469b61dd2987afbb0
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 1.7.47
+Version: 1.7.48
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
@@ -46,10 +46,10 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.7.47_iphoneos-arm64.deb
-Size: 16411996
-MD5sum: eba353e3f6ea90d41836f21e61f0dedb
-SHA256: 12a79acc98512b1d49a19814bbf05326293a07a347f8d9d1ca14263973032335
+Filename: ./debs/com.zunrin.aio_1.7.48_iphoneos-arm64.deb
+Size: 16445092
+MD5sum: bf9c5a3315a4084a95203131c61bc522
+SHA256: ca45f09b1176e9cf8451b0df1666504a34add2a8d5cde7b446fb0a4a6c5a27d7
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
@@ -343,7 +343,7 @@ SHA256: d7764d2a990b10a3bc658e1036ef88dc49bf0bb3d721362a92fa18beec6e4f07
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.170
+Version: 1.2.171
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -353,10 +353,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.170_iphoneos-arm64.deb
-Size: 613076
-MD5sum: 645282d1840d374ca177ad88c1cff649
-SHA256: 7bb9d38e12b07bfa2dbc41a57cf5de871b6442d6de11b1e3e9e866a638b1df08
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.171_iphoneos-arm64.deb
+Size: 614024
+MD5sum: 2ee1c933babbea434db61c2998deaf7e
+SHA256: decf62c1a1ad43a3fcc5fe62581bb1693cf305334233a03e5b316333f8124daf
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
