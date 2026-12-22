@@ -370,9 +370,9 @@ Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus_1.2.182_iphoneos-arm64.deb
-Size: 635344
-MD5sum: cda3464b5638a302c30197283abf6f64
-SHA256: 9343673c4dad9d9e4e8323c91030479a267174107427ec5cd66c62d58f1c4384
+Size: 635296
+MD5sum: f84ecf98c1758a8c5f829d459e1bb26c
+SHA256: ee6f95d07b54fe535902eeb6289ca8571058a79eddfc22fb32db02ce5eb07fb3
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
