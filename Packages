@@ -317,7 +317,7 @@ Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1
 Maintainer: Zunrin
 Author: SparkDev (packaged & optimized by Zunrin)
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
 Size: 1963864
 MD5sum: f2c82154dd31ebe2d75a22483caa0074
@@ -342,7 +342,7 @@ SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
 
 Package: com.zunrin.tiktokplusplus.backup
 Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.101
+Version: 1.2.161
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -352,14 +352,14 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.101_iphoneos-arm64.deb
-Size: 544232
-MD5sum: 6f0f74b9bcccfdbec5483fc6d0541021
-SHA256: d9d99fab6efeed7b9ef848d325faed662494e93f038572e5d6a864632012d309
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.161_iphoneos-arm64.deb
+Size: 591704
+MD5sum: 93608f831a1d1168017d0ba814986cca
+SHA256: d7764d2a990b10a3bc658e1036ef88dc49bf0bb3d721362a92fa18beec6e4f07
 
 Package: com.zunrin.tiktokplusplus
 Name: Zunrin Tiktok++
-Version: 1.2.103
+Version: 1.2.175
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
@@ -369,10 +369,10 @@ Maintainer: Zunrin
 Author: BVN & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.103_iphoneos-arm64.deb
-Size: 545736
-MD5sum: 02473bfc8e3796ca561581d7e609822a
-SHA256: 88ce8a7e10b70e0f614256b88ee716e8268069e94e538f77ade6f9437d7793e9
+Filename: ./debs/com.zunrin.tiktokplusplus_1.2.175_iphoneos-arm64.deb
+Size: 622704
+MD5sum: 1daaf4d31c9f9d26b4b3d45089fc4723
+SHA256: 606afe2437753cdca14c8dc6cdf113bee54d102fb940b4d09a1a75101ea8f28f
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe
