@@ -17,15 +17,15 @@ Icon: https://zunrin-repo.github.io/icons/trim.png
 Name: Trim
 
 Package: com.emp0ry.localfence
-Version: 0.3.1-ios15.1
+Version: 0.4.0-ios15.1
 Architecture: iphoneos-arm64
 Maintainer: emp0ry <dev@emp0ry.com>
 Depends: firmware (>= 15.0), network-cmds
-Filename: debs/com.emp0ry.localfence_0.3.1-ios15.1_iphoneos-arm64.deb
-Size: 2427502
-MD5sum: 9c5f1fa977f44af6dd3eee328c096b0a
-SHA1: e144c72eb1da327702a4d0130fab69b2fe694003
-SHA256: 891a555db321580b1f156e8891bd077918f5dc5ec05cb08816c7f852e6a0e70d
+Filename: debs/com.emp0ry.localfence_0.4.0-ios15.1_iphoneos-arm64.deb
+Size: 1515166
+MD5sum: 1092f37f496c9935ca77a62bc49d71fe
+SHA1: 17230f7f1d563e0c8dce5063115b57ba1efd0c60
+SHA256: 2a3873a8aa7f95da3ad8a149a2ade295867222a21ba7216bbce7a7b57d95dd0c
 Section: Applications
 Description: Open-source Harpy/NetKillUI alternative for iOS 15.0-15.5+ rootless (arm64) with bidirectional ARP poisoning, Reverse DNS/NetBIOS/Bonjour hostname resolution, VN vendor icons, custom MAC nicknames, and realtime Vietnamese UI.
 Author: emp0ry
