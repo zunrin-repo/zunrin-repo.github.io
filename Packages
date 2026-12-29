@@ -33,17 +33,17 @@ Icon: https://zunrin-repo.github.io/icons/harpy-reborn.png
 Name: Zunrin Harpy Reborn
 
 Package: com.nightwind.boldersreborn
-Version: 1.2.1-zunrin2
+Version: 1.2.2-zunrin3
 Architecture: iphoneos-arm64
 Maintainer: Nightwind <nightwinddev@gmail.com>
 Installed-Size: 5847
 Depends: mobilesubstrate (>= 0.9.5000), preferenceloader, com.ichitaso.iconorder
 Conflicts: com.twickd.sirius24.folderplus, xyz.burritoz.thomz.folded, com.yourepo.i0s-tweak3r-betas.foldercontroller14, com.4nni3.coolfolder, com.lizynz.foldercolor, com.ginsu.4ders, com.iadam1n.statusfolder, com.lizynz.folderx.rootless, com.lizynz.folderx
-Filename: debs/com.nightwind.boldersreborn_1.2.1-zunrin2_iphoneos-arm64.deb
-Size: 5088634
-MD5sum: 7346dcc03695ba7b818d2d9b08cf9786
-SHA1: c7247b5e9f6c51b7abc96e14bd6b09b6393959e2
-SHA256: a7c7bd79b017fc54d6c4d811b37049968fdd7f8e0101b8c29b232aef6f429b6a
+Filename: debs/com.nightwind.boldersreborn_1.2.2-zunrin3_iphoneos-arm64.deb
+Size: 5090996
+MD5sum: 50bb28dd76adb8097b62859b6540a9b1
+SHA1: e5a9ace18386b07ab86f05523dfd137d3889a73d
+SHA256: c758d06877f4d0ae7d0816dd7e69bcab675811ac7dbbbc46cd3db9edeb5f8534
 Section: Tweaks
 Description: Bigger and bolder folders, remade!
 Tag: compatible_min::ios14.0
@@ -53,17 +53,17 @@ Icon: https://zunrin-repo.github.io/icons/boldersreborn.png
 Name: Bolders Reborn
 
 Package: com.zunrin.aio
-Version: 1.9.5
+Version: 1.9.6
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings
-Filename: debs/com.zunrin.aio_1.9.5_iphoneos-arm64.deb
-Size: 16914844
-MD5sum: 6a381be4ba1316226efd83019f9a6178
-SHA1: 1cafa81d97ff7ed03d28ce24175d9fc1108cca4e
-SHA256: c0e4e5d5ecc8c1740608f4d470597c6eb23f215ffe341d77263049cd27074896
+Filename: debs/com.zunrin.aio_1.9.6_iphoneos-arm64.deb
+Size: 16913584
+MD5sum: 200d08b091fef00e6774214613499f0f
+SHA1: 46667949e367a553e7b0b17e38d7dd58a7ae790f
+SHA256: 9f4c31d2952487990ec0998ef6e5128ea06c27b53b9f86fb0ab384bb06e1fb76
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin
