@@ -16,6 +16,21 @@ Author: igerman
 Icon: https://zunrin-repo.github.io/icons/trim.png
 Name: Trim
 
+Package: com.emp0ry.localfence
+Version: 0.2.1-ios15.1
+Architecture: iphoneos-arm64
+Maintainer: emp0ry <dev@emp0ry.com>
+Depends: firmware (>= 15.0), network-cmds
+Filename: ./debs/com.emp0ry.localfence_0.2.1-ios15.1_iphoneos-arm64.deb
+Size: 2453172
+MD5sum: 3b417da1fc2f1a427d0fbf70eed4c13e
+SHA1: ff62a3306d21d2e090ec0debd25a116185459a7d
+SHA256: 7f916f51da70d4a63a0be7ec5bc0d4380306df32aec786034f969115642fbfed
+Section: Applications
+Description: Open-source Harpy alternative (local network inventory & reversible access control) backported for iOS 15.0-15.5+ rootless (arm64/arm64e).
+Author: emp0ry
+Name: LocalFence
+
 Package: com.zunrin.aio
 Version: 1.9.3
 Architecture: iphoneos-arm64
