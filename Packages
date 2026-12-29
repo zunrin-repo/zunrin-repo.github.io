@@ -1,393 +1,415 @@
 Package: cc.igerman.trim
-Name: Trim
 Version: 1.0.4
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: com.zunrin.trim.v2
 Replaces: com.zunrin.trim.v2
-Description: Trim (Ban goc nguyen ban - Rootless).
-Maintainer: Zunrin
-Author: igerman
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/trim.png
 Filename: ./debs/cc.igerman.trim_1.0.4_iphoneos-arm64.deb
 Size: 13640
 MD5sum: b891dca3f9ef441ec850f3419943f762
+SHA1: 1f3255b041c2e6579b32009716b87a14c3118e99
 SHA256: 6c7a0e831f59ee4f2b536529c31a1bc287e6680692c55655f8654f9d2966819a
+Section: Tweaks
+Description: Trim (Ban goc nguyen ban - Rootless).
+Author: igerman
+Icon: https://zunrin-repo.github.io/icons/trim.png
+Name: Trim
+
+Package: com.zunrin.aio
+Version: 1.9.1
+Architecture: iphoneos-arm64
+Maintainer: Zunrin
+Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
+Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
+Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
+Filename: ./debs/com.zunrin.aio_1.9.1_iphoneos-arm64.deb
+Size: 16433960
+MD5sum: 58922e79532a9c91e49bc6f57d08e632
+SHA1: a87410d6766a0ccfd26cc0e5bd1b96c9a7e50a1d
+SHA256: a990ba18cb364cd176f8c6affaa67dbee9fba756c1207bbb2120954e408aca93
+Section: Tweaks
+Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Name: A-ZunrinAIO
+Sileodepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 
 Package: com.zunrin.aio.backup
-Name: A-ZunrinAIO (Backup)
 Version: 1.6.6
 Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
+Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Filename: ./debs/com.zunrin.aio.backup_1.6.6_iphoneos-arm64.deb
 Size: 18520396
 MD5sum: 37ab20fd58fa61805f857af21e9d5068
+SHA1: 04850aa3666c87c303d412a4c0f7125771dd9948
 SHA256: 0d98f229b43ceb4003fb30745d1ab8a34fee1060ee1b3989dd3a0098c9638401
+Section: Tweaks
+Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
+Name: A-ZunrinAIO (Backup)
+Sileodepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 
 Package: com.zunrin.aio.backup
-Name: A-ZunrinAIO (Backup)
 Version: 1.7.42
 Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
-Conflicts: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
-Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
+Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
+Conflicts: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
+Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
 Filename: ./debs/com.zunrin.aio.backup_1.7.42_iphoneos-arm64.deb
 Size: 16384532
 MD5sum: 68cc2622a36e82589531a8562ff8413d
+SHA1: abdf3a9bc57cf539c53c1a31a1a9ec8bc1e17272
 SHA256: f50f350b6d44af8d151dd6a27059fd95f1c1e3d667d9206469b61dd2987afbb0
-
-Package: com.zunrin.aio
-Name: A-ZunrinAIO
-Version: 1.9.0
-Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
-Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
-Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
-Maintainer: Zunrin
-Author: Zunrin
 Section: Tweaks
+Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
+Author: Zunrin
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
-SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_1.9.0_iphoneos-arm64.deb
-Size: 16440284
-MD5sum: 2fd23d3bb9a02fb3c7d84be029deff67
-SHA256: c5f234eb55d188c8feea566b5c66e30c0804f94dfbcec60f6203186ca00cbe67
+Name: A-ZunrinAIO (Backup)
+Sileodepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.0.1.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
-Maintainer: Zunrin
-Author: AnubisTweaks & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.0.1.v2_iphoneos-arm64.deb
 Size: 488168
 MD5sum: e17b6fa528004bd14a4ed15b0d8a2aca
+SHA1: 4e0280350ca91d9d6673aebe82b2ea971ea0b132
 SHA256: dd66c7600e0b05a514136894052d2f27433be23ceea4a18ff996ebe501349447
+Section: Tweaks
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Author: AnubisTweaks & Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.0.2.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
-Maintainer: Zunrin
-Author: AnubisTweaks & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb
 Size: 487452
 MD5sum: 1cb74d5703c028a892bb8cd901c774f9
+SHA1: 1ffcf97b9f0b15a608a92f722fa81208debfb7ec
 SHA256: ac09a59e0e09b0ee4d614279b73bae4d996800261fd5bc91749490219fc7c631
+Section: Tweaks
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Author: AnubisTweaks & Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.0.3.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
-Maintainer: Zunrin
-Author: AnubisTweaks & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb
 Size: 487256
 MD5sum: 8649c7ccbf60b7b810b51854c03d14c7
+SHA1: 493d08a8d9e149b707a2db270cb2b1488600daef
 SHA256: d860a3c35168d5e5b00432274de14dacec0ff92cb7f36372b6e51e13c1379432
+Section: Tweaks
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Author: AnubisTweaks & Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.0.4.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
-Maintainer: Zunrin
-Author: AnubisTweaks & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb
 Size: 487232
 MD5sum: 66a3f0ddfde5cb7ce55859ab9db8c578
+SHA1: da1213d017cf3fb4885a90af8d21192e4b9aeaf1
 SHA256: ad666d0e5cdd0bf44b0471de51ef4f587ff5a8beb5ff072b72b97914becd5814
+Section: Tweaks
+Description: BoardSwipe V2 (Rootless) - Viet lai 1 dylib duy nhat theo dung co che ban goc + tich hop bo dem so lan vuot 1-3 lan.
+Author: AnubisTweaks & Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.0.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
 Size: 40496
 MD5sum: a67232e483948d221b0e4bc2d6747919
+SHA1: 436a95336364bbca0848211e3cf1f4dfc4f344a8
 SHA256: ad0ad0c114ed7632a68a24c0617884bc56a5735296e8ba40c045a7a69e746e0f
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.1.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb
 Size: 40344
 MD5sum: bef9a26439f9615c81289602c44a8d0b
+SHA1: ac11d11853581d7cd69d409c4b5b020661c072f9
 SHA256: 369ed66cb842b51ad8e3632ae7e5d27d4f8049b402739945792548d287cba354
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.2.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb
 Size: 40284
 MD5sum: 0a52aedf1dc8431e3027ec3aec7c03a6
+SHA1: f02fe125e9fb3c275330d8820ca89d690c95da5c
 SHA256: 3c891029b59caeb02d16096224086acc147674ed6b3ff3abc12f030840195317
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.3.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.3.v2_iphoneos-arm64.deb
 Size: 41272
 MD5sum: 1d333d5e2e8fc1772b3ffe51faed3380
+SHA1: 29f8217fd6f45f9e4b8765ad04e2b8c2353eb382
 SHA256: 0e5547ea712a49523b8e4864fb41533abde6f66e64e56b1d9b72a35b257ffbad
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.4.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.4.v2_iphoneos-arm64.deb
 Size: 43712
 MD5sum: 692dd2784739f84984fc3a5fe99ff9c3
+SHA1: da8828bf4a02f95f9db4601b1e5f792702520327
 SHA256: b41d53b83f31d034568627d03e80a7cff65de579c2b73b9fc7af4fc195fd6b6d
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.5.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.5.v2_iphoneos-arm64.deb
 Size: 44432
 MD5sum: 721122bdc6a346e084cc05dfbb5841e3
+SHA1: 6cc05e286810a3be03e446beddc0086be33f0b82
 SHA256: d1d4c9fd825d608f9985d3bb29d047cf1a00d1c449a17ad4deacf67d810907ed
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.boardswipe.v2
-Name: BoardSwipe V2
 Version: 1.1.6.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
-Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/com.zunrin.boardswipe.v2_1.1.6.v2_iphoneos-arm64.deb
 Size: 42688
 MD5sum: febd024addd9f760d6128e44abb33798
+SHA1: a14ed6207b489982a8731d5a703d6e564e8043bc
 SHA256: df77a9c5e4b8ed211ecadaf3a342f9e9a7228c98495d4d7df0a104f0d304d866
+Section: Tweaks
+Description: Keyboard swipe gestures with native Vietnamese settings and configurable swipe counts.
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe V2
 
 Package: com.zunrin.dockx.v2
-Name: DockX V2
 Version: 1.2.2.v2
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, com.opa334.altlist
 Conflicts: com.udevs.dockx, xyz.cypwn.dockx
 Replaces: com.udevs.dockx, xyz.cypwn.dockx
-Description: DockX V2 (Rootless) - ban nang cap rieng cho repo Zunrin, giu nguyen filter UIKit toan he thong.
-Maintainer: Zunrin
-Author: udevs & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/dockx.png
 Filename: ./debs/com.zunrin.dockx.v2_1.2.2.v2_iphoneos-arm64.deb
 Size: 416980
 MD5sum: 312cba8b5a22d9cae9f026a9b44e0ca4
+SHA1: c0d7b06dd7807d7bafacf8f53785a3f3c9f53c61
 SHA256: 9fab593695178f929a949ee0c6fd257a05d2b322b3233db031720e67e243ae77
+Section: Tweaks
+Description: DockX V2 (Rootless) - ban nang cap rieng cho repo Zunrin, giu nguyen filter UIKit toan he thong.
+Author: udevs & Zunrin
+Icon: https://zunrin-repo.github.io/icons/dockx.png
+Name: DockX V2
 
 Package: com.zunrin.lynx.v2
-Name: Lynx V2
 Version: 2.5.4-2.v3
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
 Conflicts: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp
 Replaces: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp
-Description: Lynx 2 V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
-Maintainer: Zunrin
-Author: MTAC & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/lynx.png
 Filename: ./debs/com.zunrin.lynx.v2_2.5.4-2.v3_iphoneos-arm64.deb
 Size: 1231640
 MD5sum: d64bd9abfc4d693e4b15a3cece636c62
+SHA1: 4a69fda6b388369b3f85cfc592c6710ad8dddf05
 SHA256: 462b2fd9d6a255a33f3c5a4a70a68d759742ea0d80ea32db24fda87817baae52
+Section: Tweaks
+Description: Lynx 2 V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
+Author: MTAC & Zunrin
+Icon: https://zunrin-repo.github.io/icons/lynx.png
+Name: Lynx V2
 
 Package: com.zunrin.misaki.v2
-Name: Misaki V2
 Version: 2.2-1K.v4
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.alderis
 Conflicts: com.hitori.misaki
 Replaces: com.hitori.misaki
-Description: Misaki V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
-Maintainer: Zunrin
-Author: Hitori & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/misaki.png
 Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v4_iphoneos-arm64.deb
 Size: 304412
 MD5sum: 1568ec854fc2c72cf1e8c6d185301d8e
+SHA1: abc15084f46012eaf0e621e79d410cb701ca9240
 SHA256: 405fc0bcd3842727d1c361ba95a3cf55d022c5a07cb309abb0fb5ecba1331772
+Section: Tweaks
+Description: Misaki V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
+Author: Hitori & Zunrin
+Icon: https://zunrin-repo.github.io/icons/misaki.png
+Name: Misaki V2
 
 Package: com.zunrin.snowboard.v2
-Name: SnowBoard V2 (Ổn định 1.5.37 + Fonts 1.1.0 - Fix Widget)
 Version: 2.0.5.v6-legacy
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: ellekit | mobilesubstrate, preferenceloader, firmware (>= 15.0)
 Conflicts: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
 Replaces: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
 Provides: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
-Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1.5.37-Beta4 + App 1.1.0~Beta4 + Fonts 1.1.0~Beta4 + Labels + Dock + Effects + Masks + Presets + Settings Icons + StatusBar + UI 1.3.0~Beta2). Tu dong go bo ban 2.0.5 loi (Sounds/ShareSheet/Blur/PageDots/Resprings) khi cai. Fix crash SafeMode, lech co chu/mat dong bo font, vien den widget, ket loa/mat am thanh va treo mo app sau respring.
-Maintainer: Zunrin
-Author: SparkDev (packaged & optimized by Zunrin)
-Section: Tweaks
-Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/icon.png
 Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
 Size: 1963864
 MD5sum: f2c82154dd31ebe2d75a22483caa0074
+SHA1: b9aca63214a949bf40233d835fd2842f730673f3
 SHA256: f6167da192e38ec8802c74ae72e23d929f8859016e73c98a1c23a015d3a7df55
+Section: Tweaks
+Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1.5.37-Beta4 + App 1.1.0~Beta4 + Fonts 1.1.0~Beta4 + Labels + Dock + Effects + Masks + Presets + Settings Icons + StatusBar + UI 1.3.0~Beta2). Tu dong go bo ban 2.0.5 loi (Sounds/ShareSheet/Blur/PageDots/Resprings) khi cai. Fix crash SafeMode, lech co chu/mat dong bo font, vien den widget, ket loa/mat am thanh va treo mo app sau respring.
+Author: SparkDev (packaged & optimized by Zunrin)
+Name: SnowBoard V2 (Ổn định 1.5.37 + Fonts 1.1.0 - Fix Widget)
 
 Package: com.zunrin.spamguard.backup
-Name: SpamGuard (Backup)
 Version: 1.2.3
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
-Author: Zunrin
-Section: Tweaks
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
-Icon: https://zunrin-repo.github.io/icon.png
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
-Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
 Filename: ./debs/com.zunrin.spamguard.backup_1.2.3_iphoneos-arm64.deb
 Size: 50824
 MD5sum: d166f59ea449e9ad95e7d473a599ed87
+SHA1: 8ca2437d6eee25b7cc4076740182ee19eefa6735
 SHA256: 6ef2b23d643cbbb71231db1a1dd96c8be246c0cfbfc750cadaab56d9a0ee49a5
-
-Package: com.zunrin.tiktokplusplus.backup
-Name: Zunrin Tiktok++ (Backup)
-Version: 1.2.161
-Architecture: iphoneos-arm64
-Depends: firmware (>= 15.0), ellekit | mobilesubstrate
-Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
-Maintainer: Zunrin
-Author: BVN & Zunrin
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/zttok-icon.png
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.161_iphoneos-arm64.deb
-Size: 591704
-MD5sum: 93608f831a1d1168017d0ba814986cca
-SHA256: d7764d2a990b10a3bc658e1036ef88dc49bf0bb3d721362a92fa18beec6e4f07
+Description: Ban du phong on dinh SpamGuard 1.2.3 (chan dau so, nhan Spam va tu xoa lich su spam).
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icon.png
+Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Name: Zunrin Tiktok++
 Version: 1.2.190
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
-Maintainer: Zunrin
-Author: BVN & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/zttok-icon.png
 Filename: ./debs/com.zunrin.tiktokplusplus_1.2.190_iphoneos-arm64.deb
 Size: 644000
 MD5sum: 04f7288458f405faa7d4e00f483867e2
+SHA1: 059504d7ecb6a25a5687c257cebd51bf7c0beed9
 SHA256: f2d24df13daa8ae313288dca0674a6d400cfac7a19305cc8371b5311ac15609b
+Section: Tweaks
+Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
+Author: BVN & Zunrin
+Icon: https://zunrin-repo.github.io/zttok-icon.png
+Name: Zunrin Tiktok++
+
+Package: com.zunrin.tiktokplusplus.backup
+Version: 1.2.161
+Architecture: iphoneos-arm64
+Maintainer: Zunrin
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
+Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.161_iphoneos-arm64.deb
+Size: 591704
+MD5sum: 93608f831a1d1168017d0ba814986cca
+SHA1: a4f5f6d8cd928c0d04d5ff1e9e6e9136e0bb1ede
+SHA256: d7764d2a990b10a3bc658e1036ef88dc49bf0bb3d721362a92fa18beec6e4f07
+Section: Tweaks
+Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
+Author: BVN & Zunrin
+Icon: https://zunrin-repo.github.io/zttok-icon.png
+Name: Zunrin Tiktok++ (Backup)
 
 Package: xyz.cypwn.boardswipe
-Name: BoardSwipe
 Version: 1.0.0
 Architecture: iphoneos-arm64
+Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: eg.anubistweaks.boardswipe
 Replaces: eg.anubistweaks.boardswipe
-Description: BoardSwipe (Ban goc nguyen ban - Rootless).
-Maintainer: Zunrin
-Author: AnubisTweaks
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Filename: ./debs/xyz.cypwn.boardswipe_1.0.0_iphoneos-arm64.deb
 Size: 486720
 MD5sum: bbebdfcfaa7709391c739bc0b034d3dd
+SHA1: fef657385ef9d77d959f6b33f38878dde63b5bed
 SHA256: 463b2799bb19dc31e2b1ec5330cc364b55915ded1631ec908e14422a086073a6
+Section: Tweaks
+Description: BoardSwipe (Ban goc nguyen ban - Rootless).
+Author: AnubisTweaks
+Icon: https://zunrin-repo.github.io/icons/boardswipe.png
+Name: BoardSwipe
 
