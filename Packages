@@ -5,7 +5,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: com.zunrin.trim.v2
 Replaces: com.zunrin.trim.v2
-Filename: ./debs/cc.igerman.trim_1.0.4_iphoneos-arm64.deb
+Filename: debs/cc.igerman.trim_1.0.4_iphoneos-arm64.deb
 Size: 13640
 MD5sum: b891dca3f9ef441ec850f3419943f762
 SHA1: 1f3255b041c2e6579b32009716b87a14c3118e99
@@ -17,17 +17,17 @@ Icon: https://zunrin-repo.github.io/icons/trim.png
 Name: Trim
 
 Package: com.emp0ry.localfence
-Version: 0.2.1-ios15.2
+Version: 0.3.0-ios15.1
 Architecture: iphoneos-arm64
 Maintainer: emp0ry <dev@emp0ry.com>
 Depends: firmware (>= 15.0), network-cmds
-Filename: ./debs/com.emp0ry.localfence_0.2.1-ios15.2_iphoneos-arm64.deb
-Size: 2397228
-MD5sum: 38f92ce1fbe7cd3ad97625b2642780b9
-SHA1: 93f16a113b39b83ca758fb470d774fd7686eecb1
-SHA256: 457fb1e11cc6de16c662c57c6ddd02185c17deb0d896f1eb9d04a9b9d0253bd5
+Filename: debs/com.emp0ry.localfence_0.3.0-ios15.1_iphoneos-arm64.deb
+Size: 2420534
+MD5sum: 88513feaad1e53a0b9eeb80e07dbeb09
+SHA1: c94cffade189e23b05bb908d2e6024c51f818d63
+SHA256: 0bb4f00ce8ed954e9ca319bae6043df4a48aa1db726ce64759fca9b4822e5134
 Section: Applications
-Description: Open-source Harpy alternative (local network inventory & reversible access control) backported for iOS 15.0-15.5+ rootless (arm64/arm64e).
+Description: Open-source Harpy/NetKillUI alternative for iOS 15.0-15.5+ rootless (arm64) with bidirectional ARP poisoning, Reverse DNS/NetBIOS/Bonjour hostname resolution, VN vendor icons, custom MAC nicknames, and realtime Vietnamese UI.
 Author: emp0ry
 Name: LocalFence
 
@@ -38,7 +38,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
-Filename: ./debs/com.zunrin.aio_1.9.3_iphoneos-arm64.deb
+Filename: debs/com.zunrin.aio_1.9.3_iphoneos-arm64.deb
 Size: 16470436
 MD5sum: ee33d413de580178130c85ed5a7bf8bf
 SHA1: 7818c678bfb84e9302f7565536fcb6d5aa17902d
@@ -55,7 +55,7 @@ Version: 1.6.6
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
-Filename: ./debs/com.zunrin.aio.backup_1.6.6_iphoneos-arm64.deb
+Filename: debs/com.zunrin.aio.backup_1.6.6_iphoneos-arm64.deb
 Size: 18520396
 MD5sum: 37ab20fd58fa61805f857af21e9d5068
 SHA1: 04850aa3666c87c303d412a4c0f7125771dd9948
@@ -74,7 +74,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
 Replaces: com.zunrin.aio, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep
-Filename: ./debs/com.zunrin.aio.backup_1.7.42_iphoneos-arm64.deb
+Filename: debs/com.zunrin.aio.backup_1.7.42_iphoneos-arm64.deb
 Size: 16384532
 MD5sum: 68cc2622a36e82589531a8562ff8413d
 SHA1: abdf3a9bc57cf539c53c1a31a1a9ec8bc1e17272
@@ -93,7 +93,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.1.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.0.1.v2_iphoneos-arm64.deb
 Size: 488168
 MD5sum: e17b6fa528004bd14a4ed15b0d8a2aca
 SHA1: 4e0280350ca91d9d6673aebe82b2ea971ea0b132
@@ -111,7 +111,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.0.2.v2_iphoneos-arm64.deb
 Size: 487452
 MD5sum: 1cb74d5703c028a892bb8cd901c774f9
 SHA1: 1ffcf97b9f0b15a608a92f722fa81208debfb7ec
@@ -129,7 +129,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.0.3.v2_iphoneos-arm64.deb
 Size: 487256
 MD5sum: 8649c7ccbf60b7b810b51854c03d14c7
 SHA1: 493d08a8d9e149b707a2db270cb2b1488600daef
@@ -147,7 +147,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.0.4.v2_iphoneos-arm64.deb
 Size: 487232
 MD5sum: 66a3f0ddfde5cb7ce55859ab9db8c578
 SHA1: da1213d017cf3fb4885a90af8d21192e4b9aeaf1
@@ -165,7 +165,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.0.v2_iphoneos-arm64.deb
 Size: 40496
 MD5sum: a67232e483948d221b0e4bc2d6747919
 SHA1: 436a95336364bbca0848211e3cf1f4dfc4f344a8
@@ -183,7 +183,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.1.v2_iphoneos-arm64.deb
 Size: 40344
 MD5sum: bef9a26439f9615c81289602c44a8d0b
 SHA1: ac11d11853581d7cd69d409c4b5b020661c072f9
@@ -201,7 +201,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.2.v2_iphoneos-arm64.deb
 Size: 40284
 MD5sum: 0a52aedf1dc8431e3027ec3aec7c03a6
 SHA1: f02fe125e9fb3c275330d8820ca89d690c95da5c
@@ -219,7 +219,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.3.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.3.v2_iphoneos-arm64.deb
 Size: 41272
 MD5sum: 1d333d5e2e8fc1772b3ffe51faed3380
 SHA1: 29f8217fd6f45f9e4b8765ad04e2b8c2353eb382
@@ -237,7 +237,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.4.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.4.v2_iphoneos-arm64.deb
 Size: 43712
 MD5sum: 692dd2784739f84984fc3a5fe99ff9c3
 SHA1: da8828bf4a02f95f9db4601b1e5f792702520327
@@ -255,7 +255,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.5.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.5.v2_iphoneos-arm64.deb
 Size: 44432
 MD5sum: 721122bdc6a346e084cc05dfbb5841e3
 SHA1: 6cc05e286810a3be03e446beddc0086be33f0b82
@@ -273,7 +273,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
 Replaces: xyz.cypwn.boardswipe, eg.anubistweaks.boardswipe
-Filename: ./debs/com.zunrin.boardswipe.v2_1.1.6.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.boardswipe.v2_1.1.6.v2_iphoneos-arm64.deb
 Size: 42688
 MD5sum: febd024addd9f760d6128e44abb33798
 SHA1: a14ed6207b489982a8731d5a703d6e564e8043bc
@@ -291,7 +291,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, com.opa334.altlist
 Conflicts: com.udevs.dockx, xyz.cypwn.dockx
 Replaces: com.udevs.dockx, xyz.cypwn.dockx
-Filename: ./debs/com.zunrin.dockx.v2_1.2.2.v2_iphoneos-arm64.deb
+Filename: debs/com.zunrin.dockx.v2_1.2.2.v2_iphoneos-arm64.deb
 Size: 416980
 MD5sum: 312cba8b5a22d9cae9f026a9b44e0ca4
 SHA1: c0d7b06dd7807d7bafacf8f53785a3f3c9f53c61
@@ -309,7 +309,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
 Conflicts: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp
 Replaces: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp
-Filename: ./debs/com.zunrin.lynx.v2_2.5.4-2.v3_iphoneos-arm64.deb
+Filename: debs/com.zunrin.lynx.v2_2.5.4-2.v3_iphoneos-arm64.deb
 Size: 1231640
 MD5sum: d64bd9abfc4d693e4b15a3cece636c62
 SHA1: 4a69fda6b388369b3f85cfc592c6710ad8dddf05
@@ -327,7 +327,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.alderis
 Conflicts: com.hitori.misaki
 Replaces: com.hitori.misaki
-Filename: ./debs/com.zunrin.misaki.v2_2.2-1K.v4_iphoneos-arm64.deb
+Filename: debs/com.zunrin.misaki.v2_2.2-1K.v4_iphoneos-arm64.deb
 Size: 304412
 MD5sum: 1568ec854fc2c72cf1e8c6d185301d8e
 SHA1: abc15084f46012eaf0e621e79d410cb701ca9240
@@ -346,7 +346,7 @@ Depends: ellekit | mobilesubstrate, preferenceloader, firmware (>= 15.0)
 Conflicts: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
 Replaces: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
 Provides: com.spark.snowboard, com.spark.snowboardapplication, com.spark.snowboard.fonts, com.spark.snowboard.labels, com.spark.snowboard.blur, com.spark.snowboard.effects, com.spark.snowboard.masks, com.spark.snowboard.pagedots, com.spark.snowboard.presetextension, com.spark.snowboard.respringextension, com.spark.snowboard.settingsicons, com.spark.snowboard.sharesheets, com.spark.snowboard.dock, com.spark.snowboard.sounds, com.spark.snowboard.statusbar, com.spark.snowboard.ui, com.ipr.bytafont, com.bytafont.bytafont3, com.ipr.bytasharesheet, com.bytasharesheet.bytasharesheet3, anemoneteam.anemone, com.anemonetheming.anemone, winterboard
-Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
+Filename: debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
 Size: 1963864
 MD5sum: f2c82154dd31ebe2d75a22483caa0074
 SHA1: b9aca63214a949bf40233d835fd2842f730673f3
@@ -363,7 +363,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit, preferenceloader
 Conflicts: com.zunrin.spamguard, com.velzard.spamguard
 Replaces: com.zunrin.spamguard, com.velzard.spamguard
-Filename: ./debs/com.zunrin.spamguard.backup_1.2.3_iphoneos-arm64.deb
+Filename: debs/com.zunrin.spamguard.backup_1.2.3_iphoneos-arm64.deb
 Size: 50824
 MD5sum: d166f59ea449e9ad95e7d473a599ed87
 SHA1: 8ca2437d6eee25b7cc4076740182ee19eefa6735
@@ -381,7 +381,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: ./debs/com.zunrin.tiktokplusplus_1.2.190_iphoneos-arm64.deb
+Filename: debs/com.zunrin.tiktokplusplus_1.2.190_iphoneos-arm64.deb
 Size: 644000
 MD5sum: 04f7288458f405faa7d4e00f483867e2
 SHA1: 059504d7ecb6a25a5687c257cebd51bf7c0beed9
@@ -399,7 +399,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: ./debs/com.zunrin.tiktokplusplus.backup_1.2.161_iphoneos-arm64.deb
+Filename: debs/com.zunrin.tiktokplusplus.backup_1.2.161_iphoneos-arm64.deb
 Size: 591704
 MD5sum: 93608f831a1d1168017d0ba814986cca
 SHA1: a4f5f6d8cd928c0d04d5ff1e9e6e9136e0bb1ede
@@ -417,7 +417,7 @@ Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate, preferenceloader
 Conflicts: eg.anubistweaks.boardswipe
 Replaces: eg.anubistweaks.boardswipe
-Filename: ./debs/xyz.cypwn.boardswipe_1.0.0_iphoneos-arm64.deb
+Filename: debs/xyz.cypwn.boardswipe_1.0.0_iphoneos-arm64.deb
 Size: 486720
 MD5sum: bbebdfcfaa7709391c739bc0b034d3dd
 SHA1: fef657385ef9d77d959f6b33f38878dde63b5bed
