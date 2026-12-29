@@ -396,17 +396,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.196
+Version: 1.2.197
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.196_iphoneos-arm64.deb
-Size: 646052
-MD5sum: 19deb6b387e1655a62e7017d8c1e9e4a
-SHA1: a10d09092b69c80214affe45433c4de77c91be3d
-SHA256: a2bb047fd5d5cf3cd4e2596b9e9c040bb7df3a698221f5df33bfb45fd43f397d
+Filename: debs/com.zunrin.tiktokplusplus_1.2.197_iphoneos-arm64.deb
+Size: 645020
+MD5sum: e6e8ee1cbf3ff53a16a79259f1abd1b5
+SHA1: 09bf57fb3d9b2a26ab7e153b72617ae68623db28
+SHA256: 1f601af430e0f4b48298c5c49462a8565e1cf4f4524c2dbf7ef5e6acf38f4ac6
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
@@ -430,6 +430,22 @@ Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang V
 Author: BVN & Zunrin
 Icon: https://zunrin-repo.github.io/zttok-icon.png
 Name: Zunrin Tiktok++ (Backup)
+
+Package: com.zunrin.zwattpad
+Version: 1.0.0
+Architecture: iphoneos-arm64
+Maintainer: Zunrin
+Depends: firmware (>= 15.0), ellekit | mobilesubstrate
+Filename: debs/com.zunrin.zwattpad_1.0.0_iphoneos-arm64.deb
+Size: 7598
+MD5sum: 599a8f1d363a1a52b034e6a23ec4634e
+SHA1: 333b5d335b0321366eac3ed026d185d63ca84eae
+SHA256: 17b1c6234c77ff985ff8e6c7f83b0dd43a0a4604c0d89399edf29108e9a2aff9
+Section: Tweaks
+Description: Toi uu ket noi/dong bo mang NSURLSession va an banner marketing moi nang cap UI cho Wattpad App Store (giu nguyen 100% bao mat HTTPS & ban quyen).
+Author: Zunrin
+Icon: https://zunrin-repo.github.io/icons/zwattpad.png
+Name: ZWattpad (Network & Banner Fix)
 
 Package: xyz.cypwn.boardswipe
 Version: 1.0.0
