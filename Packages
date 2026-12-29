@@ -17,17 +17,17 @@ Icon: https://zunrin-repo.github.io/icons/trim.png
 Name: Trim
 
 Package: com.zunrin.aio
-Version: 1.9.2
+Version: 1.9.3
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus
-Filename: ./debs/com.zunrin.aio_1.9.2_iphoneos-arm64.deb
-Size: 16460120
-MD5sum: 2c45123d0012dc06c6d28f17692de248
-SHA1: 2e7983d0d186a8d5736ff3d0c2c585943fde27c5
-SHA256: 170923e8edccd396900b693ff4cab29735f54929bc17aa34f16c7329799d63b9
+Filename: ./debs/com.zunrin.aio_1.9.3_iphoneos-arm64.deb
+Size: 16470436
+MD5sum: ee33d413de580178130c85ed5a7bf8bf
+SHA1: 7818c678bfb84e9302f7565536fcb6d5aa17902d
+SHA256: b46f5e410ab99bbf9509186fd929c07265aa6a62dadeda7636ff4f8a0460d87f
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin

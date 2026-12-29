@@ -8,14 +8,14 @@ Description: Zunrin personal tweaks for Dopamine rootless
 Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/CydiaIcon@3x.png
 Date: Tue, 29 Dec 2026 04:08:29 GMT
 MD5Sum:
- 85582de87bf80442dac978e18d4b443d 22305 Packages
- c59d0f906686bccd7bc94edb29903c37 4722 Packages.gz
- eef43cbcd3ab150d99aea535e07d717a 4953 Packages.bz2
+ b7435a86a76181c6c4667d5047571232 22305 Packages
+ 91ecab6e4424af4773aa058e96457b42 4723 Packages.gz
+ 650b1dc23e6338d3e43e4d34483ddc4e 4947 Packages.bz2
 SHA1:
- a5d9e43ac5917e7cb24752822a16f424437d7eca 22305 Packages
- 7d9a7c148a45b2fe438815ada376c5abab7d46eb 4722 Packages.gz
- f4d1bdbdc53a1175969308c43e1e86b504195882 4953 Packages.bz2
+ b601d3d1e8e3c353bded89099029811b9a9b0c0f 22305 Packages
+ 666105ee12704d59992f70b2e377d02b4f3649ce 4723 Packages.gz
+ cdd2d41aeb3b1eeeab045d6b3901f7335545d290 4947 Packages.bz2
 SHA256:
- 0ac0208f35c69760ac63a1f2f2f93d8e861111088ee84ed50543626260ac34ba 22305 Packages
- afcf9c9427201e1e78a44f1ed1ff5280703fd0ae9ccbad985d5da51080afd136 4722 Packages.gz
- e7410a776c15b64588c93340ee18f6f84d3f5226ebe6ec4e8b2f9790028de9b4 4953 Packages.bz2
+ 1384bd9a2f4fcac4ac001ea0ec8a60034bb285763dcc0154141b14d076cff475 22305 Packages
+ 2c3f74de06ce8defdc0854598637252e96d7b88bf8bb8d01ee3eb87fb1ed6be9 4723 Packages.gz
+ a1a895ac06ba7aeb2a2fc3c5a79635de2b4cec4f48b27d79a831f02147c306a9 4947 Packages.bz2
