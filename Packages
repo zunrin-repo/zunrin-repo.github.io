@@ -396,17 +396,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.195
+Version: 1.2.196
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.195_iphoneos-arm64.deb
-Size: 648548
-MD5sum: 8ff36110ccc1a838a8e84297e704919c
-SHA1: 6df8c80bc24709b34411a2188744a76bbd88ad15
-SHA256: 308d71c112d97e4f938ece63e804640da275d45d49167a806ec3421728d05274
+Filename: debs/com.zunrin.tiktokplusplus_1.2.196_iphoneos-arm64.deb
+Size: 646052
+MD5sum: 19deb6b387e1655a62e7017d8c1e9e4a
+SHA1: a10d09092b69c80214affe45433c4de77c91be3d
+SHA256: a2bb047fd5d5cf3cd4e2596b9e9c040bb7df3a698221f5df33bfb45fd43f397d
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
