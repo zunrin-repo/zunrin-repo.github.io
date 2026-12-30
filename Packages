@@ -16,6 +16,26 @@ MD5sum: b891dca3f9ef441ec850f3419943f762
 SHA1: 1f3255b041c2e6579b32009716b87a14c3118e99
 SHA256: 6c7a0e831f59ee4f2b536529c31a1bc287e6680692c55655f8654f9d2966819a
 
+Package: com.bvn.lynxrootless
+Name: Lynx 2 VH(Rootless)
+Version: 2.5.4-2
+Architecture: iphoneos-arm64
+Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
+Conflicts: com.zunrin.lynx.v2, com.mtac.lynxapp, xyz.cypwn.lynxapp
+Replaces: com.zunrin.lynx.v2
+Description: Ultimate iDevice Customization for iOS 14, 15, 16 (Ban goc VH nguyen ban)
+Maintainer: Bvn Repo & Zunrin
+Author: MTAC
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/lynx.png
+Depiction: http://bvnsupport.github.io/infodeb/Lynxrl/?p=info
+SileoDepiction: https://bvnsupport.github.io/sileodepictions/Lynxrl.json
+Filename: debs/com.bvn.lynxrootless_2.5.4-2_iphoneos-arm64.deb
+Size: 1235620
+MD5sum: dc3a6ae6fad22111129cfd2d5a643434
+SHA1: de6dd87f0a9f4e36492bd99794e553fd31e9b598
+SHA256: 64585acf13f8b1b81582d8af11ba8cc94042831015c2751d2caa9a95c2a0c961
+
 Package: com.emp0ry.localfence
 Name: Zunrin Harpy Reborn
 Version: 0.8.4-ios15.1
@@ -90,7 +110,7 @@ SHA256: f50f350b6d44af8d151dd6a27059fd95f1c1e3d667d9206469b61dd2987afbb0
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 2.0.7
+Version: 2.0.8
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
@@ -101,11 +121,11 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: debs/com.zunrin.aio_2.0.7_iphoneos-arm64.deb
-Size: 16982676
-MD5sum: 4a97eb75bc6a07ca987fe781b7df3794
-SHA1: 876ccefc157312b7ccc5b9ed7f5800a940ccd2df
-SHA256: a2888295068a6beca71140638dee9641469d9a51f5a705380673674ddf707911
+Filename: debs/com.zunrin.aio_2.0.8_iphoneos-arm64.deb
+Size: 17000088
+MD5sum: 026f577b08db8234fc61a59701d777e6
+SHA1: 2890842eae9694184919b25e7f36230c8bb0b9ba
+SHA256: 6607cae855eef0c750355cb530ffc0cf29d546d6e4f01311871c7f7b0dd81350
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
@@ -323,25 +343,6 @@ MD5sum: 312cba8b5a22d9cae9f026a9b44e0ca4
 SHA1: c0d7b06dd7807d7bafacf8f53785a3f3c9f53c61
 SHA256: 9fab593695178f929a949ee0c6fd257a05d2b322b3233db031720e67e243ae77
 
-Package: com.zunrin.lynx.v2
-Name: Lynx V2
-Version: 2.5.4-2.v4
-Provides: com.mtac.lynxtwo, com.mtac.lynx2
-Architecture: iphoneos-arm64
-Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
-Conflicts: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.mtac.lynx, com.mtac.lynx2, com.mtac.lynxtwo, xyz.cypwn.lynx, xyz.cypwn.lynx2, xyz.cypwn.lynxtwo, com.bvn.lynx, com.bvn.lynx2, com.bvn.lynxtwo, com.mtac.lynx.rootless, com.mtac.lynx2.rootless, com.mtac.lynxtwo.rootless, com.bvn.lynx2rootless
-Replaces: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp, com.mtac.lynx, com.mtac.lynx2, com.mtac.lynxtwo, xyz.cypwn.lynx, xyz.cypwn.lynx2, xyz.cypwn.lynxtwo, com.bvn.lynx, com.bvn.lynx2, com.bvn.lynxtwo, com.mtac.lynx.rootless, com.mtac.lynx2.rootless, com.mtac.lynxtwo.rootless, com.bvn.lynx2rootless
-Description: Lynx 2 V2 (Rootless) - ban nang cap rieng cho repo Zunrin.
-Maintainer: Zunrin
-Author: MTAC & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/lynx.png
-Filename: debs/com.zunrin.lynx.v2_2.5.4-2.v4_iphoneos-arm64.deb
-Size: 1231320
-MD5sum: edd12719492da4236dc576a318a1d8a6
-SHA1: 32892d168314db368f20ec54126222bfbe6f662d
-SHA256: 107b64a2e0edb7dc9eb66809fa7304664684f3fc190b262eb8e7fb7672ba8c80
-
 Package: com.zunrin.misaki.v2
 Name: Misaki V2
 Version: 2.2-1K.v4
@@ -467,3 +468,4 @@ Size: 3679404
 MD5sum: cc6bb1c7928d3e81f417d420d27aa054
 SHA1: 5e9d393ed91f1f14aaf82a0257d89d93dc29498a
 SHA256: aa10ac007dedb6c9833336d22c4eef6e8a6181a21113458ca06aaf87533cb99c
+
