@@ -16,26 +16,6 @@ MD5sum: b891dca3f9ef441ec850f3419943f762
 SHA1: 1f3255b041c2e6579b32009716b87a14c3118e99
 SHA256: 6c7a0e831f59ee4f2b536529c31a1bc287e6680692c55655f8654f9d2966819a
 
-Package: com.bvn.lynxrootless
-Name: Lynx 2 VH(Rootless)
-Version: 2.5.4-2
-Architecture: iphoneos-arm64
-Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
-Conflicts: com.zunrin.lynx.v2, com.mtac.lynxapp, xyz.cypwn.lynxapp
-Replaces: com.zunrin.lynx.v2
-Description: Ultimate iDevice Customization for iOS 14, 15, 16 (Ban goc VH nguyen ban)
-Maintainer: Bvn Repo & Zunrin
-Author: MTAC
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/lynx.png
-Depiction: http://bvnsupport.github.io/infodeb/Lynxrl/?p=info
-SileoDepiction: https://bvnsupport.github.io/sileodepictions/Lynxrl.json
-Filename: ./debs/com.bvn.lynxrootless_2.5.4-2_iphoneos-arm64.deb
-Size: 1235620
-MD5sum: dc3a6ae6fad22111129cfd2d5a643434
-SHA1: de6dd87f0a9f4e36492bd99794e553fd31e9b598
-SHA256: 64585acf13f8b1b81582d8af11ba8cc94042831015c2751d2caa9a95c2a0c961
-
 Package: com.emp0ry.localfence
 Name: Zunrin Harpy Reborn
 Version: 0.8.4-ios15.1
