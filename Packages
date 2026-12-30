@@ -17,15 +17,15 @@ Icon: https://zunrin-repo.github.io/icons/trim.png
 Name: Trim
 
 Package: com.emp0ry.localfence
-Version: 0.8.3-ios15.1
+Version: 0.8.4-ios15.1
 Architecture: iphoneos-arm64
 Maintainer: emp0ry <dev@emp0ry.com>
 Depends: firmware (>= 15.0), network-cmds
-Filename: debs/com.emp0ry.localfence_0.8.3-ios15.1_iphoneos-arm64.deb
-Size: 1762792
-MD5sum: 13ff627945c93d010dce89b495f9706c
-SHA1: 12a2986c13cb939e5fb1283d5f4917ae79431607
-SHA256: da4808ad5fdeef2f2dede636a9256c1c9e9392135e2c52ad620cec0bbc10256a
+Filename: debs/com.emp0ry.localfence_0.8.4-ios15.1_iphoneos-arm64.deb
+Size: 1762882
+MD5sum: ae4cc5d8b1270bd80b0311e99c2206b0
+SHA1: 100b43d3ccefa16c0ebde1d2b500a70f4dbeee82
+SHA256: 782d65375f57a399a06354f30359c79cc7a33f58a0551fc63bb36e7a6f8beb56
 Section: Applications
 Description: Zunrin Harpy Reborn — Open-source Harpy/NetKillUI alternative for iOS 15.0-15.5+ rootless (arm64) with Reactive BPF ARP (<1ms), category colors, timer blocking, deep port scan, auto-guard, and offline Wi-Fi cache.
 Author: emp0ry
@@ -53,17 +53,17 @@ Icon: https://zunrin-repo.github.io/icons/boldersreborn.png
 Name: Bolders Reborn
 
 Package: com.zunrin.aio
-Version: 2.0.3
+Version: 2.0.4
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
-Filename: debs/com.zunrin.aio_2.0.3_iphoneos-arm64.deb
-Size: 16963164
-MD5sum: c6a9d2fa28d4b554dfedabd0dc694e5a
-SHA1: b6204be257933d377bb1eee4c72b82c888be0307
-SHA256: ee80ed384aa6ad59c1c264e5003c56592cf69aaf60f6cd869c5aefaad286f758
+Filename: debs/com.zunrin.aio_2.0.4_iphoneos-arm64.deb
+Size: 16993052
+MD5sum: 1125b95ad3b0c272b284cc0886109514
+SHA1: 3d94514e06462d57a9e98d65cdbd88bf742ff919
+SHA256: 4631a1f41baa76f022ee35d48fc9ee8b18f5e376ec98c32394ea224caa9ebb50
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin
@@ -396,17 +396,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.200
+Version: 1.2.201
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.200_iphoneos-arm64.deb
-Size: 649272
-MD5sum: fa95a93379731b19a1209fdcf4b6943e
-SHA1: b24113182d2d5feb8020830c4c410a51690c7e47
-SHA256: ae336ed029e5ea98286bb0220044117229c611655c8f328854fa17362f6d1b1f
+Filename: debs/com.zunrin.tiktokplusplus_1.2.201_iphoneos-arm64.deb
+Size: 649824
+MD5sum: 81f937a5f2cfd604a70117c6656e3172
+SHA1: 71cb64182d144d74ffab99a472c12047d04c4eaf
+SHA256: 5c799ddc09d5ceac6ad6d8ba533ba49d3d1882052ecbd746ce6b398d5bb0da86
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
