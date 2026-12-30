@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.20"
+          "text": "2.0.21"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.21",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Lynx 2 VH (Zunrin V2) `2.5.4-2.zunrin2`**: Gỡ hoàn toàn `ZLynxCompat.dylib` (0 dylib phụ), giữ 100% file BVN gốc, chỉ mở giới hạn `connectivityColumns` lên `6.0` đúng chuẩn nhị phân `bplist00`.\n- **Encore Lite V2 `0.6.6.v4`**: Gỡ hook icon đa luồng trong `ZEncoreVault.m`, thêm `dev.px86.encorelite`, xóa `md5sums` cũ và nâng cấp `postinst` khởi chạy daemon + `encore-patch auto` ngay khi cài.\n- **Control Center (`src/SpamGuard.m`)**: Khôi phục nút `Sắp xếp` (bỏ guard `presentationState != 2`, dùng cờ `ccAppeared` theo `viewWillAppear:`/`viewDidAppear:`/`viewWillDisappear:`/`viewDidDisappear:`/`dismissAnimated:`).\n- **ZTweakSettings & TweakSettings (`src/SpamGuard.m`)**: Hook thêm `LynxRootListController`/`LynxSubController`/`PreferencesAppController -respring` chuyển về `ZARespringNow`.\n- **Loại trừ 1.1.1.1 trong `postinst` (`app/main.m`)**: Chặn `com.cloudflare.1dot1dot1dot1` & VPN trong `--update-swipedual-plist`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"

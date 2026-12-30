@@ -18,21 +18,21 @@ SHA256: 6c7a0e831f59ee4f2b536529c31a1bc287e6680692c55655f8654f9d2966819a
 
 Package: com.bvn.lynxrootless
 Name: Lynx 2 VH (Zunrin V2)
-Version: 2.5.4-2.zunrin1
+Version: 2.5.4-2.zunrin2
 Architecture: iphoneos-arm64
-Depends: firmware (>= 14.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common
+Depends: mobilesubstrate, firmware (>= 14.0), preferenceloader, ws.hbang.common
 Conflicts: com.zunrin.lynx.v2, com.mtac.lynxapp, xyz.cypwn.lynxapp
-Replaces: com.zunrin.lynx.v2, com.bvn.lynxrootless
-Description: Lynx 2 VH 2.5.4-2 tu nguon BVN da nang cap V2: mo gioi han cot Connectivity len 6 nut ngang (ZLynxCompat), dong bo nut Ap dung/Respring trong ZTweakSettings & TweakSettings va tuong thich ZAIO + Misaki V2.
+Replaces: com.zunrin.lynx.v2
+Description: Lynx 2 VH 2.5.4-2 nguyen ban tu nguon BVN, chi mo gioi han thanh truot Connectivity len 6 cot ngang (bplist00 goc, 0 dylib phu de khong loi tinh nang Lynx).
 Maintainer: Bvn Repo & Zunrin
 Author: MTAC & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/lynx.png
-Filename: ./debs/com.bvn.lynxrootless_2.5.4-2.zunrin1_iphoneos-arm64.deb
-Size: 1239912
-MD5sum: 705964eaafcc4d876c6b78ddd3226b6a
-SHA1: cd328a18b93b928c38faafa4e3e41e98798d8312
-SHA256: a204054bbfd5d41640a07b44729914760bb149bb9bd766f4d1da60efae30ab36
+Filename: ./debs/com.bvn.lynxrootless_2.5.4-2.zunrin2_iphoneos-arm64.deb
+Size: 1234344
+MD5sum: 1885df71a4f6dd24b9c43329c9060594
+SHA1: 4db3ddeb8479de2da1961accab7c14c705606fbc
+SHA256: 4268974ef0cdccbf4ce85233b1f453690243e62227b31c0cf760525eb703e3cb
 
 Package: com.emp0ry.localfence
 Name: Zunrin Harpy Reborn
@@ -108,7 +108,7 @@ SHA256: f50f350b6d44af8d151dd6a27059fd95f1c1e3d667d9206469b61dd2987afbb0
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 2.0.20
+Version: 2.0.21
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
@@ -119,11 +119,11 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_2.0.20_iphoneos-arm64.deb
-Size: 17030028
-MD5sum: db8e7edb8bc5670575cf6c1c09c8814d
-SHA1: c5a330bb823bc78b902c98e636ed57d4682d43ed
-SHA256: 054b36d6116942cd447d63048e4547271df6375e70ee6161e48352befac294e8
+Filename: ./debs/com.zunrin.aio_2.0.21_iphoneos-arm64.deb
+Size: 17014440
+MD5sum: aa7e8d5868d6782ffbbad26c2494badd
+SHA1: c4d1762ebc21e21a8d663296b8b951b86673a992
+SHA256: c3f130a0b63a814580df542d358e2af44f8eb7c806f98aec995595e3ae14fd97
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
@@ -343,21 +343,21 @@ SHA256: 9fab593695178f929a949ee0c6fd257a05d2b322b3233db031720e67e243ae77
 
 Package: com.zunrin.encore-lite.v2
 Name: Encore Lite V2
-Version: 0.6.6.v3
+Version: 0.6.6.v4
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit (>= 1.2), ai.akemi.appsyncunified | xyz.cypwn.appsyncunified | net.angelxwind.appsyncunified | com.dao.appsyncunified, ldid, launchctl
 Conflicts: dev.px86.encore-lite, dev.px86.encore-lite17
 Replaces: dev.px86.encore-lite, dev.px86.encore-lite17
-Description: Encore Lite 0.6.6 nang cap V2 (ZEncoreVault): cache icon RAM + prewarm nen giup mo nhanh, APFS clonefile backup tuc thi, khoi phuc 1 cham va ghim App Store externalVersionId cu.
+Description: Encore Lite 0.6.6 nang cap V2 (ZEncoreVault): giu nguyen bo quet daemon chinh hang (khoi chay ngay sau khi cai), APFS clonefile backup tuc thi, khoi phuc 1 cham va ghim App Store externalVersionId cu.
 Maintainer: Zunrin
 Author: px86 & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/encore-lite.png
-Filename: ./debs/com.zunrin.encore-lite.v2_0.6.6.v3_iphoneos-arm64.deb
-Size: 13032756
-MD5sum: 91fbe94b07bdd60eee718e98b41e243f
-SHA1: 64d4172c3f651a14351bc7ba786794723149fd55
-SHA256: 3070c088cb3cc0918bc55c4880f768d1945d80abc27346f4fe2cf28e6fbeb2a5
+Filename: ./debs/com.zunrin.encore-lite.v2_0.6.6.v4_iphoneos-arm64.deb
+Size: 13033240
+MD5sum: 2b0f1c030eed45bb6c9d5c2a2aa73f8d
+SHA1: ed0bfa3da75231c773666a5b2678d633f8f60296
+SHA256: 7fa3ccaf179b44d9eee1ec054fa267b4fc4467ef274a95fae64121bfbde7a2d4
 
 Package: com.zunrin.misaki.v2
 Name: Misaki V2
@@ -389,7 +389,6 @@ Description: Ban on dinh truoc 2.0.5 (11 goi goc rootless tu sparkdev.me: Core 1
 Maintainer: Zunrin
 Author: SparkDev (packaged & optimized by Zunrin)
 Section: Tweaks
-Icon: https://zunrin-repo.github.io/icon.png
 Filename: ./debs/com.zunrin.snowboard.v2_2.0.5.v6-legacy_iphoneos-arm64.deb
 Size: 1963864
 MD5sum: f2c82154dd31ebe2d75a22483caa0074
