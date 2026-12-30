@@ -1,16 +1,17 @@
 Origin: 0-Zunrin Repo
 Label: 0-Zunrin Repo
 Suite: stable
-Version: 1.0
-Codename: ios
+Codename: stable
 Architectures: iphoneos-arm64
 Components: main
-Description: Personal rootless tweaks repo (iOS 15+)
+Description: Zunrin personal tweaks for Dopamine rootless
+Icon: https://cdn.jsdelivr.net/gh/zunrin-repo/zunrin-repo.github.io@main/CydiaIcon@3x.png
+Date: Wed, 30 Dec 2026 00:39:22 GMT
 MD5Sum:
- 744ee6662bfeb6727f9d38e7ed14704a 24855 Packages
- 6265fb6754d6b88e4e254f3fde0305ac 5704 Packages.gz
- 4e65ba9962dafcde62a62bf72e84acef 5896 Packages.bz2
+ a838add4eb66193c6859de7156f02c6a 23685 Packages
+ a9b60ddbffb5cf99be5cbf9d9967c348 5086 Packages.gz
+ 2a0ebfaeb674989df879bb3c8c61a78b 5312 Packages.bz2
 SHA256:
- f828589307ee8b4b914bcb431eb47a65a78400f169928ddf928aafeb677386ac 24855 Packages
- 03e59e22d7e9b7517abc2fa447463e33483fe5b889bf325f73049257f095d2b1 5704 Packages.gz
- 4524f082c050b532d2bee99f1aebd7ce6a0d0285499105b5d17e4646d85348de 5896 Packages.bz2
+ 910ded050603453e5ac619705023432d7e533aa46a238e1ea287e814fb6c4f92 23685 Packages
+ 81889def55c7d14c439b960d2c75abce80b59ad1194d7d5b45d39227fc0ed24b 5086 Packages.gz
+ 844be34d8db2d24fc0a4b6dc05ebc657de9e266821fe5a4884a987d558beaf14 5312 Packages.bz2
