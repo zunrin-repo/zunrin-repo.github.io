@@ -90,7 +90,7 @@ SHA256: f50f350b6d44af8d151dd6a27059fd95f1c1e3d667d9206469b61dd2987afbb0
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 2.0.10
+Version: 2.0.11
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
@@ -101,11 +101,11 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_2.0.10_iphoneos-arm64.deb
-Size: 16978504
-MD5sum: d49d2da40f3e3a49840fda140e057bae
-SHA1: 789f0e33476070ea0fa459407f0b98412b6f48eb
-SHA256: 0da44364766cd3b9f8bae340d01e3ac9c1b52c72b28004e45de4109a8dd2a6be
+Filename: ./debs/com.zunrin.aio_2.0.11_iphoneos-arm64.deb
+Size: 16971600
+MD5sum: f67a8591cfabe7cd454a1e6c730e106d
+SHA1: b7de3301544c6b85eb0c4ae50ffe40f0ab51ff95
+SHA256: 68d643b817266ff48b95b158cdc9ad5c1599ec9df911f3d40168e0f34edc36f6
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
