@@ -16,24 +16,6 @@ MD5sum: b891dca3f9ef441ec850f3419943f762
 SHA1: 1f3255b041c2e6579b32009716b87a14c3118e99
 SHA256: 6c7a0e831f59ee4f2b536529c31a1bc287e6680692c55655f8654f9d2966819a
 
-Package: com.bvn.lynxrootless
-Name: Lynx 2 VH (Zunrin V2)
-Version: 2.5.4-2.zunrin2
-Architecture: iphoneos-arm64
-Depends: mobilesubstrate, firmware (>= 14.0), preferenceloader, ws.hbang.common
-Conflicts: com.zunrin.lynx.v2, com.mtac.lynxapp, xyz.cypwn.lynxapp
-Replaces: com.zunrin.lynx.v2
-Description: Lynx 2 VH 2.5.4-2 nguyen ban tu nguon BVN, chi mo gioi han thanh truot Connectivity len 6 cot ngang (bplist00 goc, 0 dylib phu de khong loi tinh nang Lynx).
-Maintainer: Bvn Repo & Zunrin
-Author: MTAC & Zunrin
-Section: Tweaks
-Icon: https://zunrin-repo.github.io/icons/lynx.png
-Filename: ./debs/com.bvn.lynxrootless_2.5.4-2.zunrin2_iphoneos-arm64.deb
-Size: 1234344
-MD5sum: 1885df71a4f6dd24b9c43329c9060594
-SHA1: 4db3ddeb8479de2da1961accab7c14c705606fbc
-SHA256: 4268974ef0cdccbf4ce85233b1f453690243e62227b31c0cf760525eb703e3cb
-
 Package: com.emp0ry.localfence
 Name: Zunrin Harpy Reborn
 Version: 0.8.4-ios15.1
@@ -343,21 +325,21 @@ SHA256: 9fab593695178f929a949ee0c6fd257a05d2b322b3233db031720e67e243ae77
 
 Package: com.zunrin.encore-lite.v2
 Name: Encore Lite V2
-Version: 0.6.6.v4
+Version: 0.6.6.v5
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit (>= 1.2), ai.akemi.appsyncunified | xyz.cypwn.appsyncunified | net.angelxwind.appsyncunified | com.dao.appsyncunified, ldid, launchctl
 Conflicts: dev.px86.encore-lite, dev.px86.encore-lite17
 Replaces: dev.px86.encore-lite, dev.px86.encore-lite17
-Description: Encore Lite 0.6.6 nang cap V2 (ZEncoreVault): giu nguyen bo quet daemon chinh hang (khoi chay ngay sau khi cai), APFS clonefile backup tuc thi, khoi phuc 1 cham va ghim App Store externalVersionId cu.
+Description: Encore Lite 0.6.6 nang cap V2 (0.6.6.v5): tach ZEncoreVaultDaemon (0-UIKit, khong lam treo appstored/Dang kiem tra) va ZEncoreVaultUI (chi nap vao EncoreLite), giu APFS clonefile backup tuc thi, khoi phuc 1 cham va ghim App Store externalVersionId cu.
 Maintainer: Zunrin
 Author: px86 & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/encore-lite.png
-Filename: ./debs/com.zunrin.encore-lite.v2_0.6.6.v4_iphoneos-arm64.deb
-Size: 13033240
-MD5sum: 2b0f1c030eed45bb6c9d5c2a2aa73f8d
-SHA1: ed0bfa3da75231c773666a5b2678d633f8f60296
-SHA256: 7fa3ccaf179b44d9eee1ec054fa267b4fc4467ef274a95fae64121bfbde7a2d4
+Filename: ./debs/com.zunrin.encore-lite.v2_0.6.6.v5_iphoneos-arm64.deb
+Size: 13062584
+MD5sum: faec66aeba9c109575986218a939c7ad
+SHA1: 7b6b5b078ad22bc19e4091225501859cef156f1f
+SHA256: b302f8b54ed2aee67ec84cf33688cd6a15e24288b61ead0383673ebb5748dd3a
 
 Package: com.zunrin.misaki.v2
 Name: Misaki V2
