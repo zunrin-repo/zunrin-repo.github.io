@@ -90,7 +90,7 @@ SHA256: f50f350b6d44af8d151dd6a27059fd95f1c1e3d667d9206469b61dd2987afbb0
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 2.0.21
+Version: 2.0.22
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
@@ -101,11 +101,11 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_2.0.21_iphoneos-arm64.deb
-Size: 17014440
-MD5sum: aa7e8d5868d6782ffbbad26c2494badd
-SHA1: c4d1762ebc21e21a8d663296b8b951b86673a992
-SHA256: c3f130a0b63a814580df542d358e2af44f8eb7c806f98aec995595e3ae14fd97
+Filename: ./debs/com.zunrin.aio_2.0.22_iphoneos-arm64.deb
+Size: 17027828
+MD5sum: 5116d485b8350d8bd3e778efcc4b42ad
+SHA1: fadbabf2cc3c350c493fedb9716f2ca31a9e363c
+SHA256: 1706944e260dbeb255d776f176a4516bd00278d654fd4ff74d976f99a3d92658
 
 Package: com.zunrin.boardswipe.v2
 Name: BoardSwipe V2
@@ -341,6 +341,23 @@ MD5sum: faec66aeba9c109575986218a939c7ad
 SHA1: 7b6b5b078ad22bc19e4091225501859cef156f1f
 SHA256: b302f8b54ed2aee67ec84cf33688cd6a15e24288b61ead0383673ebb5748dd3a
 
+Package: com.zunrin.lynx.v2
+Name: Lynx 2 VH (Zunrin V2)
+Version: 2.5.4-2.v2
+Architecture: iphoneos-arm64
+Depends: mobilesubstrate, firmware (>= 14.0), preferenceloader, ws.hbang.common
+Conflicts: com.bvn.lynxrootless, com.mtac.lynxapp, xyz.cypwn.lynxapp
+Description: Ban Lynx 2 VH (Zunrin V2) tach rieng hoan toan khoi goi VN (Package ID rieng com.zunrin.lynx.v2, KHONG tu ghi de com.bvn.lynxrootless). Giu 100% file goc BVN (0 dylib phu), chi nang gioi han thanh truot Connectivity len 6 cot ngang (bplist00 goc).
+Maintainer: Zunrin
+Author: MTAC & Zunrin
+Section: Tweaks
+Icon: https://zunrin-repo.github.io/icons/lynx.png
+Filename: ./debs/com.zunrin.lynx.v2_2.5.4-2.v2_iphoneos-arm64.deb
+Size: 1236196
+MD5sum: 1cc7dd8132588389f1f7fc0486967a40
+SHA1: 766d9b080c3b2279770d97e37306f9133f078784
+SHA256: f0867995146c1755c4339059c9974783c373be6dcb567bd4b6d12fcca4c949a5
+
 Package: com.zunrin.misaki.v2
 Name: Misaki V2
 Version: 2.2-1K.v5
@@ -432,20 +449,20 @@ SHA1: 2aaf73a39652e6903f6a5ea8e68e5d8c19d4ffb0
 SHA256: a8303211bee46ba912e389759d1999f3450f27a1d04dde227507e4627b635e1c
 
 Package: com.zunrin.z1111.v2
-Name: Z1111 V2 (1.1.1.1 Optimizer)
-Version: 1.0.1
+Name: Z1111 V2 (1.1.1.1 Safe Fix)
+Version: 1.0.2
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
-Description: Toi uu Cloudflare 1.1.1.1 (6.31.8) tren iOS 15.5: sua loi treo logo (bo .worker & don key BOOL loi), giu excludeLocalNetworks=YES, includeAllNetworks=NO & tu tat onDemand khi Disconnect.
+Description: Sua triet de loi 1.1.1.1 (6.31.8) khong vao/khong dung duoc: go bo hoan toan hook NEVPNManager/NEVPNConnection (khong lam hong NETunnelProviderManager hay khoa onDemandEnabled=NO), tu don sach 2 key forceWireGuard/forceMasque sai kieu tu ban 1.0.0 de app 1.1.1.1 goc chay nguyen ban muot 100%.
 Maintainer: Zunrin
 Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/z1111.png
-Filename: ./debs/com.zunrin.z1111.v2_1.0.1_iphoneos-arm64.deb
-Size: 5740
-MD5sum: 8aa6cd87eff1148a52572746f0af4cb8
-SHA1: f70b285a79e15360162636a11bd92e36d98faee2
-SHA256: d647da5aa2b77911294f19e802aef7feb8886a54521ea97ea2c736a67f40dbaa
+Filename: ./debs/com.zunrin.z1111.v2_1.0.2_iphoneos-arm64.deb
+Size: 4760
+MD5sum: 01ef33b47c6a6988c5069f5015ac25bd
+SHA1: afda2201e5b08dec74a52f6c3b3ca6d912b1eff0
+SHA256: 0e22ddaafedddb0c8df027ce8effc608947111e08000c7b6e38d786c198b727d
 
 Package: xyz.cypwn.boardswipe
 Name: BoardSwipe

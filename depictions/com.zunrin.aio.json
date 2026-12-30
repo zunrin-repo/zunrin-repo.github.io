@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.21"
+          "text": "2.0.22"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.22",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Làm lại trọn gói `2.0.20` trên nền sạch `2.0.19`**: giữ nguyên toàn bộ dylib/bundle `2.0.19` ổn định.\n- **Control Center (`src/SpamGuard.m`)**: sửa dứt điểm bug `ccAppeared` bị reset trong `viewWillAppear:` khi `root.window == nil`/`alpha < 0.05` khiến nút `Sắp xếp` biến mất; giữ đủ hiệu ứng kéo liên tục + thanh `Hủy / Danh sách / Lưu`.\n- **ZTweakSettings & TweakSettings Respring**: hook đủ 6 class `respring` của Lynx (`LynxRootListController`, `LynxSubController`, `LynxHomescreenListController`, `LynxIconsListController`, `LynxOptionsViewController`, `PreferencesAppController`) chuyển thẳng về `ZARespringNow`.\n- **Sửa triệt để `1.1.1.1` không vào/không dùng được**: lọc `1.1.1.1` & VPN trong `zunrin-helper`, `app/main.m` (`--update-swipedual-plist`) **và** runtime guard đầu `ZASwipeDualInit`; phát hành kèm **`Z1111 V2 1.0.2`** (gỡ hẳn hook `NEVPNManager`/`NEVPNConnection`).\n- **Lynx 2 V2 tách riêng**: đổi sang Package ID độc lập `com.zunrin.lynx.v2` (`2.5.4-2.v2`, không ghi đè gói VN `com.bvn.lynxrootless`, 0 dylib phụ, `bplist00` gốc, `connectivityColumns.max = 6.0`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
