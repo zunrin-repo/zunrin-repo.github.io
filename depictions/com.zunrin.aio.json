@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.28"
+          "text": "2.0.29"
         },
         {
           "class": "DepictionTableTextView",
@@ -54,6 +54,17 @@
         },
         {
           "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.29",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thanh line đỏ ghi màn hình**: dựng `UIWindow` overlay riêng (`windowLevel = 2200`) thuộc SpringBoard để luôn nổi trên MỌI app (TikTok/Cài đặt/Home) và tự co gọn ôm khít icon Pin khi kéo Control Center.\n- **`RainMHZ V2 VH 6.14.1.v4` & `CpuCore V2 VH 2.1.18.v4`**: bổ sung `com.zunrin.aio`, `com.creaturecoding.tweaksettings`, `com.zunrin.log` vào plist filter để nạp dylib Việt hóa ngay cả khi mở từ `ZTweakSettings`, dịch thêm `菜单` → `Menu` & toàn bộ nhãn còn sót trong 3 ảnh.\n- **`ZTTok++ 1.2.210`**: (1) tua ngang giữa màn bắn đủ `TouchDown`/`ValueChanged`/`TouchUpInside` + delegate để tua thật video; (2) miễn trừ popup/modal TikTok Shop (bấm nút `X` trên popup Đập trứng bình thường); (3) yêu cầu chạm **3 lần** đồng đều trên cả 5 nút Navigation Bar dưới (Trang chủ, Cửa hàng, Tạo, Hộp thư, Hồ sơ).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSubheaderView",

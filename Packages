@@ -53,17 +53,17 @@ Icon: https://zunrin-repo.github.io/icons/boldersreborn.png
 Name: Bolders Reborn
 
 Package: com.zunrin.aio
-Version: 2.0.28
+Version: 2.0.29
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
-Filename: debs/com.zunrin.aio_2.0.28_iphoneos-arm64.deb
-Size: 17086520
-MD5sum: 2798347b1c41a93e5ff8a18c57c0a2c2
-SHA1: be2faecb5215b116c890ff15374c0918b39bb07c
-SHA256: 2b6d703da0d404d57ab72df378bdb15810ebfdcd2cf0d4c82b5336b57b6cc825
+Filename: debs/com.zunrin.aio_2.0.29_iphoneos-arm64.deb
+Size: 17053152
+MD5sum: f3e2fb4091ebedab69a8c58fe9bc15ef
+SHA1: bb86f048120acb654b27d12636cea630ff82cbb3
+SHA256: ce33196ee87ead09010e2fda8a7bd0387b2cd8da555c8cd31e899b4174c4c696
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin
@@ -306,17 +306,17 @@ Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Name: BoardSwipe V2
 
 Package: com.zunrin.cpucore.v2
-Version: 2.1.18.v3
+Version: 2.1.18.v4
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
 Conflicts: com.qq391160.cpucore, com.huayuarc.cputhermal, com.huayuarc.cputhermalpro, com.zunrin.powercuff.v2
 Replaces: com.qq391160.cpucore, com.huayuarc.cputhermal, com.huayuarc.cputhermalpro, com.zunrin.powercuff.v2
-Filename: debs/com.zunrin.cpucore.v2_2.1.18.v3_iphoneos-arm64.deb
-Size: 1489436
-MD5sum: b70353801434552823939f54a6e8a4e0
-SHA1: bc5aa1b46eb2274686d4e44da5a42764c884a2f8
-SHA256: 4e1864a6185a2abb7f2272cc032cf49eb1f951345cdff2786da79c136d38bae4
+Filename: debs/com.zunrin.cpucore.v2_2.1.18.v4_iphoneos-arm64.deb
+Size: 1489236
+MD5sum: 517826568712e7e664912f6e3bd4d023
+SHA1: 86e1f052743ea1d93c5676cf5d6d3905f28a5f42
+SHA256: 3f7b07770ed499ae6ed8c271087b55adae8714a9082c95bc3b6698aa45d49207
 Section: Tweaks
 Description: Ban Viet hoa 100% cua CpuCore / CPU Thermal 2.1.18 (nguon huayuarc-repo.pages.dev, ARM64/ARM64e minOS 15.0): bo sung ZCpuCoreVN.dylib dich runtime toan bo chuoi CJK trong Prefs/HUD/Alert, tat idleSinkEnabled de het tre am khoa may, toi uu xung cao. Luu y: goi goc CTHermes co kiem tra ban quyen [Authorization] cua tac gia.
 Author: qq391160 & Zunrin
@@ -397,17 +397,17 @@ Icon: https://zunrin-repo.github.io/icons/misaki.png
 Name: Misaki V2
 
 Package: com.zunrin.rainmhz.v2
-Version: 6.14.1.v3
+Version: 6.14.1.v4
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: mobilesubstrate, preferenceloader, firmware (>= 14.0), com.opa334.altlist (>= 1.0.4)
 Conflicts: com.rain.rainmhz, com.zunrin.insulation.v2
 Replaces: com.rain.rainmhz, com.zunrin.insulation.v2
-Filename: debs/com.zunrin.rainmhz.v2_6.14.1.v3_iphoneos-arm64.deb
-Size: 208992
-MD5sum: d8df2fff094b12a1f2caea8ba689bb44
-SHA1: 544176e3105d83d66bd1e00127c72f37766ed3e8
-SHA256: bc2cdcd84fff72b04e062cce2e6da40505e1cd0058c6540ce67bd580e8012c1a
+Filename: debs/com.zunrin.rainmhz.v2_6.14.1.v4_iphoneos-arm64.deb
+Size: 209392
+MD5sum: 83348e15eb6ef8bfc98ffa3b6b95be54
+SHA1: 0fa43d7f96428234f90646e52e720e66c3c3f67b
+SHA256: 632532fd36b66abda4b2d1838e503b953fdb6d54b3a5e35f67ed5284b1e5aebb
 Section: Tweaks
 Description: Ban Viet hoa 100% cua RainMHZ 6.14.1-1 (nguon huayuarc-repo.pages.dev, ARM64/ARM64e minOS 15.0): bo sung ZRainMhzVN.dylib dich runtime toan bo chuoi CJK trong Prefs/HUD/Alert, tu bat che do hieu nang toi da (cpuLevel=3, enabled=true, khong gay tre am khoa may).
 Author: Rain & Zunrin
@@ -451,17 +451,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.209
+Version: 1.2.210
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.209_iphoneos-arm64.deb
-Size: 671240
-MD5sum: 5147758d585bfa0da722cd5c08a48897
-SHA1: d6c7852b0df6e9e1f6bf572145922ab2d6113d75
-SHA256: 1e4f9ccc3965d158b2afe74eb0f941618e2ac5438c9e0695e09e3c7c1d70c4bc
+Filename: debs/com.zunrin.tiktokplusplus_1.2.210_iphoneos-arm64.deb
+Size: 672488
+MD5sum: 6419bfe784f96d3ae45150d33c49703a
+SHA1: ad87bfad1c448c55a0dbaa9ac88869229ea83731
+SHA256: d3cd2a1b652e6d0d3437264afdf83ed6f556053ab89e70a6c2accaae41e8991a
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
