@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.27"
+          "text": "2.0.28"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.28",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thanh line đỏ ghi màn hình**: sửa lỗi mất line đỏ trên `2.0.27` do lọc `subviews.count == 0`; nay đo trực tiếp cụm `_UIStatusBarBatteryView` / `_UIStatusBarSignalView` / `_UIStatusBarWifiSignalView` + refresh `0.12s` sau animation để khớp khít 2 đầu ở cả Home/App lẫn Control Center.\n- **`Encore Lite V2 0.6.6.v8` + `zunrin-helper`**: khôi phục `ZEncoreVaultDaemon.dylib` an toàn (**chỉ `installd` + `AppStore` `SSPurchase`**, không chạm `appstored`), tự chụp APFS `clonefile` bản `.app` gốc trước khi vá vào **Kho V2**, khôi phục 1 chạm bằng quyền root, và sửa `PATH` của `dev.encore.patch.plist` trỏ đúng `/var/jb/usr/bin` (`ldid`).\n- **`CpuCore V2 VH 2.1.18.v2` & `RainMHZ V2 VH 6.14.1.v2`**: nhúng `ZCpuCoreVN.dylib` & `ZRainMhzVN.dylib` Việt hóa realtime 100% chữ cứng trong Mach-O + tự áp cấu hình hiệu năng cao & tắt hạ xung khi nghỉ tay (hết trễ âm khóa máy).\n- **`ZTTok++ 1.2.209`**: thêm công tắc **\"Vuốt ngang màn hình tua video (PBar)\"** trong mục Nguồn cấp + bắt cảm ứng vuốt trực tiếp trong `windowSendEvent` & khóa cuộn ngang Feed.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
