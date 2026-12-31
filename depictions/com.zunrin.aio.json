@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.23"
+          "text": "2.0.24"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.24",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Safe Mode `ZAIOLog_31122026_085544.txt`**: xác định đúng `Misaki.dylib 0xCFB4` (`subviews[1]` không kiểm biên trên `CSQuickActionsView didMoveToWindow` do `flashquickactiontoggles`).\n- **Phát hành lại `Lynx 2 VH (Zunrin V2) 2.5.4-2.v3` & `Misaki V2 2.2-1K.v6`**: vá trực tiếp cả 2 nhánh `0xCFB4` (arm64e/arm64) + gỡ `com.apple.UIKit` khỏi `Misaki.plist`; vá 6 lệnh ARC `id vs id*` trong `Lynx.dylib` (arm64e/arm64) + gỡ `com.apple.tccd` + mở `connectivityColumns` lên `6`.\n- **Control Center Sắp xếp (`src/SpamGuard.m`)**: viết lại kéo thả **realtime 1-1** (lưới hàng/cột khớp `draftUserIDs`, tự trượt mượt mọi ô khi kéo, bảo toàn module ẩn, bỏ snapshot đen).\n- **Đa nhiệm (`src/SpamGuard.m`)**: bo góc liên tục cho **tất cả thẻ** trong Deck/Grid/AppExpose và tự kế thừa bo góc cho ảnh `Immortalizer`.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
