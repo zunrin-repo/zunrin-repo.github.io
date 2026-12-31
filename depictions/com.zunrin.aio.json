@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 2.0.32",
+          "title": "A-ZunrinAIO 2.0.33",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.32"
+          "text": "2.0.33"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,11 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v2.0.32)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v2.0.33)",
           "useMargins": true
         },
         {
           "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2027-01-01 — A-ZunrinAIO 2.0.33",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **`ZTTok++ 1.2.214`**: khôi phục **100%** vuốt ngang `PBar` (gỡ bỏ `tpp_winHasVisibleCommentPanel` gây chặn nhầm mọi video), khóa Bình luận chuẩn theo chiều cao danh sách `< 85%` & VC Bình luận, tìm sâu nhãn **Toàn màn hình** để ẩn pill gốc và hiện nút 4 mũi tên bên phải.\n- **Wattpad (`ZAWattpad`)**: bổ sung thu gọn cả `UITableView` (`tableHeaderView` + `heightForRowAtIndexPath:`) cho chế độ danh sách Thư Viện.\n- **Senri**: đổi nút **Quản lý từ khóa lọc thông minh** sang `PSButtonCell` (`zaOpenSenriSmartFilter:` trên `PSListController`) mở mượt 100% trong cả Cài đặt lẫn `ZTweakSettings`.\n- **Thanh line đỏ ghi màn hình CC**: cố định chuẩn pixel ngay dưới đáy viên Pin iPhone 12 (`X = screenW - 65`, `Y = 105`, `W = 28pt`), bỏ quét view phụ gây lệch.\n- **Control Center & Status Bar**: gọi `refreshStateAnimated:` / `_updateForStateChange` lên cả `buttonView` để Tiết kiệm pin sáng màu vàng chuẩn sau Sắp xếp CC & quét dọn sạch pill/icon cuộc gọi bị stuck góc trái trên.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSubheaderView",
