@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.24"
+          "text": "2.0.25"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.25",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đa nhiệm (`src/SpamGuard.m`)**: bo tròn & clip toàn bộ subview nền/bóng/material phủ `>= 80%` thẻ (hết khung vuông xám quanh thẻ `RustDesk`/`Rezam`).\n- **CCVPN (`src/ZACCVPNCCModule.m`)**: nền xanh tròn chuẩn iOS khi BẬT, đọc trạng thái live từ `VPNConnectionStore` trước (không kẹt cache), bỏ `setOnDemandEnabled:NO` khi ngắt (không rớt Wi-Fi).\n- **CC Sắp xếp (`src/SpamGuard.m`)**: dịch chuyển cả **icon module thật bên dưới** đồng bộ 60fps realtime với ô xanh khi kéo.\n- **Screenshot & Ghi màn hình**: tự tắt tiếng chụp thuần ObjC cho combo `Nguồn + Giảm âm`, thêm vạch đỏ mảnh dưới cụm `Sóng - Wi-Fi - Pin` khi quay màn hình.\n- **WeatherLS**: chuẩn hóa mô tả thời tiết tối đa **2 từ tiếng Việt** (cố định chiều rộng); **KillAds & NoAds++**: tách khỏi `ZASwipeDualMasterEnabled()`, chạy đồng bộ ngay constructor + `GADMobileAds` + `chmod 0644`.\n- **ZAIOLog.tipa `2.0.25`**: bổ sung nút **Khởi động lại (Reboot)** có hộp xác nhận.\n- Phát hành đồng bộ **`ZTTok++ 1.2.206`** (ẩn banner Tìm kiếm + vuốt ngang giữa màn tua video), **`Powercuff V2 VH 1.0.1`** & **`Insulation V2 VH 1.2.0`** (100% tiếng Việt).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
