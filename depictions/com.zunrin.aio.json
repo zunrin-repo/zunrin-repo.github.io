@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.25"
+          "text": "2.0.26"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.26",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Đa nhiệm (`src/SpamGuard.m`)**: bỏ `masksToBounds` trên `ShadowView`/`SBAppSwitcherPageShadowView` (xóa hẳn khung vuông mờ quanh thẻ), bo tròn mọi thẻ kể cả khi tắt custom radius và hook thêm `SBFluidSwitcherItemContainer layoutSubviews`.\n- **Screenshot `Nguồn + Giảm âm`**: hook `AudioServicesPlaySystemSound/WithCompletion/WithOptions` **chỉ trong SpringBoard** (an toàn 100% cho Messenger) để tắt hẳn tiếng `1108/1109/1110`.\n- **Thanh line đỏ ghi màn hình**: đo trực tiếp khung cụm `trailing` (`Sóng - Wi-Fi - Pin`) để canh giữa chuẩn xác.\n- **Module VPN (`CCVPN`)**: gọi thẳng `libsystem_networkextension` (`ne_session_create`/`start`/`stop`) để mở kết nối `1.1.1.1` kể cả khi chưa mở app.\n- **Đồng bộ các gói V2 trên Repo**: **`Encore Lite V2 0.6.6.v7`** (`Mode=Any` + `itunesstored` + bật sẵn `EncoreLiteCompatibility`), **`CpuCore V2 VH 2.1.18.v1`** & **`RainMHZ V2 VH 6.14.1.v1`** (nguồn gốc `huayuarc-repo.pages.dev`, Việt hóa 100%, gỡ `Powercuff`/`Insulation`), **`ZTTok++ 1.2.207`** (ẩn banner Tìm kiếm + vuốt ngang giữa màn tua video).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"

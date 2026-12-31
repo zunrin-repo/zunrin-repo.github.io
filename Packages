@@ -53,17 +53,17 @@ Icon: https://zunrin-repo.github.io/icons/boldersreborn.png
 Name: Bolders Reborn
 
 Package: com.zunrin.aio
-Version: 2.0.25
+Version: 2.0.26
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
-Filename: debs/com.zunrin.aio_2.0.25_iphoneos-arm64.deb
-Size: 17036448
-MD5sum: 971ee5163fd91176a70b7de9650662f6
-SHA1: 934b6a3b412ce2f7291e2f137cfdfd4cb34f0563
-SHA256: 7e239795a83c54075cf5b3f4326e18e2cb7ac6600fb382c92425af1434922496
+Filename: debs/com.zunrin.aio_2.0.26_iphoneos-arm64.deb
+Size: 17058232
+MD5sum: 8d65b4b75e76997b20e1bae5c657fe0f
+SHA1: 6b9cc7314316cc1dc453e7691ec9bdb726e61f90
+SHA256: e7efb536f38b4f3e43550837f4ba32fec701434a78a25a64273eddc0cd861aa3
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin
@@ -305,6 +305,24 @@ Author: Zunrin
 Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Name: BoardSwipe V2
 
+Package: com.zunrin.cpucore.v2
+Version: 2.1.18.v1
+Architecture: iphoneos-arm64
+Maintainer: Zunrin
+Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
+Conflicts: com.qq391160.cpucore, com.huayuarc.cputhermal, com.huayuarc.cputhermalpro, com.zunrin.powercuff.v2
+Replaces: com.qq391160.cpucore, com.huayuarc.cputhermal, com.huayuarc.cputhermalpro, com.zunrin.powercuff.v2
+Filename: debs/com.zunrin.cpucore.v2_2.1.18.v1_iphoneos-arm64.deb
+Size: 1465796
+MD5sum: e4b6324c7db4acfc6319fa2fe8c57dc0
+SHA1: 5677b7f97b025245dbf1fc9515099283dc9d441c
+SHA256: 8fe6ff86a5e3954e3beb8592f3b81db791483f9064c9afa17918d97b8cbcea85
+Section: Tweaks
+Description: Ban Viet hoa 100% cua CpuCore / CPU Thermal 2.1.18 (nguon huayuarc-repo.pages.dev, ARM64/ARM64e minOS 15.0): da go CTHermesProMotion va CTHermesFaceDownLock thua tren iPhone 12 iOS 15.5 (60Hz) de tranh tre am khoa may, giu nguyen icon goc.
+Author: qq391160 & Zunrin
+Icon: https://zunrin-repo.github.io/icons/cpucore.png
+Name: CPU Thermal V2 VH (CpuCore)
+
 Package: com.zunrin.dockx.v2
 Version: 1.2.2.v2
 Architecture: iphoneos-arm64
@@ -324,40 +342,22 @@ Icon: https://zunrin-repo.github.io/icons/dockx.png
 Name: DockX V2
 
 Package: com.zunrin.encore-lite.v2
-Version: 0.6.6.v6
+Version: 0.6.6.v7
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit (>= 1.2), ai.akemi.appsyncunified | xyz.cypwn.appsyncunified | net.angelxwind.appsyncunified | com.dao.appsyncunified, ldid, launchctl
 Conflicts: dev.px86.encore-lite, dev.px86.encore-lite17
 Replaces: dev.px86.encore-lite, dev.px86.encore-lite17
-Filename: debs/com.zunrin.encore-lite.v2_0.6.6.v6_iphoneos-arm64.deb
-Size: 12997712
-MD5sum: e3896a7ea55846e610fb0791783da4d3
-SHA1: 501e90d7c7a9a9485c65e9f7c0049fafadbd0283
-SHA256: 50ac3c41dc6608dbdfa244fc9d1ca5d8f5d4b5662485c6bf348f0aac72904a36
+Filename: debs/com.zunrin.encore-lite.v2_0.6.6.v7_iphoneos-arm64.deb
+Size: 13003680
+MD5sum: 9cce523ac8332ca30f73e4647acddfe6
+SHA1: 5e44071a6c7a8b24170390760aef9d4396d5e288
+SHA256: 2ab078e2de22b3219a5e26a078becf21ebea8bbc82ffc415610bc338c1afe3b7
 Section: Tweaks
-Description: Encore Lite 0.6.6 ban V2 sieu sach (0.6.6.v6): go han ZEncoreVaultDaemon (khong cham appstored/installd -> het treo 1.1.1.1, Caculator & Dang kiem tra) va go EncoreUIKit16.dylib thua tren iOS 15.5 (het readClass SIGTRAP daemon). Chi nap ZEncoreVaultUI.dylib vao app EncoreLite.
+Description: Encore Lite 0.6.6 ban V2 (0.6.6.v7): them Mode=Any + itunesstored vao EncoreInstaller.plist de ElleKit inject dung appstored/installd/AppStore, tu xoa encore-installer.off va bat san Tuong thich App Store (EncoreLiteCompatibility=YES), go han ZEncoreVaultDaemon & EncoreUIKit16 thua tren iOS 15.5.
 Author: px86 & Zunrin
 Icon: https://zunrin-repo.github.io/icons/encore-lite.png
 Name: Encore Lite V2
-
-Package: com.zunrin.insulation.v2
-Version: 1.2.0.v1
-Architecture: iphoneos-arm64
-Maintainer: Zunrin
-Depends: mobilesubstrate, preferenceloader, firmware (>= 15.0)
-Conflicts: xyz.cypwn.insulation, com.be-huge.insulation
-Replaces: xyz.cypwn.insulation, com.be-huge.insulation
-Filename: debs/com.zunrin.insulation.v2_1.2.0.v1_iphoneos-arm64.deb
-Size: 168532
-MD5sum: 40ac08240a3b5de81bc12d1d403e2b1a
-SHA1: 6cd7006d258433e673fbdeac7fad082bcc80e9e9
-SHA256: 688eafe07a8babcf27ca35b1a08572723d97d7597604102252a7ea993b2a34ed
-Section: Tweaks
-Description: Ban Viet hoa 100% cua Insulation 1.2.0 (rootless iOS 15.5): go bo bop xung nhiet CPU an toan, ho so CLPC uu tien hieu nang (khong delay am khoa may), module Control Center, gioi han sac thong minh va xem thong tin pin Battman. Lenh nhanh: ins off / ins low / ins max / ins status.
-Author: be-huge, doimty & Zunrin
-Icon: https://zunrin-repo.github.io/icons/insulation.png
-Name: Insulation V2 VH (CPU & Nhiệt)
 
 Package: com.zunrin.lynx.v2
 Version: 2.5.4-2.v3
@@ -396,23 +396,23 @@ Author: Hitori & Zunrin
 Icon: https://zunrin-repo.github.io/icons/misaki.png
 Name: Misaki V2
 
-Package: com.zunrin.powercuff.v2
-Version: 1.0.1.v1
+Package: com.zunrin.rainmhz.v2
+Version: 6.14.1.v1
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
-Depends: firmware (>= 12.0), mobilesubstrate, preferenceloader
-Conflicts: xyz.cypwn.powercuff, com.rpetrich.powercuff
-Replaces: xyz.cypwn.powercuff, com.rpetrich.powercuff
-Filename: debs/com.zunrin.powercuff.v2_1.0.1.v1_iphoneos-arm64.deb
-Size: 14180
-MD5sum: 45e33c4a7505995f463fb9be610e5769
-SHA1: 1fa0024b6ca3d8f3c7028a4a03cc48689da51550
-SHA256: 2929f23a48fbbb76727207793b91fb87638cc4a141edd1bfb482b267b4927a36
+Depends: mobilesubstrate, preferenceloader, firmware (>= 14.0), com.opa334.altlist (>= 1.0.4)
+Conflicts: com.rain.rainmhz, com.zunrin.insulation.v2
+Replaces: com.rain.rainmhz, com.zunrin.insulation.v2
+Filename: debs/com.zunrin.rainmhz.v2_6.14.1.v1_iphoneos-arm64.deb
+Size: 183932
+MD5sum: 71385c6f6e485cb7290f44a69bfcf4e2
+SHA1: 10892ae1bc3e361725a851ad5467ec80b87fc420
+SHA256: ebd095953f3feb3d9162e030d368c626b90bcabd8c48594fa7ea70e7aa813d5f
 Section: Tweaks
-Description: Ban Viet hoa 100% cua Powercuff 1.0.1 (rootless iOS 15.5) giup tuy chinh muc dieu tiet CPU/nhiet an toan (khuyen dung Tat hoac Nhe de khong delay am khoa may).
-Author: Ryan Petrich & Zunrin
-Icon: https://zunrin-repo.github.io/icons/powercuff.png
-Name: Powercuff V2 VH (CPU & Pin)
+Description: Ban Viet hoa 100% cua RainMHZ 6.14.1-1 (nguon huayuarc-repo.pages.dev, ARM64/ARM64e minOS 15.0): dieu khien DVFS nhan P/E, on dinh FPS, giam ha xung phan mem, giu nguyen icon goc. Khuyen dung che do Can bang/Thong minh de khong tre am khoa may.
+Author: Rain & Zunrin
+Icon: https://zunrin-repo.github.io/icons/rainmhz.png
+Name: RainMHZ V2 VH (CPU & FPS)
 
 Package: com.zunrin.snowboard.v2
 Version: 2.0.5.v6-legacy
@@ -451,17 +451,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.206
+Version: 1.2.207
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.206_iphoneos-arm64.deb
-Size: 663452
-MD5sum: a31dbfb3125905395e6100536d051991
-SHA1: 90207852caf70aa5c13a5e51e97d24e6d5e1d907
-SHA256: bfd37af4ffe3078bc4a29e9b2ebdb987f23caaad6146284a5933935e55b604a0
+Filename: debs/com.zunrin.tiktokplusplus_1.2.207_iphoneos-arm64.deb
+Size: 664336
+MD5sum: 0da603a6dcab5de7600ddbcec96966c7
+SHA1: ef7953f03032d8d6171173d37198924e29c0e96c
+SHA256: 72f00469459c99821b18cdce0991ab5f53ad3028785f9200da5a1fd891a02134
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
