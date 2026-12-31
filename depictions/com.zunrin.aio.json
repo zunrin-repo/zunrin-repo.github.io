@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 1.9.3",
+          "title": "A-ZunrinAIO 2.0.31",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.30"
+          "text": "2.0.31"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,11 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v2.0.31)",
           "useMargins": true
         },
         {
           "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.31",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thanh line đỏ ghi màn hình**: hiện rõ dưới viên Pin cả trong Control Center (tìm `_UIBatteryView` / `Battery` + fallback cố định iPhone 12).\n- **Wattpad (`ZAWattpad`)**: hook `layoutAttributesForElementsInRect:` thu gọn dứt điểm khoảng trống đen ~240pt ở Thư Viện.\n- **`ZTTok++ 1.2.212`**: sửa mất tua video xem lâu, hết đẻ thêm dấu chấm dư trên `PBar`, khóa tua khi mở Bình luận & thêm công tắc ẩn bong bóng thông báo đỏ phía trên tab `Hộp thư`.\n- **`RainMHZ V2 VH 6.14.1.v6`**: thêm `killall -9 thermalmonitord` trong `postinst` để kích hoạt ngay không cần Userspace Reboot.\n- **Repo**: cập nhật Backup (`com.zunrin.aio.backup 2.0.30`, `com.zunrin.tiktokplusplus.backup 1.2.211`) & gỡ `CpuCore` khỏi repo.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSubheaderView",
