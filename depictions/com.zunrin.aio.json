@@ -10,7 +10,7 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "A-ZunrinAIO 2.0.31",
+          "title": "A-ZunrinAIO 2.0.32",
           "useMargins": true
         },
         {
@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.31"
+          "text": "2.0.32"
         },
         {
           "class": "DepictionTableTextView",
@@ -49,11 +49,22 @@
       "views": [
         {
           "class": "DepictionHeaderView",
-          "title": "Lịch sử cập nhật & Fix lỗi (v2.0.31)",
+          "title": "Lịch sử cập nhật & Fix lỗi (v2.0.32)",
           "useMargins": true
         },
         {
           "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2027-01-01 — A-ZunrinAIO 2.0.32",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Encore Lite V2 `0.6.9.v1`**: nâng cấp từ bản gốc mới nhất `0.6.9` (`repo.px86.dev`) và sửa `ZAEncorePatchHUD` hết tự bật toast ảo khi không có tác vụ vá.\n- **Wattpad (`ZAWattpad`)**: hook thẳng `_TtC7Wattpad17LibraryFlowLayout` & `_TtC7Wattpad21LibraryViewController` (cell + header/footer) xóa sạch khoảng trống đen Thư Viện.\n- **Senri**: thêm **Lọc thông minh theo từ khóa** (bỏ dấu tiếng Việt, khớp token không liền kề & nhóm từ tài chính/vay vốn) kèm màn hình quản lý từ khóa.\n- **Status Bar**: dọn sạch biểu tượng cuộc gọi bị stuck góc trái trên (`TUCallCenterCallStatusChangedNotification` + `DidBecomeActive`).\n- **Control Center**: tự làm mới màu vàng cho module Tiết kiệm pin sau khi Sắp xếp CC & căn lại thanh line đỏ ghi màn hình nằm ngay dưới đáy viên Pin (`X = screenW - 63`, `Y = 104.5`).\n- **`ZTTok++ 1.2.213`**: khóa 100% tua `PBar` khi mở Bình luận trên mọi trang video (Tìm kiếm/Hồ sơ/Đã thích/Phim ngắn...), thêm tùy chọn ẩn nút **Toàn màn hình** gốc & nút **Toàn màn hình** (icon 4 mũi tên) ở cụm nút phải chỉnh được Size/X/Y.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSubheaderView",

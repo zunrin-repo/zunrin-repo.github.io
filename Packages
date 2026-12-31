@@ -53,17 +53,17 @@ Icon: https://zunrin-repo.github.io/icons/boldersreborn.png
 Name: Bolders Reborn
 
 Package: com.zunrin.aio
-Version: 2.0.31
+Version: 2.0.32
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
-Filename: debs/com.zunrin.aio_2.0.31_iphoneos-arm64.deb
-Size: 17053868
-MD5sum: 21bce76afb1e318508396803a011f2dd
-SHA1: 6bc8cca2cd54a4253a33bbe4a1d69bb7c6a50bd8
-SHA256: a9ad05844f826bbe54ebdef6acc637a768cc4c11bbda5949e441df53375ba29b
+Filename: debs/com.zunrin.aio_2.0.32_iphoneos-arm64.deb
+Size: 17097472
+MD5sum: be2c4f1fccc4281b6a02226b471d90bf
+SHA1: 0b50788d726c122df884a980e4f5a78223efa0e9
+SHA256: 4856c44d9f2555134270040de3382a201643f2358b29610844c4cf0415e841be
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin
@@ -307,19 +307,19 @@ Icon: https://zunrin-repo.github.io/icons/dockx.png
 Name: DockX V2
 
 Package: com.zunrin.encore-lite.v2
-Version: 0.6.6.v8
+Version: 0.6.9.v1
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit (>= 1.2), ai.akemi.appsyncunified | xyz.cypwn.appsyncunified | net.angelxwind.appsyncunified | com.dao.appsyncunified, ldid, launchctl
 Conflicts: dev.px86.encore-lite, dev.px86.encore-lite17
 Replaces: dev.px86.encore-lite, dev.px86.encore-lite17
-Filename: debs/com.zunrin.encore-lite.v2_0.6.6.v8_iphoneos-arm64.deb
-Size: 13035120
-MD5sum: 401e09271a7ca5f8d9d2c85f35ee59ee
-SHA1: 43a400de2da6647cc96197fac2521cbf886b6f0f
-SHA256: e3398d8672236539e2b5015940fe313c220f6b1712b079bdb2c1299cccb2fdc4
+Filename: debs/com.zunrin.encore-lite.v2_0.6.9.v1_iphoneos-arm64.deb
+Size: 15991056
+MD5sum: b0d209fc8ff30ae36be43a033d72fa48
+SHA1: c755e67aecbb2250dd902e744ebe0a3a77757943
+SHA256: 6dd386c990aa294fef04d019b256f1ea66ffd37f32ed844313ceffad15877e8b
 Section: Tweaks
-Description: Encore Lite 0.6.6 ban V2 (0.6.6.v8): sua PATH LaunchDaemon dev.encore.patch de encore-patch tim thay ldid rootless, khoi phuc ZEncoreVaultDaemon (chi installd/AppStore, khong cham appstored/VPN), tu luu app vao Kho V2 truoc khi va va khoi phuc bang quyen root qua zunrin-helper.
+Description: Encore Lite 0.6.9 ban V2 (0.6.9.v1): cap nhat tu ban goc moi nhat 0.6.9 tren repo.px86.dev, giu nguyen sua PATH LaunchDaemon dev.encore.patch (ldid rootless), ZEncoreVaultDaemon (chi installd/AppStore, khong cham appstored/VPN), tu luu app vao Kho V2 truoc khi va va khoi phuc bang quyen root qua zunrin-helper.
 Author: px86 & Zunrin
 Icon: https://zunrin-repo.github.io/icons/encore-lite.png
 Name: Encore Lite V2
@@ -416,17 +416,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.212
+Version: 1.2.213
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.212_iphoneos-arm64.deb
-Size: 675960
-MD5sum: 37f77776e5434daa8f41bd2c9ebe9600
-SHA1: a25111f828594a7b63693f57d4d31a9f894aae07
-SHA256: 83281d84745ce4085f027f3241d2dfa47e44a48ba7b83349a7d5bde2c42eddf7
+Filename: debs/com.zunrin.tiktokplusplus_1.2.213_iphoneos-arm64.deb
+Size: 680024
+MD5sum: ccbc82756aa991ec3c50fd9a0057fb33
+SHA1: c5b8e26dcf60b4416d980a1d49eb465a61aebaf1
+SHA256: 86c2f0d7dcf41bf609464bea6c1fcb7348a1801a0a49c0de6becf9d9e659e9ee
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
