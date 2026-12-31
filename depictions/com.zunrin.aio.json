@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.26"
+          "text": "2.0.27"
         },
         {
           "class": "DepictionTableTextView",
@@ -51,6 +51,20 @@
           "class": "DepictionHeaderView",
           "title": "Lịch sử cập nhật & Fix lỗi (v1.9.3)",
           "useMargins": true
+        },
+        {
+          "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.27",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **CCVPN (`src/ZACCVPNCCModule.m`)**: đánh thức ngầm `com.cloudflare.1dot1dot1dot1` (`__ActivateSuspended:YES`), bật `onDemandEnabled` trên `VPNConnection` + retry `0.55s` để kết nối `1.1.1.1` khi chưa mở app.\n- **Thanh line đỏ ghi màn hình**: đo đúng từng leaf icon đang hiển thị (khớp khít 2 đầu cụm `Sóng - Wi-Fi - Pin` ở Home/App và khớp đúng độ dài **Pin** khi kéo Control Center) + tự ẩn thông báo **\"Video ghi màn hình đã được lưu vào ảnh\"**.\n- **Nút `Sắp xếp` Control Center**: hook `setPresentationState:` / `presentAnimated:withCompletionHandler:` và nới điều kiện alpha để hiện ổn định 100% trên Màn hình chính.\n- **`ZAEncorePatchHUD` (Encore Lite V2 realtime)**: thanh nổi kính mờ hiển thị **App đang vá**, giai đoạn (`1/3 Giải mã FairPlay` → `2/3 Vá iOS 15` → `3/3 Ký lại`), **thời gian đã chạy • ước tính còn lại • tốc độ `MB/s`**.\n- **Đồng bộ `ZTTok++ 1.2.208`**: làm lại vuốt ngang giữa màn hình tua `PBar` (gắn gesture trong `zMoved`, điều khiển trực tiếp cả `Player` lẫn `Native PBar Slider`).",
+          "useSpacing": true
         },
         {
           "class": "DepictionSeparatorView"
