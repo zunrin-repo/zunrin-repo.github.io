@@ -24,7 +24,7 @@
         {
           "class": "DepictionTableTextView",
           "title": "Phiên bản hiện tại",
-          "text": "2.0.29"
+          "text": "2.0.30"
         },
         {
           "class": "DepictionTableTextView",
@@ -54,6 +54,17 @@
         },
         {
           "class": "DepictionSeparatorView"
+        },
+        {
+          "class": "DepictionSubheaderView",
+          "title": "2026-12-31 — A-ZunrinAIO 2.0.30",
+          "useMargins": true,
+          "useBoldText": true
+        },
+        {
+          "class": "DepictionMarkdownView",
+          "markdown": "- **Thanh line đỏ ghi màn hình**: cố định chuẩn `74pt` dưới cụm Sóng–Wi-Fi–Pin trên Home/App (hết nhảy ngắn↔dài), tự bám đúng `_UIStatusBarBatteryView` thật khi mở Control Center (ẩn tạm lúc animation trượt để không lơ lửng trên nút `Sắp xếp`).\n- **Module VPN (`1.1.1.1`)**: gỡ hẳn `__ActivateSuspended`, `ne_session_start` và retry chồng chéo gây treo mở app `1.1.1.1`, dùng duy nhất luồng chuẩn `VPNConnectionStore` `connect`/`disconnect`.\n- **Wattpad (`ZAWattpad`)**: ẩn sạch khối **Có sẵn ngoại tuyến** và thanh **Quảng cáo** (`_TtC7Wattpad15AdSeparatorView`), tự co `height = 0` xóa khoảng trống.\n- **`RainMHZ V2 VH 6.14.1.v5` & `CpuCore V2 VH 2.1.18.v5`**: sửa đúng bundle ID **`com.zunrin.aio.app`** trong plist filter, dịch luôn mô tả nhỏ dưới tiêu đề (`UITableViewCell` + `PSTableCell`) và áp cấu hình hiệu năng cao.\n- **`ZTTok++ 1.2.211`**: hook trực tiếp `TTVideoEngine` / `IESVideoPlayerController` / `AWEAwemePlayVideoViewController` & truyền block `@?` hợp lệ để tua thật 100%.",
+          "useSpacing": true
         },
         {
           "class": "DepictionSubheaderView",
