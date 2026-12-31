@@ -306,17 +306,17 @@ Icon: https://zunrin-repo.github.io/icons/boardswipe.png
 Name: BoardSwipe V2
 
 Package: com.zunrin.cpucore.v2
-Version: 2.1.18.v2
+Version: 2.1.18.v3
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), mobilesubstrate, preferenceloader
 Conflicts: com.qq391160.cpucore, com.huayuarc.cputhermal, com.huayuarc.cputhermalpro, com.zunrin.powercuff.v2
 Replaces: com.qq391160.cpucore, com.huayuarc.cputhermal, com.huayuarc.cputhermalpro, com.zunrin.powercuff.v2
-Filename: debs/com.zunrin.cpucore.v2_2.1.18.v2_iphoneos-arm64.deb
-Size: 1488660
-MD5sum: 075f218e18b041cdecd4ae2dadbe2393
-SHA1: 04ce5ea1213034404657b0384e3e5eaef4028db9
-SHA256: 2ee252129e38ebf56dac0e6478932315d673796600563f11d8ac116e5b63a725
+Filename: debs/com.zunrin.cpucore.v2_2.1.18.v3_iphoneos-arm64.deb
+Size: 1489436
+MD5sum: b70353801434552823939f54a6e8a4e0
+SHA1: bc5aa1b46eb2274686d4e44da5a42764c884a2f8
+SHA256: 4e1864a6185a2abb7f2272cc032cf49eb1f951345cdff2786da79c136d38bae4
 Section: Tweaks
 Description: Ban Viet hoa 100% cua CpuCore / CPU Thermal 2.1.18 (nguon huayuarc-repo.pages.dev, ARM64/ARM64e minOS 15.0): bo sung ZCpuCoreVN.dylib dich runtime toan bo chuoi CJK trong Prefs/HUD/Alert, tat idleSinkEnabled de het tre am khoa may, toi uu xung cao. Luu y: goi goc CTHermes co kiem tra ban quyen [Authorization] cua tac gia.
 Author: qq391160 & Zunrin
@@ -397,17 +397,17 @@ Icon: https://zunrin-repo.github.io/icons/misaki.png
 Name: Misaki V2
 
 Package: com.zunrin.rainmhz.v2
-Version: 6.14.1.v2
+Version: 6.14.1.v3
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: mobilesubstrate, preferenceloader, firmware (>= 14.0), com.opa334.altlist (>= 1.0.4)
 Conflicts: com.rain.rainmhz, com.zunrin.insulation.v2
 Replaces: com.rain.rainmhz, com.zunrin.insulation.v2
-Filename: debs/com.zunrin.rainmhz.v2_6.14.1.v2_iphoneos-arm64.deb
-Size: 208720
-MD5sum: c15fd583a20bd2811bc954769a71c9e6
-SHA1: 9afd69df1b7fb22b6af56c1cbe35b48e0432681f
-SHA256: 9bdc873194306699bd950988ea9d0adc4e8e9101fd35460c419c15e6b9ea3fba
+Filename: debs/com.zunrin.rainmhz.v2_6.14.1.v3_iphoneos-arm64.deb
+Size: 208992
+MD5sum: d8df2fff094b12a1f2caea8ba689bb44
+SHA1: 544176e3105d83d66bd1e00127c72f37766ed3e8
+SHA256: bc2cdcd84fff72b04e062cce2e6da40505e1cd0058c6540ce67bd580e8012c1a
 Section: Tweaks
 Description: Ban Viet hoa 100% cua RainMHZ 6.14.1-1 (nguon huayuarc-repo.pages.dev, ARM64/ARM64e minOS 15.0): bo sung ZRainMhzVN.dylib dich runtime toan bo chuoi CJK trong Prefs/HUD/Alert, tu bat che do hieu nang toi da (cpuLevel=3, enabled=true, khong gay tre am khoa may).
 Author: Rain & Zunrin
