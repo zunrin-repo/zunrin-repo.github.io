@@ -53,17 +53,17 @@ Icon: https://zunrin-repo.github.io/icons/boldersreborn.png
 Name: Bolders Reborn
 
 Package: com.zunrin.aio
-Version: 2.0.34
+Version: 2.0.35
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Conflicts: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ichitaso.srmusic, com.den.locktouchx, com.bvn.lockscreenbatterymagsafe.r2, com.bvn.lockscreenbatterymagsafe, com.bvn.locktouchx.h2, com.bvn.locktouchx, com.jtisvn.unlockboard, com.bvn.infobattery, com.bvn.infobattery-r2, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, com.bvn.ccborder15plus, com.jtis.ccbonder16, com.fiore.ccborder, com.p2kdev.ccborder, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
-Filename: debs/com.zunrin.aio_2.0.34_iphoneos-arm64.deb
-Size: 17128436
-MD5sum: 4958e864e1d458dc5a50ff9ef0f3f70c
-SHA1: ed875eca8b9c8083807d79f6e7a13d939311637a
-SHA256: da9e97325c287c2f7f3f71ec9203e2ba9d1788f7c8a24c597363df1e8aa5ee5f
+Filename: debs/com.zunrin.aio_2.0.35_iphoneos-arm64.deb
+Size: 17132716
+MD5sum: d8abb7472dca70ca6a148f5330d3ea31
+SHA1: fa8e8a63f9de48423ae793238ef42a21fe41de6c
+SHA256: a15d061f75a0bb4d7789ebed6863b8c3b5719cce8a5d81775bd2da7a771a635d
 Section: Tweaks
 Description: Bo tweak da nang A-ZunrinAIO tich hop day du tinh nang he thong va SpamGuard (chan cuoc goi spam, tat rung/giam am luong & tu xoa lich su).
 Author: Zunrin
@@ -416,17 +416,17 @@ Icon: https://zunrin-repo.github.io/icon.png
 Name: SpamGuard (Backup)
 
 Package: com.zunrin.tiktokplusplus
-Version: 1.2.215
+Version: 1.2.216
 Architecture: iphoneos-arm64
 Maintainer: Zunrin
 Depends: firmware (>= 15.0), ellekit | mobilesubstrate
 Conflicts: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
 Replaces: com.zunrin.tiktokplusplus.backup, com.bvn.tiktokplusplus.unified, com.bvn.tiktokplusplus
-Filename: debs/com.zunrin.tiktokplusplus_1.2.215_iphoneos-arm64.deb
-Size: 682524
-MD5sum: 930118f3043127fabfc6fe0fed64be9d
-SHA1: b98f7260b49a5765588da3c780f0303a5f030981
-SHA256: 5c6d4f2ca761c08689590f5006bbe9172a991bacf8f973ad7708a6c993f5f961
+Filename: debs/com.zunrin.tiktokplusplus_1.2.216_iphoneos-arm64.deb
+Size: 683712
+MD5sum: 855a07414d91072e07a91beee6b3afa1
+SHA1: 620ace91e5ea454a77092bf50857bc49379a9625
+SHA256: 815b10a14fc448cb2eeb54eba052c5aac06f46fd64fd6a958db9321c8dc846ca
 Section: Tweaks
 Description: Zunrin Tiktok++ hop nhat TikTok++, TikTok Comment Plus, tinh nang VibeTok va giao dien Dark/Tiffany.
 Author: BVN & Zunrin
