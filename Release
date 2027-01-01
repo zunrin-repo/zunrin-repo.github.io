@@ -6,16 +6,16 @@ Codename: ios
 Architectures: iphoneos-arm64 iphoneos-arm
 Components: main
 Description: Zunrin personal rootless repo
-Date: Fri, 01 Jan 2027 15:03:41 GMT
+Date: Fri, 01 Jan 2027 15:20:57 GMT
 MD5Sum:
- 83f18216a24e0154748df8762d3955d5 26437 Packages
- aaa8aae874e88ebee5161f802c9303ce 7298 Packages.gz
- 5bb0023aa073a916dd35b247253108a6 7094 Packages.bz2
+ 074b4bbd0abf3f34b99e2cbe4e23c40a 26437 Packages
+ 378926bddce882cf4ccca8c3a3c5ca92 7297 Packages.gz
+ 5f294c6f72f3b13ce8319478e5b8e8bc 7082 Packages.bz2
 SHA1:
- 3bab36a8bcdca0cb2a324b6ef3a3680251444560 26437 Packages
- d1a804930a0a2b130cf3b977a0bf58d2d4c77f4a 7298 Packages.gz
- efd27ec13a765821dc39d2360c6587c24ed5b613 7094 Packages.bz2
+ 3b98ac9e170f28c1eb49c04c52dad139cccf3875 26437 Packages
+ 2ef3f3f1be0349f3279e53ae822e59d29871ff4e 7297 Packages.gz
+ 342d0d193bb506827a8cf1a3d9bab160dbeda223 7082 Packages.bz2
 SHA256:
- 587578da642a9e53d4f45c40c639bb0fcc6fd16631e860a0b2099e666fc96277 26437 Packages
- 27b429fd2a4a824cac38cd78239c5f0b117793a6d227ed420a6f397354782d39 7298 Packages.gz
- a23358cb3aac4f97f0be55c76b138c7e25c8ecbd2275f3e5838fc383b3d3163c 7094 Packages.bz2
+ caf737d9ab1af1b3fb4aaa3cbfa5bcca34734608fd055ff70c6e8274fe581dff 26437 Packages
+ e90ee14060559f912a50c4adf0cff087d360c79d2325f83ac84143a39e71e6aa 7297 Packages.gz
+ f2de4190252145b7baae56144d8ce2a99f92da6478de2b5d8751d271285b88aa 7082 Packages.bz2
