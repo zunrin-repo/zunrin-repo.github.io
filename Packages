@@ -72,7 +72,7 @@ SHA256: 1787b7d9fe8513d7393ae879e07ce7df84988bb74a20ac68675ed336eff5737d
 
 Package: com.zunrin.aio
 Name: A-ZunrinAIO
-Version: 2.0.60
+Version: 2.0.61
 Architecture: iphoneos-arm64
 Depends: firmware (>= 15.0), firmware (<< 16.0), ellekit | mobilesubstrate, preferenceloader, ws.hbang.common (>= 1.17), com.mrgcgamer.libgcuniversal, com.opa334.ccsupport, ws.hbang.alderis, com.opa334.altlist
 Replaces: com.zunrin.aio.backup, com.zunrin.spamguard, com.velzard.spamguard, com.bvn.ghostboard.rl, com.ttt.cccurrentmodule, com.bvn.batteryinfomodule, com.bvn.bvnrecorder, com.bvn.ghostvoice, byg.iosios.net.bubbleapps, com.bvn.senri, com.cydiageek.ermete, com.bvn.weatherls, xyz.cypwn.immortalizer, com.sergy.immortalizer, vn.bvn.flow, com.bvn.socialsuite, com.bvn.swipelefttoback.rootless, com.bvn.swipelefttoback, com.25mao.leftpanprefs, com.25mao.leftpan, com.shajon.fbplus, com.bvn.wifikeep, com.zunrin.labanplus, com.BIENVANNHAT.tweaksettings, com.creaturecoding.tweaksettings, com.zunrin.zwattpad, xyz.cypwn.ccvpn
@@ -83,11 +83,11 @@ Author: Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/azunrinaio-icon.png
 SileoDepiction: https://zunrin-repo.github.io/depictions/com.zunrin.aio.json
-Filename: ./debs/com.zunrin.aio_2.0.60_iphoneos-arm64.deb
-Size: 17263824
-MD5sum: 3f739a72779bf20b53bcb9408d895b08
-SHA1: 54608ab8058f1bcb6be4f55e203afe7da9f9ee30
-SHA256: f0189aa0c2362ded36de66a49521ce46434aeb70d0e7df3d1f0a95e137adac7e
+Filename: ./debs/com.zunrin.aio_2.0.61_iphoneos-arm64.deb
+Size: 17323088
+MD5sum: abcfb032f987a384ae83907a1d666372
+SHA1: b9f2a72304584a93fafbf62857d732d4c265a034
+SHA256: 8ae72336c00a975b355afee21bde1560f86e941ed1ca586af2d6ae281d6afbc3
 
 Package: com.zunrin.betteralarm.v2
 Name: BetterAlarm V2 (Max Volume)
@@ -379,7 +379,7 @@ SHA256: 86a5e72032d4aca2320a043665aabaffa83feb8c5ca34c76839334fed3c36fa7
 
 Package: com.zunrin.rainmhz.v2
 Name: RainMHZ V2 VH (CPU & FPS)
-Version: 6.14.1.v8
+Version: 6.14.1.v9
 Architecture: iphoneos-arm64
 Depends: mobilesubstrate, preferenceloader, firmware (>= 14.0), com.opa334.altlist (>= 1.0.4)
 Conflicts: com.rain.rainmhz, com.zunrin.insulation.v2
@@ -389,11 +389,11 @@ Maintainer: Zunrin
 Author: Rain & Zunrin
 Section: Tweaks
 Icon: https://zunrin-repo.github.io/icons/rainmhz.png
-Filename: ./debs/com.zunrin.rainmhz.v2_6.14.1.v8_iphoneos-arm64.deb
-Size: 214528
-MD5sum: b846c942afab6dd46b45397cf8f28430
-SHA1: bad3cfbe09e341eacd5d45619195f33527e465ad
-SHA256: b95a7386acc3ec9658b309b9c2ca1a596435b188201f39bf4b7389f0058428c8
+Filename: ./debs/com.zunrin.rainmhz.v2_6.14.1.v9_iphoneos-arm64.deb
+Size: 215616
+MD5sum: 4c2853a2af2b29da44601eb7105035e5
+SHA1: 7ff0a57c85ce36bf2265daa0915ad05aeec1cb2e
+SHA256: be14e420e80c818916a85275912cdda0470aec45cf1949e2921294f5cf3b7048
 
 Package: com.zunrin.snowboard.v2
 Name: SnowBoard V2 (Ổn định 1.5.37 + Fonts 1.1.0 - Fix Widget)
